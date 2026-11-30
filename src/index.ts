@@ -65,10 +65,11 @@ export default {
   async fetch(request, env, ctx): Promise<Response> {
     try {
       const res = await route(request, env, ctx);
-      if (!request.url.startsWith("https:")) return res;
-      const secure = new Response(res.body, res);
-      secure.headers.set("Strict-Transport-Security", "max-age=31536000");
-      return secure;
+      if (!request.url.startsWith("https:") && env.NOINDEX !== "true") return res;
+      const out = new Response(res.body, res);
+      if (request.url.startsWith("https:")) out.headers.set("Strict-Transport-Security", "max-age=31536000");
+      if (env.NOINDEX === "true") out.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return out;
     } catch (e) {
       // The name only: messages can quote what someone sent.
       console.error(`${request.method} ${new URL(request.url).pathname.replace(/^\/c\/.*/i, "/c/…")} failed: ${(e as Error).name}`);

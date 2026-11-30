@@ -3,3 +3,4 @@ node_modules
 test/*.log
 test/failures.json
 .dev.vars
+test/deployed-differences.json

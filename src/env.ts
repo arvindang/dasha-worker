@@ -12,6 +12,8 @@ export interface Env {
   SIGNING_KEY?: string;
   /** Secret, set only during the move: everyone without it waits. */
   CLOSED_KEY?: string;
+  /** "true" on test copies: search engines are told to stay away. */
+  NOINDEX?: string;
   REVIEWER_SIGN_IN_ENABLED?: string;
   ANALYTICS_TOKEN?: string;
 }
