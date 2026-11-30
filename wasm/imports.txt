@@ -1,0 +1,12 @@
+sin
+cos
+tan
+asin
+acos
+atan
+atan2
+exp
+log
+log10
+pow
+fmod

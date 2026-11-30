@@ -1,0 +1,17 @@
+export interface Env {
+  DB: D1Database;
+  ASSETS: Fetcher;
+  EVENTS?: AnalyticsEngineDataset;
+  MCP_LIMIT?: RateLimit;
+  LINK_LIMIT?: RateLimit;
+  REGISTER_LIMIT?: RateLimit;
+  AUTH_LIMIT?: RateLimit;
+  TOKEN_LIMIT?: RateLimit;
+  REVIEWER_LIMIT?: RateLimit;
+  /** Secret. Signs links shown on the connect page and scrambles rate-limit keys. */
+  SIGNING_KEY?: string;
+  /** Secret, set only during the move: everyone without it waits. */
+  CLOSED_KEY?: string;
+  REVIEWER_SIGN_IN_ENABLED?: string;
+  ANALYTICS_TOKEN?: string;
+}

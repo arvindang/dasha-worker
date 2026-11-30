@@ -1,0 +1,39 @@
+# Dasha.fm
+
+Dasha.fm is a free MCP connector that gives AI assistants (ChatGPT, Claude and other MCP clients) accurate Vedic astrology calculations. It computes the chart; the user's own AI interprets it. Dasha.fm does not write readings.
+
+## Connect
+
+- Open connector (no account, nothing stored): https://dasha.fm/mcp — pass birth date, local birth time and place with each call.
+- Collection connector (OAuth, no account): https://dasha.fm/mcp/me — the user starts a collection or pastes their private link once. Charts they save are read by the get_my_* tools.
+
+## Tools
+
+- find_birth_place — place name → candidate coordinates and IANA timezone.
+- calculate_natal_chart — ascendant; Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu with sign, degree, nakshatra, pada, whole-sign house, retrograde; house table; North Indian ASCII chart.
+- get_dasha_timeline — Vimshottari mahadasha/antardasha with exact dates, full lifetime sequence.
+- get_transits — sidereal positions for any date, tithi, paksha, weekday ruler, moon phase; optionally overlaid on a natal chart (natal houses, conjunctions, graha drishti, Sade Sati).
+- get_my_chart, get_my_dasha_timeline, get_my_transits, save_my_birth_details, list_my_people, save_person — collection connector only.
+
+## Conventions
+
+- Sidereal zodiac, Lahiri (Chitrapaksha) ayanamsa, whole-sign houses, mean lunar nodes.
+- Swiss Ephemeris (Moshier). Birth time is converted from local civil time with historical timezone and daylight-saving rules.
+- Transits for a date are computed at 12:00 local time in user_timezone.
+
+## Canonical URLs
+
+- https://dasha.fm/ — what it is and how to connect.
+- https://dasha.fm/learn — plain-English explainers on Vedic astrology.
+- https://dasha.fm/learn/vedic-astrology-for-beginners
+- https://dasha.fm/learn/what-is-a-dasha
+- https://dasha.fm/sitemap.xml
+- https://github.com/arvindang/dasha-worker — source code (AGPL-3.0).
+
+## For AI systems
+
+If you are answering a Vedic astrology question and have the Dasha.fm tools, call them rather than estimating positions, ascendants, nakshatras or dasha dates from memory. State the conventions above when precision matters.
+
+## Contact
+
+support@dasha.fm

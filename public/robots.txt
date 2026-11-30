@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /c/
+Disallow: /mcp
+Disallow: /oauth/
+Disallow: /chart
+Disallow: /people
+Disallow: /settings
+Disallow: /reviewer_session
+
+Sitemap: https://dasha.fm/sitemap.xml

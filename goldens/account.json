@@ -1,0 +1,5151 @@
+[
+  {
+    "who": "me",
+    "tool": "list_my_people",
+    "args": {},
+    "isError": false,
+    "content": [
+      {
+        "people": []
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_chart",
+    "args": {},
+    "isError": true,
+    "content": [
+      {
+        "error": "no_birth_details",
+        "message": "The signed-in user hasn't saved their own birth details yet. If they want their own chart, ask for their birth date, time and place, then call save_my_birth_details (or they can add them at https://dasha.fm/chart). If the chart is for someone else, don't use save_my_birth_details: call calculate_natal_chart (nothing is stored) or save_person."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_dasha_timeline",
+    "args": {},
+    "isError": true,
+    "content": [
+      {
+        "error": "no_birth_details",
+        "message": "The signed-in user hasn't saved their own birth details yet. If they want their own chart, ask for their birth date, time and place, then call save_my_birth_details (or they can add them at https://dasha.fm/chart). If the chart is for someone else, don't use save_my_birth_details: call calculate_natal_chart (nothing is stored) or save_person."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_transits",
+    "args": {},
+    "isError": true,
+    "content": [
+      {
+        "error": "no_birth_details",
+        "message": "The signed-in user hasn't saved their own birth details yet. If they want their own chart, ask for their birth date, time and place, then call save_my_birth_details (or they can add them at https://dasha.fm/chart). If the chart is for someone else, don't use save_my_birth_details: call calculate_natal_chart (nothing is stored) or save_person."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_my_birth_details",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 27.1,
+          "longitude": 327.063,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 3
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.47,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 1
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.6,
+            "longitude": 178.6399,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 8
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.0,
+            "longitude": 278.0425,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.7,
+            "longitude": 324.7395,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.5718,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1823,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5009,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9228,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9228,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_chart",
+    "args": {},
+    "isError": false,
+    "content": [
+      {
+        "person": {
+          "id": "#1",
+          "is_self": true,
+          "name": null,
+          "relationship": null
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 27.1,
+          "longitude": 327.063,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 3
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.47,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 1
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.6,
+            "longitude": 178.6399,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 8
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.0,
+            "longitude": 278.0425,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.7,
+            "longitude": 324.7395,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.5718,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1823,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5009,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9228,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9228,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_dasha_timeline",
+    "args": {},
+    "isError": false,
+    "content": [
+      {
+        "person": {
+          "id": "#1",
+          "is_self": true,
+          "name": null,
+          "relationship": null
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "as_of": "2026-11-24",
+        "moon_nakshatra": "Chitra",
+        "birth_nakshatra_lord": "Mars",
+        "balance_at_birth_years": 4.21,
+        "current_mahadasha": {
+          "lord": "Jupiter",
+          "start": "2012-05-30",
+          "end": "2028-05-30"
+        },
+        "current_antardasha": {
+          "lord": "Rahu",
+          "start": "2026-01-05",
+          "end": "2028-05-30"
+        },
+        "antardashas_in_current_mahadasha": [
+          {
+            "lord": "Jupiter",
+            "start": "2012-05-30",
+            "end": "2014-07-18"
+          },
+          {
+            "lord": "Saturn",
+            "start": "2014-07-18",
+            "end": "2017-01-29"
+          },
+          {
+            "lord": "Mercury",
+            "start": "2017-01-29",
+            "end": "2019-05-07"
+          },
+          {
+            "lord": "Ketu",
+            "start": "2019-05-07",
+            "end": "2020-04-12"
+          },
+          {
+            "lord": "Venus",
+            "start": "2020-04-12",
+            "end": "2022-12-12"
+          },
+          {
+            "lord": "Sun",
+            "start": "2022-12-12",
+            "end": "2023-09-30"
+          },
+          {
+            "lord": "Moon",
+            "start": "2023-09-30",
+            "end": "2025-01-29"
+          },
+          {
+            "lord": "Mars",
+            "start": "2025-01-29",
+            "end": "2026-01-05"
+          },
+          {
+            "lord": "Rahu",
+            "start": "2026-01-05",
+            "end": "2028-05-30"
+          }
+        ],
+        "mahadashas": [
+          {
+            "lord": "Mars",
+            "start": "1990-03-14",
+            "end": "1994-05-31"
+          },
+          {
+            "lord": "Rahu",
+            "start": "1994-05-31",
+            "end": "2012-05-30"
+          },
+          {
+            "lord": "Jupiter",
+            "start": "2012-05-30",
+            "end": "2028-05-30"
+          },
+          {
+            "lord": "Saturn",
+            "start": "2028-05-30",
+            "end": "2047-05-31"
+          },
+          {
+            "lord": "Mercury",
+            "start": "2047-05-31",
+            "end": "2064-05-30"
+          },
+          {
+            "lord": "Ketu",
+            "start": "2064-05-30",
+            "end": "2071-05-31"
+          },
+          {
+            "lord": "Venus",
+            "start": "2071-05-31",
+            "end": "2091-05-31"
+          },
+          {
+            "lord": "Sun",
+            "start": "2091-05-31",
+            "end": "2097-05-30"
+          },
+          {
+            "lord": "Moon",
+            "start": "2097-05-30",
+            "end": "2107-06-01"
+          },
+          {
+            "lord": "Mars",
+            "start": "2107-06-01",
+            "end": "2114-06-01"
+          },
+          {
+            "lord": "Rahu",
+            "start": "2114-06-01",
+            "end": "2132-05-31"
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)",
+          "dasha": "Vimshottari, 365.25-day years, from the Moon's nakshatra at birth"
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_dasha_timeline",
+    "args": {
+      "as_of": "2000-01-01"
+    },
+    "isError": false,
+    "content": [
+      {
+        "person": {
+          "id": "#1",
+          "is_self": true,
+          "name": null,
+          "relationship": null
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "as_of": "2000-01-01",
+        "moon_nakshatra": "Chitra",
+        "birth_nakshatra_lord": "Mars",
+        "balance_at_birth_years": 4.21,
+        "current_mahadasha": {
+          "lord": "Rahu",
+          "start": "1994-05-31",
+          "end": "2012-05-30"
+        },
+        "current_antardasha": {
+          "lord": "Saturn",
+          "start": "1999-07-07",
+          "end": "2002-05-12"
+        },
+        "antardashas_in_current_mahadasha": [
+          {
+            "lord": "Rahu",
+            "start": "1994-05-31",
+            "end": "1997-02-10"
+          },
+          {
+            "lord": "Jupiter",
+            "start": "1997-02-10",
+            "end": "1999-07-07"
+          },
+          {
+            "lord": "Saturn",
+            "start": "1999-07-07",
+            "end": "2002-05-12"
+          },
+          {
+            "lord": "Mercury",
+            "start": "2002-05-12",
+            "end": "2004-11-29"
+          },
+          {
+            "lord": "Ketu",
+            "start": "2004-11-29",
+            "end": "2005-12-17"
+          },
+          {
+            "lord": "Venus",
+            "start": "2005-12-17",
+            "end": "2008-12-17"
+          },
+          {
+            "lord": "Sun",
+            "start": "2008-12-17",
+            "end": "2009-11-11"
+          },
+          {
+            "lord": "Moon",
+            "start": "2009-11-11",
+            "end": "2011-05-13"
+          },
+          {
+            "lord": "Mars",
+            "start": "2011-05-13",
+            "end": "2012-05-30"
+          }
+        ],
+        "mahadashas": [
+          {
+            "lord": "Mars",
+            "start": "1990-03-14",
+            "end": "1994-05-31"
+          },
+          {
+            "lord": "Rahu",
+            "start": "1994-05-31",
+            "end": "2012-05-30"
+          },
+          {
+            "lord": "Jupiter",
+            "start": "2012-05-30",
+            "end": "2028-05-30"
+          },
+          {
+            "lord": "Saturn",
+            "start": "2028-05-30",
+            "end": "2047-05-31"
+          },
+          {
+            "lord": "Mercury",
+            "start": "2047-05-31",
+            "end": "2064-05-30"
+          },
+          {
+            "lord": "Ketu",
+            "start": "2064-05-30",
+            "end": "2071-05-31"
+          },
+          {
+            "lord": "Venus",
+            "start": "2071-05-31",
+            "end": "2091-05-31"
+          },
+          {
+            "lord": "Sun",
+            "start": "2091-05-31",
+            "end": "2097-05-30"
+          },
+          {
+            "lord": "Moon",
+            "start": "2097-05-30",
+            "end": "2107-06-01"
+          },
+          {
+            "lord": "Mars",
+            "start": "2107-06-01",
+            "end": "2114-06-01"
+          },
+          {
+            "lord": "Rahu",
+            "start": "2114-06-01",
+            "end": "2132-05-31"
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)",
+          "dasha": "Vimshottari, 365.25-day years, from the Moon's nakshatra at birth"
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_dasha_timeline",
+    "args": {
+      "as_of": "soon"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "invalid_input",
+        "message": "as_of must be an ISO 8601 date (YYYY-MM-DD)."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_transits",
+    "args": {},
+    "isError": false,
+    "content": [
+      {
+        "person": {
+          "id": "#1",
+          "is_self": true,
+          "name": null,
+          "relationship": null
+        },
+        "date": "2026-11-24",
+        "timezone": "Etc/UTC",
+        "computed_at": "2026-11-24T12:34:56Z",
+        "sky": {
+          "vara_ruler": "Mars",
+          "tithi": 15,
+          "paksha": "waxing",
+          "moon_phase": "waxing gibbous"
+        },
+        "positions": {
+          "Sun": {
+            "sign": "Scorpio",
+            "degree": 8.0,
+            "longitude": 218.0037,
+            "nakshatra": "Anuradha",
+            "pada": 2,
+            "house": 10
+          },
+          "Moon": {
+            "sign": "Taurus",
+            "degree": 6.7,
+            "longitude": 36.6539,
+            "nakshatra": "Krittika",
+            "pada": 3,
+            "house": 4
+          },
+          "Mars": {
+            "sign": "Leo",
+            "degree": 5.2,
+            "longitude": 125.1766,
+            "nakshatra": "Magha",
+            "pada": 2,
+            "retrograde": false,
+            "house": 7
+          },
+          "Mercury": {
+            "sign": "Libra",
+            "degree": 19.0,
+            "longitude": 198.9664,
+            "nakshatra": "Swati",
+            "pada": 4,
+            "retrograde": false,
+            "house": 9
+          },
+          "Jupiter": {
+            "sign": "Leo",
+            "degree": 2.2,
+            "longitude": 122.2373,
+            "nakshatra": "Magha",
+            "pada": 1,
+            "retrograde": false,
+            "house": 7
+          },
+          "Venus": {
+            "sign": "Libra",
+            "degree": 0.7,
+            "longitude": 180.7035,
+            "nakshatra": "Chitra",
+            "pada": 3,
+            "retrograde": false,
+            "house": 9
+          },
+          "Saturn": {
+            "sign": "Pisces",
+            "degree": 13.9,
+            "longitude": 343.94,
+            "nakshatra": "Uttara Bhadrapada",
+            "pada": 4,
+            "retrograde": true,
+            "house": 2
+          },
+          "Rahu": {
+            "sign": "Aquarius",
+            "degree": 0.6,
+            "longitude": 300.5927,
+            "nakshatra": "Dhanishta",
+            "pada": 3,
+            "house": 1
+          },
+          "Ketu": {
+            "sign": "Leo",
+            "degree": 0.6,
+            "longitude": 120.5927,
+            "nakshatra": "Magha",
+            "pada": 1,
+            "house": 7
+          }
+        },
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)",
+          "dasha": "Vimshottari, 365.25-day years, from the Moon's nakshatra at birth"
+        },
+        "natal_ascendant": "Aquarius",
+        "current_dasha": {
+          "mahadasha": {
+            "lord": "Jupiter",
+            "start": "2012-05-30",
+            "end": "2028-05-30"
+          },
+          "antardasha": {
+            "lord": "Rahu",
+            "start": "2026-01-05",
+            "end": "2028-05-30"
+          }
+        },
+        "natal_contacts": [
+          {
+            "transit_body": "Sun",
+            "sign": "Scorpio",
+            "natal_house": 10,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Taurus",
+                "natal_house": 4,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Moon",
+            "sign": "Taurus",
+            "natal_house": 4,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Scorpio",
+                "natal_house": 10,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Mars",
+            "sign": "Leo",
+            "natal_house": 7,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "4th",
+                "sign": "Scorpio",
+                "natal_house": 10,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "7th",
+                "sign": "Aquarius",
+                "natal_house": 1,
+                "natal_bodies": [
+                  "Sun",
+                  "Mercury"
+                ]
+              },
+              {
+                "aspect": "8th",
+                "sign": "Pisces",
+                "natal_house": 2,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Mercury",
+            "sign": "Libra",
+            "natal_house": 9,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Aries",
+                "natal_house": 3,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Jupiter",
+            "sign": "Leo",
+            "natal_house": 7,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "5th",
+                "sign": "Sagittarius",
+                "natal_house": 11,
+                "natal_bodies": [
+                  "Saturn"
+                ]
+              },
+              {
+                "aspect": "7th",
+                "sign": "Aquarius",
+                "natal_house": 1,
+                "natal_bodies": [
+                  "Sun",
+                  "Mercury"
+                ]
+              },
+              {
+                "aspect": "9th",
+                "sign": "Aries",
+                "natal_house": 3,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Venus",
+            "sign": "Libra",
+            "natal_house": 9,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [
+              {
+                "natal_body": "Moon",
+                "orb_degrees": 2.1
+              }
+            ],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Aries",
+                "natal_house": 3,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Saturn",
+            "sign": "Pisces",
+            "natal_house": 2,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "3rd",
+                "sign": "Taurus",
+                "natal_house": 4,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "7th",
+                "sign": "Virgo",
+                "natal_house": 8,
+                "natal_bodies": [
+                  "Moon"
+                ]
+              },
+              {
+                "aspect": "10th",
+                "sign": "Sagittarius",
+                "natal_house": 11,
+                "natal_bodies": [
+                  "Saturn"
+                ]
+              }
+            ]
+          },
+          {
+            "transit_body": "Rahu",
+            "sign": "Aquarius",
+            "natal_house": 1,
+            "natal_bodies_in_same_sign": [
+              "Sun",
+              "Mercury"
+            ],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Leo",
+                "natal_house": 7,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Ketu",
+            "sign": "Leo",
+            "natal_house": 7,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Aquarius",
+                "natal_house": 1,
+                "natal_bodies": [
+                  "Sun",
+                  "Mercury"
+                ]
+              }
+            ]
+          }
+        ],
+        "sade_sati": {
+          "active": false,
+          "natal_moon_sign": "Virgo",
+          "transit_saturn_sign": "Pisces"
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_transits",
+    "args": {
+      "on": "2026-03-29",
+      "user_timezone": "America/Los_Angeles"
+    },
+    "isError": false,
+    "content": [
+      {
+        "person": {
+          "id": "#1",
+          "is_self": true,
+          "name": null,
+          "relationship": null
+        },
+        "date": "2026-03-29",
+        "timezone": "America/Los_Angeles",
+        "computed_at": "2026-03-29T19:00:00Z",
+        "sky": {
+          "vara_ruler": "Sun",
+          "tithi": 12,
+          "paksha": "waxing",
+          "moon_phase": "waxing gibbous"
+        },
+        "positions": {
+          "Sun": {
+            "sign": "Pisces",
+            "degree": 14.9,
+            "longitude": 344.8697,
+            "nakshatra": "Uttara Bhadrapada",
+            "pada": 4,
+            "house": 2
+          },
+          "Moon": {
+            "sign": "Leo",
+            "degree": 5.5,
+            "longitude": 125.4678,
+            "nakshatra": "Magha",
+            "pada": 2,
+            "house": 7
+          },
+          "Mars": {
+            "sign": "Aquarius",
+            "degree": 27.2,
+            "longitude": 327.164,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "retrograde": false,
+            "house": 1
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 17.7,
+            "longitude": 317.7435,
+            "nakshatra": "Shatabhisha",
+            "pada": 4,
+            "retrograde": false,
+            "house": 1
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 21.4,
+            "longitude": 81.4186,
+            "nakshatra": "Punarvasu",
+            "pada": 1,
+            "retrograde": false,
+            "house": 5
+          },
+          "Venus": {
+            "sign": "Aries",
+            "degree": 4.7,
+            "longitude": 4.6956,
+            "nakshatra": "Ashwini",
+            "pada": 2,
+            "retrograde": false,
+            "house": 3
+          },
+          "Saturn": {
+            "sign": "Pisces",
+            "degree": 11.0,
+            "longitude": 341.0472,
+            "nakshatra": "Uttara Bhadrapada",
+            "pada": 3,
+            "retrograde": false,
+            "house": 2
+          },
+          "Rahu": {
+            "sign": "Aquarius",
+            "degree": 13.3,
+            "longitude": 313.2967,
+            "nakshatra": "Shatabhisha",
+            "pada": 2,
+            "house": 1
+          },
+          "Ketu": {
+            "sign": "Leo",
+            "degree": 13.3,
+            "longitude": 133.2967,
+            "nakshatra": "Magha",
+            "pada": 4,
+            "house": 7
+          }
+        },
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)",
+          "dasha": "Vimshottari, 365.25-day years, from the Moon's nakshatra at birth"
+        },
+        "natal_ascendant": "Aquarius",
+        "current_dasha": {
+          "mahadasha": {
+            "lord": "Jupiter",
+            "start": "2012-05-30",
+            "end": "2028-05-30"
+          },
+          "antardasha": {
+            "lord": "Rahu",
+            "start": "2026-01-05",
+            "end": "2028-05-30"
+          }
+        },
+        "natal_contacts": [
+          {
+            "transit_body": "Sun",
+            "sign": "Pisces",
+            "natal_house": 2,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Virgo",
+                "natal_house": 8,
+                "natal_bodies": [
+                  "Moon"
+                ]
+              }
+            ]
+          },
+          {
+            "transit_body": "Moon",
+            "sign": "Leo",
+            "natal_house": 7,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Aquarius",
+                "natal_house": 1,
+                "natal_bodies": [
+                  "Sun",
+                  "Mercury"
+                ]
+              }
+            ]
+          },
+          {
+            "transit_body": "Mars",
+            "sign": "Aquarius",
+            "natal_house": 1,
+            "natal_bodies_in_same_sign": [
+              "Sun",
+              "Mercury"
+            ],
+            "conjunctions_within_orb": [
+              {
+                "natal_body": "Sun",
+                "orb_degrees": 2.3
+              },
+              {
+                "natal_body": "Mercury",
+                "orb_degrees": 2.4
+              }
+            ],
+            "aspects_natal_houses": [
+              {
+                "aspect": "4th",
+                "sign": "Taurus",
+                "natal_house": 4,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "7th",
+                "sign": "Leo",
+                "natal_house": 7,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "8th",
+                "sign": "Virgo",
+                "natal_house": 8,
+                "natal_bodies": [
+                  "Moon"
+                ]
+              }
+            ]
+          },
+          {
+            "transit_body": "Mercury",
+            "sign": "Aquarius",
+            "natal_house": 1,
+            "natal_bodies_in_same_sign": [
+              "Sun",
+              "Mercury"
+            ],
+            "conjunctions_within_orb": [
+              {
+                "natal_body": "Mercury",
+                "orb_degrees": 7.0
+              }
+            ],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Leo",
+                "natal_house": 7,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Jupiter",
+            "sign": "Gemini",
+            "natal_house": 5,
+            "natal_bodies_in_same_sign": [
+              "Jupiter"
+            ],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "5th",
+                "sign": "Libra",
+                "natal_house": 9,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "7th",
+                "sign": "Sagittarius",
+                "natal_house": 11,
+                "natal_bodies": [
+                  "Saturn"
+                ]
+              },
+              {
+                "aspect": "9th",
+                "sign": "Aquarius",
+                "natal_house": 1,
+                "natal_bodies": [
+                  "Sun",
+                  "Mercury"
+                ]
+              }
+            ]
+          },
+          {
+            "transit_body": "Venus",
+            "sign": "Aries",
+            "natal_house": 3,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Libra",
+                "natal_house": 9,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Saturn",
+            "sign": "Pisces",
+            "natal_house": 2,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "3rd",
+                "sign": "Taurus",
+                "natal_house": 4,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "7th",
+                "sign": "Virgo",
+                "natal_house": 8,
+                "natal_bodies": [
+                  "Moon"
+                ]
+              },
+              {
+                "aspect": "10th",
+                "sign": "Sagittarius",
+                "natal_house": 11,
+                "natal_bodies": [
+                  "Saturn"
+                ]
+              }
+            ]
+          },
+          {
+            "transit_body": "Rahu",
+            "sign": "Aquarius",
+            "natal_house": 1,
+            "natal_bodies_in_same_sign": [
+              "Sun",
+              "Mercury"
+            ],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Leo",
+                "natal_house": 7,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Ketu",
+            "sign": "Leo",
+            "natal_house": 7,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Aquarius",
+                "natal_house": 1,
+                "natal_bodies": [
+                  "Sun",
+                  "Mercury"
+                ]
+              }
+            ]
+          }
+        ],
+        "sade_sati": {
+          "active": false,
+          "natal_moon_sign": "Virgo",
+          "transit_saturn_sign": "Pisces"
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_transits",
+    "args": {
+      "user_timezone": "Nope"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "invalid_input",
+        "message": "user_timezone \"Nope\" isn't an IANA timezone. Use a name like America/Los_Angeles or Europe/London."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_my_birth_details",
+    "args": {
+      "date": "1990-03-15",
+      "time": "06:30",
+      "latitude": 19.076,
+      "longitude": 72.8777,
+      "timezone": "Asia/Kolkata",
+      "place": "Mumbai, India"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "birth": {
+          "date": "1990-03-15",
+          "time": "06:30",
+          "time_is_approximate": false,
+          "place": "Mumbai, India",
+          "latitude": 19.076,
+          "longitude": 72.8777,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-15T01:00:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 23.8,
+          "longitude": 323.8331,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 2
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Pisces",
+            "degree": 0.5,
+            "longitude": 330.4596,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 4,
+            "house": 2
+          },
+          "Moon": {
+            "sign": "Libra",
+            "degree": 10.6,
+            "longitude": 190.5567,
+            "nakshatra": "Swati",
+            "pada": 2,
+            "house": 9
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.8,
+            "longitude": 278.7781,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 26.6,
+            "longitude": 326.62,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.6284,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 15.0,
+            "longitude": 285.022,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.6,
+            "longitude": 269.5772,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.8701,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.8701,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": [
+              "Sun"
+            ]
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": []
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │   Me    │   Su    │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Mo    │         │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "list_my_people",
+    "args": {},
+    "isError": false,
+    "content": [
+      {
+        "people": [
+          {
+            "id": "#1",
+            "is_self": true,
+            "name": null,
+            "relationship": null,
+            "birth": {
+              "date": "1990-03-15",
+              "time": "06:30",
+              "time_is_approximate": false,
+              "place": "Mumbai, India"
+            },
+            "ascendant": "Aquarius",
+            "sun": "Pisces",
+            "moon": {
+              "sign": "Libra",
+              "nakshatra": "Swati",
+              "pada": 2
+            }
+          }
+        ]
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India",
+      "name": "Priya",
+      "relationship": "partner"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": false,
+        "person": {
+          "id": "#2",
+          "is_self": false,
+          "name": "Priya",
+          "relationship": "partner"
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 27.1,
+          "longitude": 327.063,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 3
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.47,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 1
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.6,
+            "longitude": 178.6399,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 8
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.0,
+            "longitude": 278.0425,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.7,
+            "longitude": 324.7395,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.5718,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1823,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5009,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9228,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9228,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": true,
+        "person": {
+          "id": "#2",
+          "is_self": false,
+          "name": "Priya",
+          "relationship": "partner"
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 27.1,
+          "longitude": 327.063,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 3
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.47,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 1
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.6,
+            "longitude": 178.6399,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 8
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.0,
+            "longitude": 278.0425,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.7,
+            "longitude": 324.7395,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.5718,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1823,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5009,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9228,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9228,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India",
+      "name": "Someone else",
+      "relationship": "friend"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": true,
+        "person": {
+          "id": "#2",
+          "is_self": false,
+          "name": "Priya",
+          "relationship": "partner"
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 27.1,
+          "longitude": 327.063,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 3
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.47,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 1
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.6,
+            "longitude": 178.6399,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 8
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.0,
+            "longitude": 278.0425,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.7,
+            "longitude": 324.7395,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.5718,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1823,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5009,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9228,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9228,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-15",
+      "time": "06:30",
+      "latitude": 19.076,
+      "longitude": 72.8777,
+      "timezone": "Asia/Kolkata",
+      "place": "Mumbai, India",
+      "name": "Me again",
+      "relationship": "friend"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": true,
+        "person": {
+          "id": "#1",
+          "is_self": true,
+          "name": null,
+          "relationship": null
+        },
+        "birth": {
+          "date": "1990-03-15",
+          "time": "06:30",
+          "time_is_approximate": false,
+          "place": "Mumbai, India",
+          "latitude": 19.076,
+          "longitude": 72.8777,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-15T01:00:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 23.8,
+          "longitude": 323.8331,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 2
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Pisces",
+            "degree": 0.5,
+            "longitude": 330.4596,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 4,
+            "house": 2
+          },
+          "Moon": {
+            "sign": "Libra",
+            "degree": 10.6,
+            "longitude": 190.5567,
+            "nakshatra": "Swati",
+            "pada": 2,
+            "house": 9
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.8,
+            "longitude": 278.7781,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 26.6,
+            "longitude": 326.62,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.6284,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 15.0,
+            "longitude": 285.022,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.6,
+            "longitude": 269.5772,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.8701,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.8701,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": [
+              "Sun"
+            ]
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": []
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │   Me    │   Su    │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Mo    │         │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1962-07-01",
+      "time": "23:15",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "timezone": "Europe/London",
+      "place": "London",
+      "time_is_approximate": true
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": false,
+        "person": {
+          "id": "#3",
+          "is_self": false,
+          "name": null,
+          "relationship": null
+        },
+        "birth": {
+          "date": "1962-07-01",
+          "time": "23:15",
+          "time_is_approximate": true,
+          "place": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "utc": "1962-07-01T22:15:00Z"
+        },
+        "ascendant": {
+          "sign": "Capricorn",
+          "degree": 29.1,
+          "longitude": 299.0788,
+          "nakshatra": "Dhanishta",
+          "pada": 2
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Gemini",
+            "degree": 16.2,
+            "longitude": 76.2421,
+            "nakshatra": "Ardra",
+            "pada": 3,
+            "house": 6
+          },
+          "Moon": {
+            "sign": "Gemini",
+            "degree": 15.4,
+            "longitude": 75.4243,
+            "nakshatra": "Ardra",
+            "pada": 3,
+            "house": 6
+          },
+          "Mars": {
+            "sign": "Taurus",
+            "degree": 1.5,
+            "longitude": 31.5318,
+            "nakshatra": "Krittika",
+            "pada": 2,
+            "house": 5,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Taurus",
+            "degree": 24.6,
+            "longitude": 54.6428,
+            "nakshatra": "Mrigashira",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Aquarius",
+            "degree": 19.4,
+            "longitude": 319.36,
+            "nakshatra": "Shatabhisha",
+            "pada": 4,
+            "house": 2,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Cancer",
+            "degree": 23.9,
+            "longitude": 113.9278,
+            "nakshatra": "Ashlesha",
+            "pada": 3,
+            "house": 7,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Capricorn",
+            "degree": 16.8,
+            "longitude": 286.7924,
+            "nakshatra": "Shravana",
+            "pada": 3,
+            "house": 1,
+            "retrograde": true
+          },
+          "Rahu": {
+            "sign": "Cancer",
+            "degree": 17.0,
+            "longitude": 107.0496,
+            "nakshatra": "Ashlesha",
+            "pada": 1,
+            "house": 7
+          },
+          "Ketu": {
+            "sign": "Capricorn",
+            "degree": 17.0,
+            "longitude": 287.0496,
+            "nakshatra": "Shravana",
+            "pada": 3,
+            "house": 1
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Capricorn",
+            "bodies": [
+              "Saturn",
+              "Ketu"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Aquarius",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 3,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Taurus",
+            "bodies": [
+              "Mars",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Gemini",
+            "bodies": [
+              "Sun",
+              "Moon"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Cancer",
+            "bodies": [
+              "Venus",
+              "Rahu"
+            ]
+          },
+          {
+            "house": 8,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 9,
+            "sign": "Virgo",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 12,
+            "sign": "Sagittarius",
+            "bodies": []
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        },
+        "notes": [
+          "Birth time is approximate. The ascendant moves about one sign every two hours, so the ascendant, houses and house-based readings may be wrong; planet signs, nakshatras (except possibly the Moon's) and the dasha sequence are more reliable."
+        ]
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│         │  Sa Ke  │   Ju    │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │  Ma Me  │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │         │  Ve Ra  │  Su Mo  │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1962-07-01",
+      "time": "23:15",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "timezone": "Europe/London",
+      "place": "London",
+      "time_is_approximate": true,
+      "name": "  Nan  ",
+      "relationship": "family"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": true,
+        "person": {
+          "id": "#3",
+          "is_self": false,
+          "name": "Nan",
+          "relationship": "family"
+        },
+        "birth": {
+          "date": "1962-07-01",
+          "time": "23:15",
+          "time_is_approximate": true,
+          "place": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "utc": "1962-07-01T22:15:00Z"
+        },
+        "ascendant": {
+          "sign": "Capricorn",
+          "degree": 29.1,
+          "longitude": 299.0788,
+          "nakshatra": "Dhanishta",
+          "pada": 2
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Gemini",
+            "degree": 16.2,
+            "longitude": 76.2421,
+            "nakshatra": "Ardra",
+            "pada": 3,
+            "house": 6
+          },
+          "Moon": {
+            "sign": "Gemini",
+            "degree": 15.4,
+            "longitude": 75.4243,
+            "nakshatra": "Ardra",
+            "pada": 3,
+            "house": 6
+          },
+          "Mars": {
+            "sign": "Taurus",
+            "degree": 1.5,
+            "longitude": 31.5318,
+            "nakshatra": "Krittika",
+            "pada": 2,
+            "house": 5,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Taurus",
+            "degree": 24.6,
+            "longitude": 54.6428,
+            "nakshatra": "Mrigashira",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Aquarius",
+            "degree": 19.4,
+            "longitude": 319.36,
+            "nakshatra": "Shatabhisha",
+            "pada": 4,
+            "house": 2,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Cancer",
+            "degree": 23.9,
+            "longitude": 113.9278,
+            "nakshatra": "Ashlesha",
+            "pada": 3,
+            "house": 7,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Capricorn",
+            "degree": 16.8,
+            "longitude": 286.7924,
+            "nakshatra": "Shravana",
+            "pada": 3,
+            "house": 1,
+            "retrograde": true
+          },
+          "Rahu": {
+            "sign": "Cancer",
+            "degree": 17.0,
+            "longitude": 107.0496,
+            "nakshatra": "Ashlesha",
+            "pada": 1,
+            "house": 7
+          },
+          "Ketu": {
+            "sign": "Capricorn",
+            "degree": 17.0,
+            "longitude": 287.0496,
+            "nakshatra": "Shravana",
+            "pada": 3,
+            "house": 1
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Capricorn",
+            "bodies": [
+              "Saturn",
+              "Ketu"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Aquarius",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 3,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Taurus",
+            "bodies": [
+              "Mars",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Gemini",
+            "bodies": [
+              "Sun",
+              "Moon"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Cancer",
+            "bodies": [
+              "Venus",
+              "Rahu"
+            ]
+          },
+          {
+            "house": 8,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 9,
+            "sign": "Virgo",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 12,
+            "sign": "Sagittarius",
+            "bodies": []
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        },
+        "notes": [
+          "Birth time is approximate. The ascendant moves about one sign every two hours, so the ascendant, houses and house-based readings may be wrong; planet signs, nakshatras (except possibly the Moon's) and the dasha sequence are more reliable."
+        ]
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│         │  Sa Ke  │   Ju    │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │  Ma Me  │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │         │  Ve Ra  │  Su Mo  │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1962-07-01",
+      "time": "23:15",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "timezone": "Europe/London",
+      "place": "London",
+      "time_is_approximate": true,
+      "relationship": "other"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": true,
+        "person": {
+          "id": "#3",
+          "is_self": false,
+          "name": "Nan",
+          "relationship": "family"
+        },
+        "birth": {
+          "date": "1962-07-01",
+          "time": "23:15",
+          "time_is_approximate": true,
+          "place": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "utc": "1962-07-01T22:15:00Z"
+        },
+        "ascendant": {
+          "sign": "Capricorn",
+          "degree": 29.1,
+          "longitude": 299.0788,
+          "nakshatra": "Dhanishta",
+          "pada": 2
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Gemini",
+            "degree": 16.2,
+            "longitude": 76.2421,
+            "nakshatra": "Ardra",
+            "pada": 3,
+            "house": 6
+          },
+          "Moon": {
+            "sign": "Gemini",
+            "degree": 15.4,
+            "longitude": 75.4243,
+            "nakshatra": "Ardra",
+            "pada": 3,
+            "house": 6
+          },
+          "Mars": {
+            "sign": "Taurus",
+            "degree": 1.5,
+            "longitude": 31.5318,
+            "nakshatra": "Krittika",
+            "pada": 2,
+            "house": 5,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Taurus",
+            "degree": 24.6,
+            "longitude": 54.6428,
+            "nakshatra": "Mrigashira",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Aquarius",
+            "degree": 19.4,
+            "longitude": 319.36,
+            "nakshatra": "Shatabhisha",
+            "pada": 4,
+            "house": 2,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Cancer",
+            "degree": 23.9,
+            "longitude": 113.9278,
+            "nakshatra": "Ashlesha",
+            "pada": 3,
+            "house": 7,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Capricorn",
+            "degree": 16.8,
+            "longitude": 286.7924,
+            "nakshatra": "Shravana",
+            "pada": 3,
+            "house": 1,
+            "retrograde": true
+          },
+          "Rahu": {
+            "sign": "Cancer",
+            "degree": 17.0,
+            "longitude": 107.0496,
+            "nakshatra": "Ashlesha",
+            "pada": 1,
+            "house": 7
+          },
+          "Ketu": {
+            "sign": "Capricorn",
+            "degree": 17.0,
+            "longitude": 287.0496,
+            "nakshatra": "Shravana",
+            "pada": 3,
+            "house": 1
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Capricorn",
+            "bodies": [
+              "Saturn",
+              "Ketu"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Aquarius",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 3,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Taurus",
+            "bodies": [
+              "Mars",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Gemini",
+            "bodies": [
+              "Sun",
+              "Moon"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Cancer",
+            "bodies": [
+              "Venus",
+              "Rahu"
+            ]
+          },
+          {
+            "house": 8,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 9,
+            "sign": "Virgo",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 12,
+            "sign": "Sagittarius",
+            "bodies": []
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        },
+        "notes": [
+          "Birth time is approximate. The ascendant moves about one sign every two hours, so the ascendant, houses and house-based readings may be wrong; planet signs, nakshatras (except possibly the Moon's) and the dasha sequence are more reliable."
+        ]
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│         │  Sa Ke  │   Ju    │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │  Ma Me  │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │         │  Ve Ra  │  Su Mo  │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "list_my_people",
+    "args": {},
+    "isError": false,
+    "content": [
+      {
+        "people": [
+          {
+            "id": "#1",
+            "is_self": true,
+            "name": null,
+            "relationship": null,
+            "birth": {
+              "date": "1990-03-15",
+              "time": "06:30",
+              "time_is_approximate": false,
+              "place": "Mumbai, India"
+            },
+            "ascendant": "Aquarius",
+            "sun": "Pisces",
+            "moon": {
+              "sign": "Libra",
+              "nakshatra": "Swati",
+              "pada": 2
+            }
+          },
+          {
+            "id": "#2",
+            "is_self": false,
+            "name": "Priya",
+            "relationship": "partner",
+            "birth": {
+              "date": "1990-03-14",
+              "time": "06:40",
+              "time_is_approximate": false,
+              "place": "Pune, India"
+            },
+            "ascendant": "Aquarius",
+            "sun": "Aquarius",
+            "moon": {
+              "sign": "Virgo",
+              "nakshatra": "Chitra",
+              "pada": 2
+            }
+          },
+          {
+            "id": "#3",
+            "is_self": false,
+            "name": "Nan",
+            "relationship": "family",
+            "birth": {
+              "date": "1962-07-01",
+              "time": "23:15",
+              "time_is_approximate": true,
+              "place": "London"
+            },
+            "ascendant": "Capricorn",
+            "sun": "Gemini",
+            "moon": {
+              "sign": "Gemini",
+              "nakshatra": "Ardra",
+              "pada": 3
+            }
+          }
+        ]
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_chart",
+    "args": {
+      "person_id": "#2"
+    },
+    "isError": false,
+    "content": [
+      {
+        "person": {
+          "id": "#2",
+          "is_self": false,
+          "name": "Priya",
+          "relationship": "partner"
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 27.1,
+          "longitude": 327.063,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 3
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.47,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 1
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.6,
+            "longitude": 178.6399,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 8
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.0,
+            "longitude": 278.0425,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.7,
+            "longitude": 324.7395,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.5718,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1823,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5009,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9228,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9228,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_dasha_timeline",
+    "args": {
+      "person_id": "#3",
+      "as_of": "2026-01-01"
+    },
+    "isError": false,
+    "content": [
+      {
+        "person": {
+          "id": "#3",
+          "is_self": false,
+          "name": "Nan",
+          "relationship": "family"
+        },
+        "birth": {
+          "date": "1962-07-01",
+          "time": "23:15",
+          "time_is_approximate": true,
+          "place": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "utc": "1962-07-01T22:15:00Z"
+        },
+        "as_of": "2026-01-01",
+        "moon_nakshatra": "Ardra",
+        "birth_nakshatra_lord": "Rahu",
+        "balance_at_birth_years": 6.18,
+        "current_mahadasha": {
+          "lord": "Ketu",
+          "start": "2020-09-04",
+          "end": "2027-09-04"
+        },
+        "current_antardasha": {
+          "lord": "Saturn",
+          "start": "2025-07-29",
+          "end": "2026-09-07"
+        },
+        "antardashas_in_current_mahadasha": [
+          {
+            "lord": "Ketu",
+            "start": "2020-09-04",
+            "end": "2021-01-31"
+          },
+          {
+            "lord": "Venus",
+            "start": "2021-01-31",
+            "end": "2022-04-02"
+          },
+          {
+            "lord": "Sun",
+            "start": "2022-04-02",
+            "end": "2022-08-08"
+          },
+          {
+            "lord": "Moon",
+            "start": "2022-08-08",
+            "end": "2023-03-09"
+          },
+          {
+            "lord": "Mars",
+            "start": "2023-03-09",
+            "end": "2023-08-05"
+          },
+          {
+            "lord": "Rahu",
+            "start": "2023-08-05",
+            "end": "2024-08-22"
+          },
+          {
+            "lord": "Jupiter",
+            "start": "2024-08-22",
+            "end": "2025-07-29"
+          },
+          {
+            "lord": "Saturn",
+            "start": "2025-07-29",
+            "end": "2026-09-07"
+          },
+          {
+            "lord": "Mercury",
+            "start": "2026-09-07",
+            "end": "2027-09-04"
+          }
+        ],
+        "mahadashas": [
+          {
+            "lord": "Rahu",
+            "start": "1962-07-01",
+            "end": "1968-09-04"
+          },
+          {
+            "lord": "Jupiter",
+            "start": "1968-09-04",
+            "end": "1984-09-04"
+          },
+          {
+            "lord": "Saturn",
+            "start": "1984-09-04",
+            "end": "2003-09-04"
+          },
+          {
+            "lord": "Mercury",
+            "start": "2003-09-04",
+            "end": "2020-09-04"
+          },
+          {
+            "lord": "Ketu",
+            "start": "2020-09-04",
+            "end": "2027-09-04"
+          },
+          {
+            "lord": "Venus",
+            "start": "2027-09-04",
+            "end": "2047-09-04"
+          },
+          {
+            "lord": "Sun",
+            "start": "2047-09-04",
+            "end": "2053-09-04"
+          },
+          {
+            "lord": "Moon",
+            "start": "2053-09-04",
+            "end": "2063-09-04"
+          },
+          {
+            "lord": "Mars",
+            "start": "2063-09-04",
+            "end": "2070-09-04"
+          },
+          {
+            "lord": "Rahu",
+            "start": "2070-09-04",
+            "end": "2088-09-04"
+          },
+          {
+            "lord": "Jupiter",
+            "start": "2088-09-04",
+            "end": "2104-09-05"
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)",
+          "dasha": "Vimshottari, 365.25-day years, from the Moon's nakshatra at birth"
+        },
+        "notes": [
+          "Birth time is approximate. The ascendant moves about one sign every two hours, so the ascendant, houses and house-based readings may be wrong; planet signs, nakshatras (except possibly the Moon's) and the dasha sequence are more reliable."
+        ]
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_transits",
+    "args": {
+      "person_id": "#3",
+      "on": "2026-05-05"
+    },
+    "isError": false,
+    "content": [
+      {
+        "person": {
+          "id": "#3",
+          "is_self": false,
+          "name": "Nan",
+          "relationship": "family"
+        },
+        "date": "2026-05-05",
+        "timezone": "Etc/UTC",
+        "computed_at": "2026-05-05T12:00:00Z",
+        "sky": {
+          "vara_ruler": "Mars",
+          "tithi": 19,
+          "paksha": "waning",
+          "moon_phase": "full moon"
+        },
+        "positions": {
+          "Sun": {
+            "sign": "Aries",
+            "degree": 20.8,
+            "longitude": 20.7809,
+            "nakshatra": "Bharani",
+            "pada": 3,
+            "house": 4
+          },
+          "Moon": {
+            "sign": "Sagittarius",
+            "degree": 2.3,
+            "longitude": 242.2653,
+            "nakshatra": "Mula",
+            "pada": 1,
+            "house": 12
+          },
+          "Mars": {
+            "sign": "Pisces",
+            "degree": 25.6,
+            "longitude": 355.5878,
+            "nakshatra": "Revati",
+            "pada": 3,
+            "retrograde": false,
+            "house": 3
+          },
+          "Mercury": {
+            "sign": "Aries",
+            "degree": 10.4,
+            "longitude": 10.4374,
+            "nakshatra": "Ashwini",
+            "pada": 4,
+            "retrograde": false,
+            "house": 4
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 25.3,
+            "longitude": 85.3349,
+            "nakshatra": "Punarvasu",
+            "pada": 2,
+            "retrograde": false,
+            "house": 6
+          },
+          "Venus": {
+            "sign": "Taurus",
+            "degree": 19.5,
+            "longitude": 49.5013,
+            "nakshatra": "Rohini",
+            "pada": 3,
+            "retrograde": false,
+            "house": 5
+          },
+          "Saturn": {
+            "sign": "Pisces",
+            "degree": 15.4,
+            "longitude": 345.4203,
+            "nakshatra": "Uttara Bhadrapada",
+            "pada": 4,
+            "retrograde": false,
+            "house": 3
+          },
+          "Rahu": {
+            "sign": "Aquarius",
+            "degree": 11.4,
+            "longitude": 311.3514,
+            "nakshatra": "Shatabhisha",
+            "pada": 2,
+            "house": 2
+          },
+          "Ketu": {
+            "sign": "Leo",
+            "degree": 11.4,
+            "longitude": 131.3514,
+            "nakshatra": "Magha",
+            "pada": 4,
+            "house": 8
+          }
+        },
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)",
+          "dasha": "Vimshottari, 365.25-day years, from the Moon's nakshatra at birth"
+        },
+        "natal_ascendant": "Capricorn",
+        "current_dasha": {
+          "mahadasha": {
+            "lord": "Ketu",
+            "start": "2020-09-04",
+            "end": "2027-09-04"
+          },
+          "antardasha": {
+            "lord": "Saturn",
+            "start": "2025-07-29",
+            "end": "2026-09-07"
+          }
+        },
+        "natal_contacts": [
+          {
+            "transit_body": "Sun",
+            "sign": "Aries",
+            "natal_house": 4,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Libra",
+                "natal_house": 10,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Moon",
+            "sign": "Sagittarius",
+            "natal_house": 12,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Gemini",
+                "natal_house": 6,
+                "natal_bodies": [
+                  "Sun",
+                  "Moon"
+                ]
+              }
+            ]
+          },
+          {
+            "transit_body": "Mars",
+            "sign": "Pisces",
+            "natal_house": 3,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "4th",
+                "sign": "Gemini",
+                "natal_house": 6,
+                "natal_bodies": [
+                  "Sun",
+                  "Moon"
+                ]
+              },
+              {
+                "aspect": "7th",
+                "sign": "Virgo",
+                "natal_house": 9,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "8th",
+                "sign": "Libra",
+                "natal_house": 10,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Mercury",
+            "sign": "Aries",
+            "natal_house": 4,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Libra",
+                "natal_house": 10,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Jupiter",
+            "sign": "Gemini",
+            "natal_house": 6,
+            "natal_bodies_in_same_sign": [
+              "Sun",
+              "Moon"
+            ],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "5th",
+                "sign": "Libra",
+                "natal_house": 10,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "7th",
+                "sign": "Sagittarius",
+                "natal_house": 12,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "9th",
+                "sign": "Aquarius",
+                "natal_house": 2,
+                "natal_bodies": [
+                  "Jupiter"
+                ]
+              }
+            ]
+          },
+          {
+            "transit_body": "Venus",
+            "sign": "Taurus",
+            "natal_house": 5,
+            "natal_bodies_in_same_sign": [
+              "Mars",
+              "Mercury"
+            ],
+            "conjunctions_within_orb": [
+              {
+                "natal_body": "Mercury",
+                "orb_degrees": 5.1
+              }
+            ],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Scorpio",
+                "natal_house": 11,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Saturn",
+            "sign": "Pisces",
+            "natal_house": 3,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "3rd",
+                "sign": "Taurus",
+                "natal_house": 5,
+                "natal_bodies": [
+                  "Mars",
+                  "Mercury"
+                ]
+              },
+              {
+                "aspect": "7th",
+                "sign": "Virgo",
+                "natal_house": 9,
+                "natal_bodies": []
+              },
+              {
+                "aspect": "10th",
+                "sign": "Sagittarius",
+                "natal_house": 12,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Rahu",
+            "sign": "Aquarius",
+            "natal_house": 2,
+            "natal_bodies_in_same_sign": [
+              "Jupiter"
+            ],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Leo",
+                "natal_house": 8,
+                "natal_bodies": []
+              }
+            ]
+          },
+          {
+            "transit_body": "Ketu",
+            "sign": "Leo",
+            "natal_house": 8,
+            "natal_bodies_in_same_sign": [],
+            "conjunctions_within_orb": [],
+            "aspects_natal_houses": [
+              {
+                "aspect": "7th",
+                "sign": "Aquarius",
+                "natal_house": 2,
+                "natal_bodies": [
+                  "Jupiter"
+                ]
+              }
+            ]
+          }
+        ],
+        "sade_sati": {
+          "active": false,
+          "natal_moon_sign": "Gemini",
+          "transit_saturn_sign": "Pisces"
+        },
+        "notes": [
+          "Birth time is approximate. The ascendant moves about one sign every two hours, so the ascendant, houses and house-based readings may be wrong; planet signs, nakshatras (except possibly the Moon's) and the dasha sequence are more reliable."
+        ]
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "07:10",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India",
+      "person_id": "#2",
+      "name": "Priya S"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": false,
+        "person": {
+          "id": "#2",
+          "is_self": false,
+          "name": "Priya S",
+          "relationship": "partner"
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "07:10",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:40:00Z"
+        },
+        "ascendant": {
+          "sign": "Pisces",
+          "degree": 6.6,
+          "longitude": 336.635,
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 1
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.4907,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 12
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.9,
+            "longitude": 178.8911,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 7
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.1,
+            "longitude": 278.0579,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 11,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.8,
+            "longitude": 324.7788,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.573,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 4,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1998,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 11,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5025,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 10,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9217,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 11
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9217,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 5
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 2,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 5,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 7,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 8,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 9,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 11,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│  Su Me  │         │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│Ma Ve Ra │                   │   Ju    │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│   Sa    │                   │   Ke    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │         │   Mo    │         │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "07:10",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India",
+      "person_id": "#2",
+      "name": "",
+      "relationship": "friend"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": false,
+        "person": {
+          "id": "#2",
+          "is_self": false,
+          "name": null,
+          "relationship": "friend"
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "07:10",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:40:00Z"
+        },
+        "ascendant": {
+          "sign": "Pisces",
+          "degree": 6.6,
+          "longitude": 336.635,
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 1
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.4907,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 12
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.9,
+            "longitude": 178.8911,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 7
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.1,
+            "longitude": 278.0579,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 11,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.8,
+            "longitude": 324.7788,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.573,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 4,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1998,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 11,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5025,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 10,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9217,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 11
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9217,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 5
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 2,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 5,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 7,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 8,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 9,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 11,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│  Su Me  │         │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│Ma Ve Ra │                   │   Ju    │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│   Sa    │                   │   Ke    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │         │   Mo    │         │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India",
+      "person_id": "#1"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "invalid_input",
+        "message": "That person_id is the signed-in user's own chart. Use save_my_birth_details to change their own birth details."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India",
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "invalid_input",
+        "message": "Name is too long (maximum is 80 characters)"
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India",
+      "relationship": "enemy"
+    },
+    "isError": true,
+    "content": [
+      "Invalid arguments: value at `/relationship` is not one of: [\"partner\", \"friend\", \"family\", \"other\"]"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "noon",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "invalid_input",
+        "message": "Birth time must be a local clock time like 06:40 or 18:40. If unknown, use 12:00 and set time_is_approximate."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India",
+      "person_id": 999999
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "person_not_found",
+        "message": "No saved person has that person_id. Call list_my_people to see the saved people and their ids, or omit person_id for the signed-in user's own chart."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "place": "Pune"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": false,
+        "person": {
+          "id": "#4",
+          "is_self": false,
+          "name": null,
+          "relationship": null
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, Maharashtra, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 27.1,
+          "longitude": 327.063,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 3
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.47,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 1
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.6,
+            "longitude": 178.6399,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 8
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.0,
+            "longitude": 278.0425,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.7,
+            "longitude": 324.7395,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.5718,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1823,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5009,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9228,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9228,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "place": "Nowhere"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "invalid_input",
+        "message": "Couldn't find a place called \"Nowhere\". Try adding the state or country, or pass latitude and longitude."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_my_birth_details",
+    "args": {
+      "date": "1990-03-14"
+    },
+    "isError": true,
+    "content": [
+      "Missing required arguments: time"
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "save_my_birth_details",
+    "args": {
+      "date": "1990-03-15",
+      "time": "soon",
+      "latitude": 19.076,
+      "longitude": 72.8777,
+      "timezone": "Asia/Kolkata",
+      "place": "Mumbai, India"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "invalid_input",
+        "message": "Birth time must be a local clock time like 06:40 or 18:40. If unknown, use 12:00 and set time_is_approximate."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_chart",
+    "args": {
+      "person_id": 999999
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "person_not_found",
+        "message": "No saved person has that person_id. Call list_my_people to see the saved people and their ids, or omit person_id for the signed-in user's own chart."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "get_my_chart",
+    "args": {
+      "person_id": 1.5
+    },
+    "isError": true,
+    "content": [
+      "Invalid arguments: value at `/person_id` is not an integer"
+    ],
+    "error": null
+  },
+  {
+    "who": "other",
+    "tool": "list_my_people",
+    "args": {},
+    "isError": false,
+    "content": [
+      {
+        "people": []
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "other",
+    "tool": "get_my_chart",
+    "args": {
+      "person_id": "#2"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "person_not_found",
+        "message": "No saved person has that person_id. Call list_my_people to see the saved people and their ids, or omit person_id for the signed-in user's own chart."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "other",
+    "tool": "save_person",
+    "args": {
+      "date": "1962-07-01",
+      "time": "23:15",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "timezone": "Europe/London",
+      "place": "London",
+      "time_is_approximate": true,
+      "person_id": "#2"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "person_not_found",
+        "message": "No saved person has that person_id. Call list_my_people to see the saved people and their ids, or omit person_id for the signed-in user's own chart."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "other",
+    "tool": "get_my_transits",
+    "args": {
+      "person_id": "#1"
+    },
+    "isError": true,
+    "content": [
+      {
+        "error": "person_not_found",
+        "message": "No saved person has that person_id. Call list_my_people to see the saved people and their ids, or omit person_id for the signed-in user's own chart."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "other",
+    "tool": "save_person",
+    "args": {
+      "date": "1990-03-14",
+      "time": "06:40",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "place": "Pune, India",
+      "name": "Solo"
+    },
+    "isError": false,
+    "content": [
+      {
+        "saved": true,
+        "already_saved": false,
+        "person": {
+          "id": "#5",
+          "is_self": false,
+          "name": "Solo",
+          "relationship": null
+        },
+        "birth": {
+          "date": "1990-03-14",
+          "time": "06:40",
+          "time_is_approximate": false,
+          "place": "Pune, India",
+          "latitude": 18.5204,
+          "longitude": 73.8567,
+          "timezone": "Asia/Kolkata",
+          "utc": "1990-03-14T01:10:00Z"
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 27.1,
+          "longitude": 327.063,
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 3
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Aquarius",
+            "degree": 29.5,
+            "longitude": 329.47,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3,
+            "house": 1
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.6,
+            "longitude": 178.6399,
+            "nakshatra": "Chitra",
+            "pada": 2,
+            "house": 8
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 8.0,
+            "longitude": 278.0425,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 4,
+            "house": 12,
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aquarius",
+            "degree": 24.7,
+            "longitude": 324.7395,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 2,
+            "house": 1,
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "degree": 7.6,
+            "longitude": 67.5718,
+            "nakshatra": "Ardra",
+            "pada": 1,
+            "house": 5,
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 14.2,
+            "longitude": 284.1823,
+            "nakshatra": "Shravana",
+            "pada": 2,
+            "house": 12,
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Sagittarius",
+            "degree": 29.5,
+            "longitude": 269.5009,
+            "nakshatra": "Uttara Ashadha",
+            "pada": 1,
+            "house": 11,
+            "retrograde": false
+          },
+          "Rahu": {
+            "sign": "Capricorn",
+            "degree": 20.9,
+            "longitude": 290.9228,
+            "nakshatra": "Shravana",
+            "pada": 4,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Cancer",
+            "degree": 20.9,
+            "longitude": 110.9228,
+            "nakshatra": "Ashlesha",
+            "pada": 2,
+            "house": 6
+          }
+        },
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aquarius",
+            "bodies": [
+              "Sun",
+              "Mercury"
+            ]
+          },
+          {
+            "house": 2,
+            "sign": "Pisces",
+            "bodies": []
+          },
+          {
+            "house": 3,
+            "sign": "Aries",
+            "bodies": []
+          },
+          {
+            "house": 4,
+            "sign": "Taurus",
+            "bodies": []
+          },
+          {
+            "house": 5,
+            "sign": "Gemini",
+            "bodies": [
+              "Jupiter"
+            ]
+          },
+          {
+            "house": 6,
+            "sign": "Cancer",
+            "bodies": [
+              "Ketu"
+            ]
+          },
+          {
+            "house": 7,
+            "sign": "Leo",
+            "bodies": []
+          },
+          {
+            "house": 8,
+            "sign": "Virgo",
+            "bodies": [
+              "Moon"
+            ]
+          },
+          {
+            "house": 9,
+            "sign": "Libra",
+            "bodies": []
+          },
+          {
+            "house": 10,
+            "sign": "Scorpio",
+            "bodies": []
+          },
+          {
+            "house": 11,
+            "sign": "Sagittarius",
+            "bodies": [
+              "Saturn"
+            ]
+          },
+          {
+            "house": 12,
+            "sign": "Capricorn",
+            "bodies": [
+              "Mars",
+              "Venus",
+              "Rahu"
+            ]
+          }
+        ],
+        "conventions": {
+          "zodiac": "sidereal",
+          "ayanamsa": "Lahiri (Chitrapaksha)",
+          "houses": "whole sign, counted from the ascendant's sign",
+          "nodes": "mean node (Ketu exactly opposite Rahu)",
+          "ephemeris": "Swiss Ephemeris (Moshier)"
+        }
+      },
+      "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+    ],
+    "error": null
+  },
+  {
+    "who": "other",
+    "tool": "get_my_chart",
+    "args": {},
+    "isError": true,
+    "content": [
+      {
+        "error": "no_birth_details",
+        "message": "The signed-in user hasn't saved their own birth details yet. If they want their own chart, ask for their birth date, time and place, then call save_my_birth_details (or they can add them at https://dasha.fm/chart). If the chart is for someone else, don't use save_my_birth_details: call calculate_natal_chart (nothing is stored) or save_person."
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "other",
+    "tool": "list_my_people",
+    "args": {},
+    "isError": false,
+    "content": [
+      {
+        "people": [
+          {
+            "id": "#5",
+            "is_self": false,
+            "name": "Solo",
+            "relationship": null,
+            "birth": {
+              "date": "1990-03-14",
+              "time": "06:40",
+              "time_is_approximate": false,
+              "place": "Pune, India"
+            },
+            "ascendant": "Aquarius",
+            "sun": "Aquarius",
+            "moon": {
+              "sign": "Virgo",
+              "nakshatra": "Chitra",
+              "pada": 2
+            }
+          }
+        ]
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "list_my_people",
+    "args": {},
+    "isError": false,
+    "content": [
+      {
+        "people": [
+          {
+            "id": "#1",
+            "is_self": true,
+            "name": null,
+            "relationship": null,
+            "birth": {
+              "date": "1990-03-15",
+              "time": "06:30",
+              "time_is_approximate": false,
+              "place": "Mumbai, India"
+            },
+            "ascendant": "Aquarius",
+            "sun": "Pisces",
+            "moon": {
+              "sign": "Libra",
+              "nakshatra": "Swati",
+              "pada": 2
+            }
+          },
+          {
+            "id": "#2",
+            "is_self": false,
+            "name": null,
+            "relationship": "friend",
+            "birth": {
+              "date": "1990-03-14",
+              "time": "07:10",
+              "time_is_approximate": false,
+              "place": "Pune, India"
+            },
+            "ascendant": "Pisces",
+            "sun": "Aquarius",
+            "moon": {
+              "sign": "Virgo",
+              "nakshatra": "Chitra",
+              "pada": 2
+            }
+          },
+          {
+            "id": "#3",
+            "is_self": false,
+            "name": "Nan",
+            "relationship": "family",
+            "birth": {
+              "date": "1962-07-01",
+              "time": "23:15",
+              "time_is_approximate": true,
+              "place": "London"
+            },
+            "ascendant": "Capricorn",
+            "sun": "Gemini",
+            "moon": {
+              "sign": "Gemini",
+              "nakshatra": "Ardra",
+              "pada": 3
+            }
+          },
+          {
+            "id": "#4",
+            "is_self": false,
+            "name": null,
+            "relationship": null,
+            "birth": {
+              "date": "1990-03-14",
+              "time": "06:40",
+              "time_is_approximate": false,
+              "place": "Pune, Maharashtra, India"
+            },
+            "ascendant": "Aquarius",
+            "sun": "Aquarius",
+            "moon": {
+              "sign": "Virgo",
+              "nakshatra": "Chitra",
+              "pada": 2
+            }
+          }
+        ]
+      }
+    ],
+    "error": null
+  },
+  {
+    "who": "me",
+    "tool": "nope",
+    "args": {},
+    "isError": null,
+    "content": null,
+    "error": {
+      "code": -32602,
+      "message": "Invalid params",
+      "data": "Tool not found: nope"
+    }
+  }
+]

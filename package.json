@@ -1,0 +1,26 @@
+{
+  "name": "dasha-worker",
+  "version": "0.1.0",
+  "description": "Dasha.fm on Cloudflare Workers: Vedic chart calculations over MCP",
+  "private": true,
+  "repository": "github:arvindang/dasha-worker",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "typecheck": "tsc -p .",
+    "test": "test/run.sh"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "bcryptjs": "3.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261124.2",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "typescript": "7.0.2",
+    "wrangler": "4.166.0"
+  },
+  "license": "AGPL-3.0-only"
+}

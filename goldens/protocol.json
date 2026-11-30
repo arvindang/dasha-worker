@@ -1,0 +1,2659 @@
+{
+  "open.initialize": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {
+          "tools": {
+            "listChanged": true
+          },
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "listChanged": true
+          },
+          "logging": {}
+        },
+        "serverInfo": {
+          "name": "dasha-fm",
+          "title": "Dasha.fm",
+          "version": "2.0.0",
+          "websiteUrl": "https://dasha.fm/"
+        },
+        "instructions": "Dasha.fm calculates Vedic (sidereal, Lahiri) astrology charts with the Swiss Ephemeris.\nIt computes; you interpret. Never estimate planetary positions, ascendants, nakshatras or\ndasha dates yourself — call a tool. Pass birth time as the local clock time from the birth\nrecord; timezones and historical daylight saving are handled for you. For transits, pass the\nuser's current timezone as user_timezone so \"today\" is their today. Each result includes\nits calculation conventions; mention them when precision matters.\n"
+      }
+    }
+  },
+  "open.initialize.2025-11-25": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "tools": {
+            "listChanged": true
+          },
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "listChanged": true
+          },
+          "logging": {}
+        },
+        "serverInfo": {
+          "icons": [
+            {
+              "mimeType": "image/png",
+              "sizes": [
+                "180x180"
+              ],
+              "src": "https://dasha.fm/favicon.png"
+            }
+          ],
+          "name": "dasha-fm",
+          "title": "Dasha.fm",
+          "version": "2.0.0",
+          "websiteUrl": "https://dasha.fm/"
+        },
+        "instructions": "Dasha.fm calculates Vedic (sidereal, Lahiri) astrology charts with the Swiss Ephemeris.\nIt computes; you interpret. Never estimate planetary positions, ascendants, nakshatras or\ndasha dates yourself — call a tool. Pass birth time as the local clock time from the birth\nrecord; timezones and historical daylight saving are handled for you. For transits, pass the\nuser's current timezone as user_timezone so \"today\" is their today. Each result includes\nits calculation conventions; mention them when precision matters.\n"
+      }
+    }
+  },
+  "open.discover": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "supportedVersions": [
+          "2026-07-28"
+        ],
+        "capabilities": {
+          "tools": {
+            "listChanged": true
+          },
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "listChanged": true
+          },
+          "logging": {}
+        },
+        "instructions": "Dasha.fm calculates Vedic (sidereal, Lahiri) astrology charts with the Swiss Ephemeris.\nIt computes; you interpret. Never estimate planetary positions, ascendants, nakshatras or\ndasha dates yourself — call a tool. Pass birth time as the local clock time from the birth\nrecord; timezones and historical daylight saving are handled for you. For transits, pass the\nuser's current timezone as user_timezone so \"today\" is their today. Each result includes\nits calculation conventions; mention them when precision matters.\n",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "icons": [
+              {
+                "mimeType": "image/png",
+                "sizes": [
+                  "180x180"
+                ],
+                "src": "https://dasha.fm/favicon.png"
+              }
+            ],
+            "name": "dasha-fm",
+            "title": "Dasha.fm",
+            "version": "2.0.0",
+            "websiteUrl": "https://dasha.fm/"
+          }
+        },
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "resultType": "complete"
+      }
+    }
+  },
+  "open.tools.legacy": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "tools": [
+          {
+            "name": "find_birth_place",
+            "title": "Find birth place",
+            "description": "Look up a birth place and return candidate matches with latitude, longitude and IANA timezone. Use it when a place name is ambiguous (e.g. \"Springfield\") so you can confirm the right one with the user, then pass its coordinates to the chart tools.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "description": "City or town, ideally with region/country, e.g. \"Pune, India\"."
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": true,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "calculate_natal_chart",
+            "title": "Calculate Vedic natal chart",
+            "description": "Calculate a Vedic (sidereal, Lahiri) natal chart from birth date, time and place: ascendant, the nine grahas with sign, degree, nakshatra, pada, whole-sign house and retrograde flag, a house-by-house table, and a North Indian ASCII chart. Always use this instead of estimating planetary positions yourself. Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_dasha_timeline",
+            "title": "Get Vimshottari dasha timeline",
+            "description": "Calculate the Vimshottari dasha timeline from birth details: the current mahadasha and antardasha with exact dates, every antardasha in the current mahadasha, and all mahadashas across the lifetime. Use this for questions like \"what period am I in?\" or \"when does my Saturn dasha start?\". Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                },
+                "as_of": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Date to evaluate the current period at (YYYY-MM-DD). Defaults to today."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_transits",
+            "title": "Get Vedic transits",
+            "description": "Calculate sidereal planetary positions right now or on a date, plus that day's tithi, paksha, weekday ruler and moon phase. If birth details are included, transits are also placed in the natal houses and matched against the natal chart: planets transiting over natal planets, Vedic aspects (graha drishti) onto natal houses, Sade Sati status, and the current mahadasha and antardasha. Pass user_timezone. Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "on": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Transit date (YYYY-MM-DD) in the user's timezone. Omit for right now, which is the most precise for the fast-moving Moon. A given date is computed at 12:00 local time."
+                },
+                "user_timezone": {
+                  "type": "string",
+                  "description": "IANA timezone where the user is now (not their birth place), e.g. America/Los_Angeles. Sets what \"today\" means and the local noon used for a given date. Defaults to UTC, so pass it whenever you know or can infer it."
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Optional. Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Optional. Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Optional. Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Optional. Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Optional. Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional. Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "Optional. True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "open.tools.modern": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "tools": [
+          {
+            "name": "find_birth_place",
+            "title": "Find birth place",
+            "description": "Look up a birth place and return candidate matches with latitude, longitude and IANA timezone. Use it when a place name is ambiguous (e.g. \"Springfield\") so you can confirm the right one with the user, then pass its coordinates to the chart tools.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "description": "City or town, ideally with region/country, e.g. \"Pune, India\"."
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": true,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "calculate_natal_chart",
+            "title": "Calculate Vedic natal chart",
+            "description": "Calculate a Vedic (sidereal, Lahiri) natal chart from birth date, time and place: ascendant, the nine grahas with sign, degree, nakshatra, pada, whole-sign house and retrograde flag, a house-by-house table, and a North Indian ASCII chart. Always use this instead of estimating planetary positions yourself. Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_dasha_timeline",
+            "title": "Get Vimshottari dasha timeline",
+            "description": "Calculate the Vimshottari dasha timeline from birth details: the current mahadasha and antardasha with exact dates, every antardasha in the current mahadasha, and all mahadashas across the lifetime. Use this for questions like \"what period am I in?\" or \"when does my Saturn dasha start?\". Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                },
+                "as_of": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Date to evaluate the current period at (YYYY-MM-DD). Defaults to today."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_transits",
+            "title": "Get Vedic transits",
+            "description": "Calculate sidereal planetary positions right now or on a date, plus that day's tithi, paksha, weekday ruler and moon phase. If birth details are included, transits are also placed in the natal houses and matched against the natal chart: planets transiting over natal planets, Vedic aspects (graha drishti) onto natal houses, Sade Sati status, and the current mahadasha and antardasha. Pass user_timezone. Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "on": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Transit date (YYYY-MM-DD) in the user's timezone. Omit for right now, which is the most precise for the fast-moving Moon. A given date is computed at 12:00 local time."
+                },
+                "user_timezone": {
+                  "type": "string",
+                  "description": "IANA timezone where the user is now (not their birth place), e.g. America/Los_Angeles. Sets what \"today\" means and the local noon used for a given date. Defaults to UTC, so pass it whenever you know or can infer it."
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Optional. Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Optional. Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Optional. Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Optional. Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Optional. Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional. Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "Optional. True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          }
+        ],
+        "resultType": "complete"
+      }
+    }
+  },
+  "open.missing_args": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Missing required arguments: date, time"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "open.unknown_tool": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params",
+        "data": "Tool not found: nope"
+      }
+    }
+  },
+  "open.ping": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {}
+    }
+  },
+  "account.initialize": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {
+          "tools": {
+            "listChanged": true
+          },
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "listChanged": true
+          },
+          "logging": {}
+        },
+        "serverInfo": {
+          "name": "dasha-fm",
+          "title": "Dasha.fm",
+          "version": "2.0.0",
+          "websiteUrl": "https://dasha.fm/"
+        },
+        "instructions": "Dasha.fm calculates Vedic (sidereal, Lahiri) astrology charts with the Swiss Ephemeris.\nIt computes; you interpret. Never estimate planetary positions, ascendants, nakshatras or\ndasha dates yourself — call a tool. Pass birth time as the local clock time from the birth\nrecord; timezones and historical daylight saving are handled for you. For transits, pass the\nuser's current timezone as user_timezone so \"today\" is their today. Each result includes\nits calculation conventions; mention them when precision matters.\nWhen the user asks about someone else, call list_my_people first and pass that person's id\nas person_id to the get_my_* tools. Never save another person's details with\nsave_my_birth_details; that is only for the user's own chart. Use save_person instead.\n"
+      }
+    }
+  },
+  "account.initialize.2025-11-25": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "tools": {
+            "listChanged": true
+          },
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "listChanged": true
+          },
+          "logging": {}
+        },
+        "serverInfo": {
+          "icons": [
+            {
+              "mimeType": "image/png",
+              "sizes": [
+                "180x180"
+              ],
+              "src": "https://dasha.fm/favicon.png"
+            }
+          ],
+          "name": "dasha-fm",
+          "title": "Dasha.fm",
+          "version": "2.0.0",
+          "websiteUrl": "https://dasha.fm/"
+        },
+        "instructions": "Dasha.fm calculates Vedic (sidereal, Lahiri) astrology charts with the Swiss Ephemeris.\nIt computes; you interpret. Never estimate planetary positions, ascendants, nakshatras or\ndasha dates yourself — call a tool. Pass birth time as the local clock time from the birth\nrecord; timezones and historical daylight saving are handled for you. For transits, pass the\nuser's current timezone as user_timezone so \"today\" is their today. Each result includes\nits calculation conventions; mention them when precision matters.\nWhen the user asks about someone else, call list_my_people first and pass that person's id\nas person_id to the get_my_* tools. Never save another person's details with\nsave_my_birth_details; that is only for the user's own chart. Use save_person instead.\n"
+      }
+    }
+  },
+  "account.discover": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "supportedVersions": [
+          "2026-07-28"
+        ],
+        "capabilities": {
+          "tools": {
+            "listChanged": true
+          },
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "listChanged": true
+          },
+          "logging": {}
+        },
+        "instructions": "Dasha.fm calculates Vedic (sidereal, Lahiri) astrology charts with the Swiss Ephemeris.\nIt computes; you interpret. Never estimate planetary positions, ascendants, nakshatras or\ndasha dates yourself — call a tool. Pass birth time as the local clock time from the birth\nrecord; timezones and historical daylight saving are handled for you. For transits, pass the\nuser's current timezone as user_timezone so \"today\" is their today. Each result includes\nits calculation conventions; mention them when precision matters.\nWhen the user asks about someone else, call list_my_people first and pass that person's id\nas person_id to the get_my_* tools. Never save another person's details with\nsave_my_birth_details; that is only for the user's own chart. Use save_person instead.\n",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "icons": [
+              {
+                "mimeType": "image/png",
+                "sizes": [
+                  "180x180"
+                ],
+                "src": "https://dasha.fm/favicon.png"
+              }
+            ],
+            "name": "dasha-fm",
+            "title": "Dasha.fm",
+            "version": "2.0.0",
+            "websiteUrl": "https://dasha.fm/"
+          }
+        },
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "resultType": "complete"
+      }
+    }
+  },
+  "account.tools.legacy": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "tools": [
+          {
+            "name": "find_birth_place",
+            "title": "Find birth place",
+            "description": "Look up a birth place and return candidate matches with latitude, longitude and IANA timezone. Use it when a place name is ambiguous (e.g. \"Springfield\") so you can confirm the right one with the user, then pass its coordinates to the chart tools.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "description": "City or town, ideally with region/country, e.g. \"Pune, India\"."
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": true,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "calculate_natal_chart",
+            "title": "Calculate Vedic natal chart",
+            "description": "Calculate a Vedic (sidereal, Lahiri) natal chart from birth date, time and place: ascendant, the nine grahas with sign, degree, nakshatra, pada, whole-sign house and retrograde flag, a house-by-house table, and a North Indian ASCII chart. Always use this instead of estimating planetary positions yourself. Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_dasha_timeline",
+            "title": "Get Vimshottari dasha timeline",
+            "description": "Calculate the Vimshottari dasha timeline from birth details: the current mahadasha and antardasha with exact dates, every antardasha in the current mahadasha, and all mahadashas across the lifetime. Use this for questions like \"what period am I in?\" or \"when does my Saturn dasha start?\". Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                },
+                "as_of": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Date to evaluate the current period at (YYYY-MM-DD). Defaults to today."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_transits",
+            "title": "Get Vedic transits",
+            "description": "Calculate sidereal planetary positions right now or on a date, plus that day's tithi, paksha, weekday ruler and moon phase. If birth details are included, transits are also placed in the natal houses and matched against the natal chart: planets transiting over natal planets, Vedic aspects (graha drishti) onto natal houses, Sade Sati status, and the current mahadasha and antardasha. Pass user_timezone. Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "on": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Transit date (YYYY-MM-DD) in the user's timezone. Omit for right now, which is the most precise for the fast-moving Moon. A given date is computed at 12:00 local time."
+                },
+                "user_timezone": {
+                  "type": "string",
+                  "description": "IANA timezone where the user is now (not their birth place), e.g. America/Los_Angeles. Sets what \"today\" means and the local noon used for a given date. Defaults to UTC, so pass it whenever you know or can infer it."
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Optional. Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Optional. Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Optional. Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Optional. Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Optional. Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional. Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "Optional. True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_my_chart",
+            "title": "Get a saved natal chart",
+            "description": "Return a saved Vedic natal chart (same shape as calculate_natal_chart) so birth details don't have to be repeated. Omit person_id for the signed-in user's own chart; use this first whenever they ask about \"my chart\". Pass person_id (from list_my_people) for someone they've saved, such as a partner or friend. For someone who isn't saved, use calculate_natal_chart (nothing stored) or save_person. The person field says whose chart this is.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "person_id": {
+                  "type": "integer",
+                  "description": "Optional. The id of a saved person from list_my_people. Omit it for the signed-in user's own chart."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_my_dasha_timeline",
+            "title": "Get a saved dasha timeline",
+            "description": "Return the Vimshottari dasha timeline for a saved chart: current mahadasha and antardasha with dates, the antardashas in the current mahadasha, and all lifetime mahadashas. Omit person_id for the signed-in user's own chart; pass person_id (from list_my_people) for someone they've saved. For someone who isn't saved, use get_dasha_timeline (nothing stored) or save_person. The person field says whose timeline this is.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "as_of": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Date to evaluate the current period at (YYYY-MM-DD). Defaults to today."
+                },
+                "person_id": {
+                  "type": "integer",
+                  "description": "Optional. The id of a saved person from list_my_people. Omit it for the signed-in user's own chart."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_my_transits",
+            "title": "Get transits for a saved chart",
+            "description": "Return transits laid over a saved natal chart, right now or on a date: each planet's natal house, planets transiting over natal planets, Vedic aspects onto natal houses, Sade Sati status, the current mahadasha and antardasha, plus the day's tithi and moon phase. One call answers \"what's happening for me today / this week / on my birthday\". Omit person_id for the signed-in user's own chart; pass person_id (from list_my_people) for someone they've saved. For someone who isn't saved, use get_transits with their birth details (nothing stored) or save_person. Pass user_timezone. The person field says whose chart this is.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "on": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Transit date (YYYY-MM-DD) in the user's timezone. Omit for right now, which is the most precise for the fast-moving Moon. A given date is computed at 12:00 local time."
+                },
+                "user_timezone": {
+                  "type": "string",
+                  "description": "IANA timezone where the user is now (not their birth place), e.g. America/Los_Angeles. Sets what \"today\" means and the local noon used for a given date. Defaults to UTC, so pass it whenever you know or can infer it."
+                },
+                "person_id": {
+                  "type": "integer",
+                  "description": "Optional. The id of a saved person from list_my_people. Omit it for the signed-in user's own chart."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "save_my_birth_details",
+            "title": "Save my birth details",
+            "description": "Save (or replace) the signed-in user's OWN birth date, time and place on their Dasha.fm account, so get_my_chart and the other get_my_* tools work in future chats. Only for the user themselves: never use it for a partner, friend or anyone else, because it overwrites the user's own chart. For someone else, use save_person. Confirm the details with the user before saving. Returns the resulting natal chart.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            }
+          },
+          {
+            "name": "list_my_people",
+            "title": "List my saved people",
+            "description": "List the people saved on the signed-in user's Dasha.fm account: their own chart (is_self: true) first, then partners, friends and family they've added. Each entry has an id, optional name and relationship, birth date, time and place, and ascendant, Sun and Moon (with nakshatra and pada). Call this when the user mentions another person (a name, \"my partner\", \"my friend\", a birth date) to see whether they're already saved before asking for birth details. Pass an id as person_id to get_my_chart, get_my_dasha_timeline or get_my_transits. An empty list just means nobody is saved yet.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {},
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "save_person",
+            "title": "Save a person",
+            "description": "Save someone else's birth details (a partner, friend or family member) on the signed-in user's Dasha.fm account, so their chart can be fetched later with person_id instead of repeating the details. Not for the user's own details: use save_my_birth_details for those. Name and relationship are optional. Saving a birth that's already saved returns the existing person (already_saved: true) rather than a duplicate; to correct a saved person's details, pass their person_id from list_my_people. Confirm the details with the user before saving. Returns the person and their natal chart. People can be removed at https://dasha.fm/people.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Optional. What the user calls this person, e.g. \"Priya\". Leave it out if they haven't said."
+                },
+                "relationship": {
+                  "type": "string",
+                  "enum": [
+                    "partner",
+                    "friend",
+                    "family",
+                    "other"
+                  ],
+                  "description": "Optional. How they're related to the user."
+                },
+                "person_id": {
+                  "type": "integer",
+                  "description": "Optional. The id (from list_my_people) of a saved person whose details you're correcting. Omit to save a new person."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  "account.tools.modern": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "tools": [
+          {
+            "name": "find_birth_place",
+            "title": "Find birth place",
+            "description": "Look up a birth place and return candidate matches with latitude, longitude and IANA timezone. Use it when a place name is ambiguous (e.g. \"Springfield\") so you can confirm the right one with the user, then pass its coordinates to the chart tools.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "description": "City or town, ideally with region/country, e.g. \"Pune, India\"."
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": true,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "calculate_natal_chart",
+            "title": "Calculate Vedic natal chart",
+            "description": "Calculate a Vedic (sidereal, Lahiri) natal chart from birth date, time and place: ascendant, the nine grahas with sign, degree, nakshatra, pada, whole-sign house and retrograde flag, a house-by-house table, and a North Indian ASCII chart. Always use this instead of estimating planetary positions yourself. Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_dasha_timeline",
+            "title": "Get Vimshottari dasha timeline",
+            "description": "Calculate the Vimshottari dasha timeline from birth details: the current mahadasha and antardasha with exact dates, every antardasha in the current mahadasha, and all mahadashas across the lifetime. Use this for questions like \"what period am I in?\" or \"when does my Saturn dasha start?\". Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                },
+                "as_of": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Date to evaluate the current period at (YYYY-MM-DD). Defaults to today."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_transits",
+            "title": "Get Vedic transits",
+            "description": "Calculate sidereal planetary positions right now or on a date, plus that day's tithi, paksha, weekday ruler and moon phase. If birth details are included, transits are also placed in the natal houses and matched against the natal chart: planets transiting over natal planets, Vedic aspects (graha drishti) onto natal houses, Sade Sati status, and the current mahadasha and antardasha. Pass user_timezone. Nothing is stored.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "on": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Transit date (YYYY-MM-DD) in the user's timezone. Omit for right now, which is the most precise for the fast-moving Moon. A given date is computed at 12:00 local time."
+                },
+                "user_timezone": {
+                  "type": "string",
+                  "description": "IANA timezone where the user is now (not their birth place), e.g. America/Los_Angeles. Sets what \"today\" means and the local noon used for a given date. Defaults to UTC, so pass it whenever you know or can infer it."
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Optional. Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Optional. Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Optional. Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Optional. Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Optional. Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional. Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "Optional. True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_my_chart",
+            "title": "Get a saved natal chart",
+            "description": "Return a saved Vedic natal chart (same shape as calculate_natal_chart) so birth details don't have to be repeated. Omit person_id for the signed-in user's own chart; use this first whenever they ask about \"my chart\". Pass person_id (from list_my_people) for someone they've saved, such as a partner or friend. For someone who isn't saved, use calculate_natal_chart (nothing stored) or save_person. The person field says whose chart this is.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "person_id": {
+                  "type": "integer",
+                  "description": "Optional. The id of a saved person from list_my_people. Omit it for the signed-in user's own chart."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_my_dasha_timeline",
+            "title": "Get a saved dasha timeline",
+            "description": "Return the Vimshottari dasha timeline for a saved chart: current mahadasha and antardasha with dates, the antardashas in the current mahadasha, and all lifetime mahadashas. Omit person_id for the signed-in user's own chart; pass person_id (from list_my_people) for someone they've saved. For someone who isn't saved, use get_dasha_timeline (nothing stored) or save_person. The person field says whose timeline this is.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "as_of": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Date to evaluate the current period at (YYYY-MM-DD). Defaults to today."
+                },
+                "person_id": {
+                  "type": "integer",
+                  "description": "Optional. The id of a saved person from list_my_people. Omit it for the signed-in user's own chart."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "get_my_transits",
+            "title": "Get transits for a saved chart",
+            "description": "Return transits laid over a saved natal chart, right now or on a date: each planet's natal house, planets transiting over natal planets, Vedic aspects onto natal houses, Sade Sati status, the current mahadasha and antardasha, plus the day's tithi and moon phase. One call answers \"what's happening for me today / this week / on my birthday\". Omit person_id for the signed-in user's own chart; pass person_id (from list_my_people) for someone they've saved. For someone who isn't saved, use get_transits with their birth details (nothing stored) or save_person. Pass user_timezone. The person field says whose chart this is.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "on": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Transit date (YYYY-MM-DD) in the user's timezone. Omit for right now, which is the most precise for the fast-moving Moon. A given date is computed at 12:00 local time."
+                },
+                "user_timezone": {
+                  "type": "string",
+                  "description": "IANA timezone where the user is now (not their birth place), e.g. America/Los_Angeles. Sets what \"today\" means and the local noon used for a given date. Defaults to UTC, so pass it whenever you know or can infer it."
+                },
+                "person_id": {
+                  "type": "integer",
+                  "description": "Optional. The id of a saved person from list_my_people. Omit it for the signed-in user's own chart."
+                }
+              },
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "save_my_birth_details",
+            "title": "Save my birth details",
+            "description": "Save (or replace) the signed-in user's OWN birth date, time and place on their Dasha.fm account, so get_my_chart and the other get_my_* tools work in future chats. Only for the user themselves: never use it for a partner, friend or anyone else, because it overwrites the user's own chart. For someone else, use save_person. Confirm the details with the user before saving. Returns the resulting natal chart.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            }
+          },
+          {
+            "name": "list_my_people",
+            "title": "List my saved people",
+            "description": "List the people saved on the signed-in user's Dasha.fm account: their own chart (is_self: true) first, then partners, friends and family they've added. Each entry has an id, optional name and relationship, birth date, time and place, and ascendant, Sun and Moon (with nakshatra and pada). Call this when the user mentions another person (a name, \"my partner\", \"my friend\", a birth date) to see whether they're already saved before asking for birth details. Pass an id as person_id to get_my_chart, get_my_dasha_timeline or get_my_transits. An empty list just means nobody is saved yet.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {},
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "save_person",
+            "title": "Save a person",
+            "description": "Save someone else's birth details (a partner, friend or family member) on the signed-in user's Dasha.fm account, so their chart can be fetched later with person_id instead of repeating the details. Not for the user's own details: use save_my_birth_details for those. Name and relationship are optional. Saving a birth that's already saved returns the existing person (already_saved: true) rather than a duplicate; to correct a saved person's details, pass their person_id from list_my_people. Confirm the details with the user before saving. Returns the person and their natal chart. People can be removed at https://dasha.fm/people.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+                },
+                "time": {
+                  "type": "string",
+                  "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+                },
+                "latitude": {
+                  "type": "number",
+                  "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+                },
+                "longitude": {
+                  "type": "number",
+                  "description": "Birth longitude in decimal degrees (east positive)."
+                },
+                "timezone": {
+                  "type": "string",
+                  "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+                },
+                "time_is_approximate": {
+                  "type": "boolean",
+                  "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Optional. What the user calls this person, e.g. \"Priya\". Leave it out if they haven't said."
+                },
+                "relationship": {
+                  "type": "string",
+                  "enum": [
+                    "partner",
+                    "friend",
+                    "family",
+                    "other"
+                  ],
+                  "description": "Optional. How they're related to the user."
+                },
+                "person_id": {
+                  "type": "integer",
+                  "description": "Optional. The id (from list_my_people) of a saved person whose details you're correcting. Omit to save a new person."
+                }
+              },
+              "required": [
+                "date",
+                "time"
+              ],
+              "type": "object"
+            },
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            }
+          }
+        ],
+        "resultType": "complete"
+      }
+    }
+  },
+  "account.missing_args": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Missing required arguments: date, time"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "account.unknown_tool": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params",
+        "data": "Tool not found: nope"
+      }
+    }
+  },
+  "account.ping": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {}
+    }
+  },
+  "args.valid": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"birth\":{\"date\":\"1990-03-14\",\"time\":\"06:40\",\"time_is_approximate\":false,\"place\":\"Pune, India\",\"latitude\":18.5204,\"longitude\":73.8567,\"timezone\":\"Asia/Kolkata\",\"utc\":\"1990-03-14T01:10:00Z\"},\"ascendant\":{\"sign\":\"Aquarius\",\"degree\":27.1,\"longitude\":327.063,\"nakshatra\":\"Purva Bhadrapada\",\"pada\":3},\"planets\":{\"Sun\":{\"sign\":\"Aquarius\",\"degree\":29.5,\"longitude\":329.47,\"nakshatra\":\"Purva Bhadrapada\",\"pada\":3,\"house\":1},\"Moon\":{\"sign\":\"Virgo\",\"degree\":28.6,\"longitude\":178.6399,\"nakshatra\":\"Chitra\",\"pada\":2,\"house\":8},\"Mars\":{\"sign\":\"Capricorn\",\"degree\":8.0,\"longitude\":278.0425,\"nakshatra\":\"Uttara Ashadha\",\"pada\":4,\"house\":12,\"retrograde\":false},\"Mercury\":{\"sign\":\"Aquarius\",\"degree\":24.7,\"longitude\":324.7395,\"nakshatra\":\"Purva Bhadrapada\",\"pada\":2,\"house\":1,\"retrograde\":false},\"Jupiter\":{\"sign\":\"Gemini\",\"degree\":7.6,\"longitude\":67.5718,\"nakshatra\":\"Ardra\",\"pada\":1,\"house\":5,\"retrograde\":false},\"Venus\":{\"sign\":\"Capricorn\",\"degree\":14.2,\"longitude\":284.1823,\"nakshatra\":\"Shravana\",\"pada\":2,\"house\":12,\"retrograde\":false},\"Saturn\":{\"sign\":\"Sagittarius\",\"degree\":29.5,\"longitude\":269.5009,\"nakshatra\":\"Uttara Ashadha\",\"pada\":1,\"house\":11,\"retrograde\":false},\"Rahu\":{\"sign\":\"Capricorn\",\"degree\":20.9,\"longitude\":290.9228,\"nakshatra\":\"Shravana\",\"pada\":4,\"house\":12},\"Ketu\":{\"sign\":\"Cancer\",\"degree\":20.9,\"longitude\":110.9228,\"nakshatra\":\"Ashlesha\",\"pada\":2,\"house\":6}},\"houses\":[{\"house\":1,\"sign\":\"Aquarius\",\"bodies\":[\"Sun\",\"Mercury\"]},{\"house\":2,\"sign\":\"Pisces\",\"bodies\":[]},{\"house\":3,\"sign\":\"Aries\",\"bodies\":[]},{\"house\":4,\"sign\":\"Taurus\",\"bodies\":[]},{\"house\":5,\"sign\":\"Gemini\",\"bodies\":[\"Jupiter\"]},{\"house\":6,\"sign\":\"Cancer\",\"bodies\":[\"Ketu\"]},{\"house\":7,\"sign\":\"Leo\",\"bodies\":[]},{\"house\":8,\"sign\":\"Virgo\",\"bodies\":[\"Moon\"]},{\"house\":9,\"sign\":\"Libra\",\"bodies\":[]},{\"house\":10,\"sign\":\"Scorpio\",\"bodies\":[]},{\"house\":11,\"sign\":\"Sagittarius\",\"bodies\":[\"Saturn\"]},{\"house\":12,\"sign\":\"Capricorn\",\"bodies\":[\"Mars\",\"Venus\",\"Rahu\"]}],\"conventions\":{\"zodiac\":\"sidereal\",\"ayanamsa\":\"Lahiri (Chitrapaksha)\",\"houses\":\"whole sign, counted from the ascendant's sign\",\"nodes\":\"mean node (Ketu exactly opposite Rahu)\",\"ephemeris\":\"Swiss Ephemeris (Moshier)\"}}"
+          },
+          {
+            "type": "text",
+            "text": "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "birth": {
+            "date": "1990-03-14",
+            "time": "06:40",
+            "time_is_approximate": false,
+            "place": "Pune, India",
+            "latitude": 18.5204,
+            "longitude": 73.8567,
+            "timezone": "Asia/Kolkata",
+            "utc": "1990-03-14T01:10:00Z"
+          },
+          "ascendant": {
+            "sign": "Aquarius",
+            "degree": 27.1,
+            "longitude": 327.063,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3
+          },
+          "planets": {
+            "Sun": {
+              "sign": "Aquarius",
+              "degree": 29.5,
+              "longitude": 329.47,
+              "nakshatra": "Purva Bhadrapada",
+              "pada": 3,
+              "house": 1
+            },
+            "Moon": {
+              "sign": "Virgo",
+              "degree": 28.6,
+              "longitude": 178.6399,
+              "nakshatra": "Chitra",
+              "pada": 2,
+              "house": 8
+            },
+            "Mars": {
+              "sign": "Capricorn",
+              "degree": 8.0,
+              "longitude": 278.0425,
+              "nakshatra": "Uttara Ashadha",
+              "pada": 4,
+              "house": 12,
+              "retrograde": false
+            },
+            "Mercury": {
+              "sign": "Aquarius",
+              "degree": 24.7,
+              "longitude": 324.7395,
+              "nakshatra": "Purva Bhadrapada",
+              "pada": 2,
+              "house": 1,
+              "retrograde": false
+            },
+            "Jupiter": {
+              "sign": "Gemini",
+              "degree": 7.6,
+              "longitude": 67.5718,
+              "nakshatra": "Ardra",
+              "pada": 1,
+              "house": 5,
+              "retrograde": false
+            },
+            "Venus": {
+              "sign": "Capricorn",
+              "degree": 14.2,
+              "longitude": 284.1823,
+              "nakshatra": "Shravana",
+              "pada": 2,
+              "house": 12,
+              "retrograde": false
+            },
+            "Saturn": {
+              "sign": "Sagittarius",
+              "degree": 29.5,
+              "longitude": 269.5009,
+              "nakshatra": "Uttara Ashadha",
+              "pada": 1,
+              "house": 11,
+              "retrograde": false
+            },
+            "Rahu": {
+              "sign": "Capricorn",
+              "degree": 20.9,
+              "longitude": 290.9228,
+              "nakshatra": "Shravana",
+              "pada": 4,
+              "house": 12
+            },
+            "Ketu": {
+              "sign": "Cancer",
+              "degree": 20.9,
+              "longitude": 110.9228,
+              "nakshatra": "Ashlesha",
+              "pada": 2,
+              "house": 6
+            }
+          },
+          "houses": [
+            {
+              "house": 1,
+              "sign": "Aquarius",
+              "bodies": [
+                "Sun",
+                "Mercury"
+              ]
+            },
+            {
+              "house": 2,
+              "sign": "Pisces",
+              "bodies": []
+            },
+            {
+              "house": 3,
+              "sign": "Aries",
+              "bodies": []
+            },
+            {
+              "house": 4,
+              "sign": "Taurus",
+              "bodies": []
+            },
+            {
+              "house": 5,
+              "sign": "Gemini",
+              "bodies": [
+                "Jupiter"
+              ]
+            },
+            {
+              "house": 6,
+              "sign": "Cancer",
+              "bodies": [
+                "Ketu"
+              ]
+            },
+            {
+              "house": 7,
+              "sign": "Leo",
+              "bodies": []
+            },
+            {
+              "house": 8,
+              "sign": "Virgo",
+              "bodies": [
+                "Moon"
+              ]
+            },
+            {
+              "house": 9,
+              "sign": "Libra",
+              "bodies": []
+            },
+            {
+              "house": 10,
+              "sign": "Scorpio",
+              "bodies": []
+            },
+            {
+              "house": 11,
+              "sign": "Sagittarius",
+              "bodies": [
+                "Saturn"
+              ]
+            },
+            {
+              "house": 12,
+              "sign": "Capricorn",
+              "bodies": [
+                "Mars",
+                "Venus",
+                "Rahu"
+              ]
+            }
+          ],
+          "conventions": {
+            "zodiac": "sidereal",
+            "ayanamsa": "Lahiri (Chitrapaksha)",
+            "houses": "whole sign, counted from the ascendant's sign",
+            "nodes": "mean node (Ketu exactly opposite Rahu)",
+            "ephemeris": "Swiss Ephemeris (Moshier)"
+          }
+        }
+      }
+    }
+  },
+  "args.string_latitude": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Invalid arguments: value at `/latitude` is not a number, value at `/longitude` is not a number"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.string_bool": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Invalid arguments: value at `/time_is_approximate` is not a boolean"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.null_place": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Invalid arguments: value at `/place` is not a string, value at `/timezone` is not a string"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.numeric_date": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Invalid arguments: value at `/date` is not a string"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.numeric_time": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Invalid arguments: value at `/time` is not a string"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.bad_format_date": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"error\":\"invalid_input\",\"message\":\"Birth date must be an ISO 8601 date (YYYY-MM-DD), e.g. 1990-03-14.\"}"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.blank_date": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"error\":\"invalid_input\",\"message\":\"Birth date is required alongside the other birth details.\"}"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.null_date": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Invalid arguments: value at `/date` is not a string"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.extra": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"birth\":{\"date\":\"1990-03-14\",\"time\":\"06:40\",\"time_is_approximate\":false,\"place\":\"Pune, India\",\"latitude\":18.5204,\"longitude\":73.8567,\"timezone\":\"Asia/Kolkata\",\"utc\":\"1990-03-14T01:10:00Z\"},\"ascendant\":{\"sign\":\"Aquarius\",\"degree\":27.1,\"longitude\":327.063,\"nakshatra\":\"Purva Bhadrapada\",\"pada\":3},\"planets\":{\"Sun\":{\"sign\":\"Aquarius\",\"degree\":29.5,\"longitude\":329.47,\"nakshatra\":\"Purva Bhadrapada\",\"pada\":3,\"house\":1},\"Moon\":{\"sign\":\"Virgo\",\"degree\":28.6,\"longitude\":178.6399,\"nakshatra\":\"Chitra\",\"pada\":2,\"house\":8},\"Mars\":{\"sign\":\"Capricorn\",\"degree\":8.0,\"longitude\":278.0425,\"nakshatra\":\"Uttara Ashadha\",\"pada\":4,\"house\":12,\"retrograde\":false},\"Mercury\":{\"sign\":\"Aquarius\",\"degree\":24.7,\"longitude\":324.7395,\"nakshatra\":\"Purva Bhadrapada\",\"pada\":2,\"house\":1,\"retrograde\":false},\"Jupiter\":{\"sign\":\"Gemini\",\"degree\":7.6,\"longitude\":67.5718,\"nakshatra\":\"Ardra\",\"pada\":1,\"house\":5,\"retrograde\":false},\"Venus\":{\"sign\":\"Capricorn\",\"degree\":14.2,\"longitude\":284.1823,\"nakshatra\":\"Shravana\",\"pada\":2,\"house\":12,\"retrograde\":false},\"Saturn\":{\"sign\":\"Sagittarius\",\"degree\":29.5,\"longitude\":269.5009,\"nakshatra\":\"Uttara Ashadha\",\"pada\":1,\"house\":11,\"retrograde\":false},\"Rahu\":{\"sign\":\"Capricorn\",\"degree\":20.9,\"longitude\":290.9228,\"nakshatra\":\"Shravana\",\"pada\":4,\"house\":12},\"Ketu\":{\"sign\":\"Cancer\",\"degree\":20.9,\"longitude\":110.9228,\"nakshatra\":\"Ashlesha\",\"pada\":2,\"house\":6}},\"houses\":[{\"house\":1,\"sign\":\"Aquarius\",\"bodies\":[\"Sun\",\"Mercury\"]},{\"house\":2,\"sign\":\"Pisces\",\"bodies\":[]},{\"house\":3,\"sign\":\"Aries\",\"bodies\":[]},{\"house\":4,\"sign\":\"Taurus\",\"bodies\":[]},{\"house\":5,\"sign\":\"Gemini\",\"bodies\":[\"Jupiter\"]},{\"house\":6,\"sign\":\"Cancer\",\"bodies\":[\"Ketu\"]},{\"house\":7,\"sign\":\"Leo\",\"bodies\":[]},{\"house\":8,\"sign\":\"Virgo\",\"bodies\":[\"Moon\"]},{\"house\":9,\"sign\":\"Libra\",\"bodies\":[]},{\"house\":10,\"sign\":\"Scorpio\",\"bodies\":[]},{\"house\":11,\"sign\":\"Sagittarius\",\"bodies\":[\"Saturn\"]},{\"house\":12,\"sign\":\"Capricorn\",\"bodies\":[\"Mars\",\"Venus\",\"Rahu\"]}],\"conventions\":{\"zodiac\":\"sidereal\",\"ayanamsa\":\"Lahiri (Chitrapaksha)\",\"houses\":\"whole sign, counted from the ascendant's sign\",\"nodes\":\"mean node (Ketu exactly opposite Rahu)\",\"ephemeris\":\"Swiss Ephemeris (Moshier)\"}}"
+          },
+          {
+            "type": "text",
+            "text": "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "birth": {
+            "date": "1990-03-14",
+            "time": "06:40",
+            "time_is_approximate": false,
+            "place": "Pune, India",
+            "latitude": 18.5204,
+            "longitude": 73.8567,
+            "timezone": "Asia/Kolkata",
+            "utc": "1990-03-14T01:10:00Z"
+          },
+          "ascendant": {
+            "sign": "Aquarius",
+            "degree": 27.1,
+            "longitude": 327.063,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3
+          },
+          "planets": {
+            "Sun": {
+              "sign": "Aquarius",
+              "degree": 29.5,
+              "longitude": 329.47,
+              "nakshatra": "Purva Bhadrapada",
+              "pada": 3,
+              "house": 1
+            },
+            "Moon": {
+              "sign": "Virgo",
+              "degree": 28.6,
+              "longitude": 178.6399,
+              "nakshatra": "Chitra",
+              "pada": 2,
+              "house": 8
+            },
+            "Mars": {
+              "sign": "Capricorn",
+              "degree": 8.0,
+              "longitude": 278.0425,
+              "nakshatra": "Uttara Ashadha",
+              "pada": 4,
+              "house": 12,
+              "retrograde": false
+            },
+            "Mercury": {
+              "sign": "Aquarius",
+              "degree": 24.7,
+              "longitude": 324.7395,
+              "nakshatra": "Purva Bhadrapada",
+              "pada": 2,
+              "house": 1,
+              "retrograde": false
+            },
+            "Jupiter": {
+              "sign": "Gemini",
+              "degree": 7.6,
+              "longitude": 67.5718,
+              "nakshatra": "Ardra",
+              "pada": 1,
+              "house": 5,
+              "retrograde": false
+            },
+            "Venus": {
+              "sign": "Capricorn",
+              "degree": 14.2,
+              "longitude": 284.1823,
+              "nakshatra": "Shravana",
+              "pada": 2,
+              "house": 12,
+              "retrograde": false
+            },
+            "Saturn": {
+              "sign": "Sagittarius",
+              "degree": 29.5,
+              "longitude": 269.5009,
+              "nakshatra": "Uttara Ashadha",
+              "pada": 1,
+              "house": 11,
+              "retrograde": false
+            },
+            "Rahu": {
+              "sign": "Capricorn",
+              "degree": 20.9,
+              "longitude": 290.9228,
+              "nakshatra": "Shravana",
+              "pada": 4,
+              "house": 12
+            },
+            "Ketu": {
+              "sign": "Cancer",
+              "degree": 20.9,
+              "longitude": 110.9228,
+              "nakshatra": "Ashlesha",
+              "pada": 2,
+              "house": 6
+            }
+          },
+          "houses": [
+            {
+              "house": 1,
+              "sign": "Aquarius",
+              "bodies": [
+                "Sun",
+                "Mercury"
+              ]
+            },
+            {
+              "house": 2,
+              "sign": "Pisces",
+              "bodies": []
+            },
+            {
+              "house": 3,
+              "sign": "Aries",
+              "bodies": []
+            },
+            {
+              "house": 4,
+              "sign": "Taurus",
+              "bodies": []
+            },
+            {
+              "house": 5,
+              "sign": "Gemini",
+              "bodies": [
+                "Jupiter"
+              ]
+            },
+            {
+              "house": 6,
+              "sign": "Cancer",
+              "bodies": [
+                "Ketu"
+              ]
+            },
+            {
+              "house": 7,
+              "sign": "Leo",
+              "bodies": []
+            },
+            {
+              "house": 8,
+              "sign": "Virgo",
+              "bodies": [
+                "Moon"
+              ]
+            },
+            {
+              "house": 9,
+              "sign": "Libra",
+              "bodies": []
+            },
+            {
+              "house": 10,
+              "sign": "Scorpio",
+              "bodies": []
+            },
+            {
+              "house": 11,
+              "sign": "Sagittarius",
+              "bodies": [
+                "Saturn"
+              ]
+            },
+            {
+              "house": 12,
+              "sign": "Capricorn",
+              "bodies": [
+                "Mars",
+                "Venus",
+                "Rahu"
+              ]
+            }
+          ],
+          "conventions": {
+            "zodiac": "sidereal",
+            "ayanamsa": "Lahiri (Chitrapaksha)",
+            "houses": "whole sign, counted from the ascendant's sign",
+            "nodes": "mean node (Ketu exactly opposite Rahu)",
+            "ephemeris": "Swiss Ephemeris (Moshier)"
+          }
+        }
+      }
+    }
+  },
+  "args.missing_time": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Missing required arguments: time"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.array_place": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Invalid arguments: value at `/place` is not a string"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.query_missing": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Missing required arguments: query"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.query_number": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Invalid arguments: value at `/query` is not a string"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.none": {
+    "status": 200,
+    "type": "application/json"
+  },
+  "args.null": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Missing required arguments: date, time"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "args.list": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32603,
+        "message": "Internal error",
+        "data": "Internal error calling tool calculate_natal_chart"
+      }
+    }
+  },
+  "args.account_tool_on_open": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params",
+        "data": "Tool not found: get_my_chart"
+      }
+    }
+  },
+  "raw.bad_json": {
+    "status": 400,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": null,
+      "error": {
+        "code": -32700,
+        "message": "Parse error: Invalid JSON"
+      }
+    }
+  },
+  "raw.empty": {
+    "status": 400,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": null,
+      "error": {
+        "code": -32700,
+        "message": "Parse error: Invalid JSON"
+      }
+    }
+  },
+  "raw.accept_json_only": {
+    "status": 406,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": null,
+      "error": {
+        "code": -32600,
+        "message": "Not Acceptable: Accept header must include application/json and text/event-stream"
+      }
+    }
+  },
+  "raw.accept_any": {
+    "status": 200,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {}
+    }
+  },
+  "raw.text_plain": {
+    "status": 415,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": null,
+      "error": {
+        "code": -32600,
+        "message": "Unsupported Media Type: Content-Type must be application/json"
+      }
+    }
+  },
+  "raw.notification": {
+    "status": 202,
+    "type": "text/plain; charset=utf-8",
+    "body": ""
+  },
+  "raw.batch": {
+    "status": 400,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": null,
+      "error": {
+        "code": -32600,
+        "message": "Invalid Request: JSON-RPC body must be a single request object"
+      }
+    }
+  },
+  "raw.unknown_method": {
+    "status": 200,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32601,
+        "message": "Method not found",
+        "data": "nope/nope"
+      }
+    }
+  },
+  "raw.prompts_list": {
+    "status": 200,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "prompts": []
+      }
+    }
+  },
+  "raw.resources_list": {
+    "status": 200,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "resources": []
+      }
+    }
+  },
+  "raw.templates_list": {
+    "status": 200,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "resourceTemplates": []
+      }
+    }
+  },
+  "raw.set_level": {
+    "status": 200,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {}
+    }
+  },
+  "raw.bad_protocol_header": {
+    "status": 400,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32022,
+        "message": "Unsupported protocol version",
+        "data": {
+          "supported": [
+            "2026-07-28"
+          ],
+          "requested": "1999-01-01"
+        }
+      }
+    }
+  },
+  "raw.origin": {
+    "status": 403,
+    "type": "application/json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": null,
+      "error": {
+        "code": -32600,
+        "message": "Forbidden: Invalid Origin header"
+      }
+    }
+  },
+  "raw.modern_call": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"birth\":{\"date\":\"1990-03-14\",\"time\":\"06:40\",\"time_is_approximate\":false,\"place\":\"Pune, India\",\"latitude\":18.5204,\"longitude\":73.8567,\"timezone\":\"Asia/Kolkata\",\"utc\":\"1990-03-14T01:10:00Z\"},\"ascendant\":{\"sign\":\"Aquarius\",\"degree\":27.1,\"longitude\":327.063,\"nakshatra\":\"Purva Bhadrapada\",\"pada\":3},\"planets\":{\"Sun\":{\"sign\":\"Aquarius\",\"degree\":29.5,\"longitude\":329.47,\"nakshatra\":\"Purva Bhadrapada\",\"pada\":3,\"house\":1},\"Moon\":{\"sign\":\"Virgo\",\"degree\":28.6,\"longitude\":178.6399,\"nakshatra\":\"Chitra\",\"pada\":2,\"house\":8},\"Mars\":{\"sign\":\"Capricorn\",\"degree\":8.0,\"longitude\":278.0425,\"nakshatra\":\"Uttara Ashadha\",\"pada\":4,\"house\":12,\"retrograde\":false},\"Mercury\":{\"sign\":\"Aquarius\",\"degree\":24.7,\"longitude\":324.7395,\"nakshatra\":\"Purva Bhadrapada\",\"pada\":2,\"house\":1,\"retrograde\":false},\"Jupiter\":{\"sign\":\"Gemini\",\"degree\":7.6,\"longitude\":67.5718,\"nakshatra\":\"Ardra\",\"pada\":1,\"house\":5,\"retrograde\":false},\"Venus\":{\"sign\":\"Capricorn\",\"degree\":14.2,\"longitude\":284.1823,\"nakshatra\":\"Shravana\",\"pada\":2,\"house\":12,\"retrograde\":false},\"Saturn\":{\"sign\":\"Sagittarius\",\"degree\":29.5,\"longitude\":269.5009,\"nakshatra\":\"Uttara Ashadha\",\"pada\":1,\"house\":11,\"retrograde\":false},\"Rahu\":{\"sign\":\"Capricorn\",\"degree\":20.9,\"longitude\":290.9228,\"nakshatra\":\"Shravana\",\"pada\":4,\"house\":12},\"Ketu\":{\"sign\":\"Cancer\",\"degree\":20.9,\"longitude\":110.9228,\"nakshatra\":\"Ashlesha\",\"pada\":2,\"house\":6}},\"houses\":[{\"house\":1,\"sign\":\"Aquarius\",\"bodies\":[\"Sun\",\"Mercury\"]},{\"house\":2,\"sign\":\"Pisces\",\"bodies\":[]},{\"house\":3,\"sign\":\"Aries\",\"bodies\":[]},{\"house\":4,\"sign\":\"Taurus\",\"bodies\":[]},{\"house\":5,\"sign\":\"Gemini\",\"bodies\":[\"Jupiter\"]},{\"house\":6,\"sign\":\"Cancer\",\"bodies\":[\"Ketu\"]},{\"house\":7,\"sign\":\"Leo\",\"bodies\":[]},{\"house\":8,\"sign\":\"Virgo\",\"bodies\":[\"Moon\"]},{\"house\":9,\"sign\":\"Libra\",\"bodies\":[]},{\"house\":10,\"sign\":\"Scorpio\",\"bodies\":[]},{\"house\":11,\"sign\":\"Sagittarius\",\"bodies\":[\"Saturn\"]},{\"house\":12,\"sign\":\"Capricorn\",\"bodies\":[\"Mars\",\"Venus\",\"Rahu\"]}],\"conventions\":{\"zodiac\":\"sidereal\",\"ayanamsa\":\"Lahiri (Chitrapaksha)\",\"houses\":\"whole sign, counted from the ascendant's sign\",\"nodes\":\"mean node (Ketu exactly opposite Rahu)\",\"ephemeris\":\"Swiss Ephemeris (Moshier)\"}}"
+          },
+          {
+            "type": "text",
+            "text": "┌─────────┬─────────┬─────────┬─────────┐\n│Ma Ve Ra │  Su Me  │         │         │\n│         │         │         │         │\n│   12    │    1    │    2    │    3    │\n├─────────┼─────────┼─────────┼─────────┤\n│   Sa    │                   │         │\n│         │                   │         │\n│   11    │                   │    4    │\n├─────────┤    NATAL CHART    ├─────────┤\n│         │                   │   Ju    │\n│         │                   │         │\n│   10    │                   │    5    │\n├─────────┼─────────┼─────────┼─────────┤\n│         │   Mo    │         │   Ke    │\n│         │         │         │         │\n│    9    │    8    │    7    │    6    │\n└─────────┴─────────┴─────────┴─────────┘\n"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "birth": {
+            "date": "1990-03-14",
+            "time": "06:40",
+            "time_is_approximate": false,
+            "place": "Pune, India",
+            "latitude": 18.5204,
+            "longitude": 73.8567,
+            "timezone": "Asia/Kolkata",
+            "utc": "1990-03-14T01:10:00Z"
+          },
+          "ascendant": {
+            "sign": "Aquarius",
+            "degree": 27.1,
+            "longitude": 327.063,
+            "nakshatra": "Purva Bhadrapada",
+            "pada": 3
+          },
+          "planets": {
+            "Sun": {
+              "sign": "Aquarius",
+              "degree": 29.5,
+              "longitude": 329.47,
+              "nakshatra": "Purva Bhadrapada",
+              "pada": 3,
+              "house": 1
+            },
+            "Moon": {
+              "sign": "Virgo",
+              "degree": 28.6,
+              "longitude": 178.6399,
+              "nakshatra": "Chitra",
+              "pada": 2,
+              "house": 8
+            },
+            "Mars": {
+              "sign": "Capricorn",
+              "degree": 8.0,
+              "longitude": 278.0425,
+              "nakshatra": "Uttara Ashadha",
+              "pada": 4,
+              "house": 12,
+              "retrograde": false
+            },
+            "Mercury": {
+              "sign": "Aquarius",
+              "degree": 24.7,
+              "longitude": 324.7395,
+              "nakshatra": "Purva Bhadrapada",
+              "pada": 2,
+              "house": 1,
+              "retrograde": false
+            },
+            "Jupiter": {
+              "sign": "Gemini",
+              "degree": 7.6,
+              "longitude": 67.5718,
+              "nakshatra": "Ardra",
+              "pada": 1,
+              "house": 5,
+              "retrograde": false
+            },
+            "Venus": {
+              "sign": "Capricorn",
+              "degree": 14.2,
+              "longitude": 284.1823,
+              "nakshatra": "Shravana",
+              "pada": 2,
+              "house": 12,
+              "retrograde": false
+            },
+            "Saturn": {
+              "sign": "Sagittarius",
+              "degree": 29.5,
+              "longitude": 269.5009,
+              "nakshatra": "Uttara Ashadha",
+              "pada": 1,
+              "house": 11,
+              "retrograde": false
+            },
+            "Rahu": {
+              "sign": "Capricorn",
+              "degree": 20.9,
+              "longitude": 290.9228,
+              "nakshatra": "Shravana",
+              "pada": 4,
+              "house": 12
+            },
+            "Ketu": {
+              "sign": "Cancer",
+              "degree": 20.9,
+              "longitude": 110.9228,
+              "nakshatra": "Ashlesha",
+              "pada": 2,
+              "house": 6
+            }
+          },
+          "houses": [
+            {
+              "house": 1,
+              "sign": "Aquarius",
+              "bodies": [
+                "Sun",
+                "Mercury"
+              ]
+            },
+            {
+              "house": 2,
+              "sign": "Pisces",
+              "bodies": []
+            },
+            {
+              "house": 3,
+              "sign": "Aries",
+              "bodies": []
+            },
+            {
+              "house": 4,
+              "sign": "Taurus",
+              "bodies": []
+            },
+            {
+              "house": 5,
+              "sign": "Gemini",
+              "bodies": [
+                "Jupiter"
+              ]
+            },
+            {
+              "house": 6,
+              "sign": "Cancer",
+              "bodies": [
+                "Ketu"
+              ]
+            },
+            {
+              "house": 7,
+              "sign": "Leo",
+              "bodies": []
+            },
+            {
+              "house": 8,
+              "sign": "Virgo",
+              "bodies": [
+                "Moon"
+              ]
+            },
+            {
+              "house": 9,
+              "sign": "Libra",
+              "bodies": []
+            },
+            {
+              "house": 10,
+              "sign": "Scorpio",
+              "bodies": []
+            },
+            {
+              "house": 11,
+              "sign": "Sagittarius",
+              "bodies": [
+                "Saturn"
+              ]
+            },
+            {
+              "house": 12,
+              "sign": "Capricorn",
+              "bodies": [
+                "Mars",
+                "Venus",
+                "Rahu"
+              ]
+            }
+          ],
+          "conventions": {
+            "zodiac": "sidereal",
+            "ayanamsa": "Lahiri (Chitrapaksha)",
+            "houses": "whole sign, counted from the ascendant's sign",
+            "nodes": "mean node (Ketu exactly opposite Rahu)",
+            "ephemeris": "Swiss Ephemeris (Moshier)"
+          }
+        },
+        "resultType": "complete"
+      }
+    }
+  },
+  "raw.modern_error": {
+    "status": 200,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"error\":\"invalid_input\",\"message\":\"Birth time must be a local clock time like 06:40 or 18:40. If unknown, use 12:00 and set time_is_approximate.\"}"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    }
+  },
+  "raw.modern_no_headers": {
+    "status": 400,
+    "type": "application/json",
+    "auth": null,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32020,
+        "message": "Header mismatch: MCP-Protocol-Version header is missing or legacy while the body carries the modern _meta envelope"
+      }
+    }
+  },
+  "account.unauthorized": {
+    "status": 401,
+    "type": "application/json; charset=utf-8",
+    "auth": "Bearer realm=\"dasha.fm\", error=\"invalid_token\", resource_metadata=\"https://dasha.fm/.well-known/oauth-protected-resource/mcp/me\"",
+    "body": {
+      "error": "invalid_token",
+      "error_description": "Access token is missing or invalid"
+    }
+  },
+  "GET /.well-known/oauth-protected-resource": {
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "allow": null,
+    "body": "{\"resource\":\"https://dasha.fm/mcp/me\",\"resource_name\":\"Dasha.fm\",\"authorization_servers\":[\"https://dasha.fm\"],\"scopes_supported\":[\"mcp\"],\"bearer_methods_supported\":[\"header\"],\"resource_documentation\":\"https://dasha.fm/\"}"
+  },
+  "GET /.well-known/oauth-protected-resource/mcp/me": {
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "allow": null,
+    "body": "{\"resource\":\"https://dasha.fm/mcp/me\",\"resource_name\":\"Dasha.fm\",\"authorization_servers\":[\"https://dasha.fm\"],\"scopes_supported\":[\"mcp\"],\"bearer_methods_supported\":[\"header\"],\"resource_documentation\":\"https://dasha.fm/\"}"
+  },
+  "GET /.well-known/oauth-authorization-server": {
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "allow": null,
+    "body": "{\"issuer\":\"https://dasha.fm\",\"authorization_endpoint\":\"https://dasha.fm/oauth/authorize\",\"token_endpoint\":\"https://dasha.fm/oauth/token\",\"revocation_endpoint\":\"https://dasha.fm/oauth/revoke\",\"registration_endpoint\":\"https://dasha.fm/oauth/register\",\"scopes_supported\":[\"mcp\"],\"response_types_supported\":[\"code\"],\"grant_types_supported\":[\"authorization_code\",\"refresh_token\"],\"code_challenge_methods_supported\":[\"S256\"],\"token_endpoint_auth_methods_supported\":[\"none\"]}"
+  },
+  "GET /.well-known/openid-configuration": {
+    "status": 404,
+    "type": "application/json",
+    "allow": null,
+    "body": "{\"error\":\"not_found\"}"
+  },
+  "GET /.well-known/openai-apps-challenge": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "allow": null,
+    "body": "iDZVxG4A7LhKtBHAxDE-h50juQoEbG24nw6fgvpnaIw"
+  },
+  "GET /mcp": {
+    "status": 405,
+    "type": "text/plain",
+    "allow": "POST",
+    "body": "Method Not Allowed"
+  },
+  "GET /mcp/me": {
+    "status": 405,
+    "type": "text/plain",
+    "allow": "POST",
+    "body": "Method Not Allowed"
+  }
+}

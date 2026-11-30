@@ -1,0 +1,2394 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #0d0d1a;
+  --color-surface: #161625;
+  --color-surface-hover: #1e1e30;
+  --color-border: #2a2a40;
+  --color-text: #e0dfe6;
+  --color-text-muted: #8a89a0;
+  --color-accent: #a78bfa;
+  --color-accent-dim: #7c5cbf;
+  --color-highlight: #e8c794;
+  --color-success: #6ee7b7;
+  --color-error: #f87171;
+  --color-danger: #dc2626;
+  --font-body: "Georgia", "Times New Roman", serif;
+  --font-mono: "SF Mono", "Menlo", "Consolas", monospace;
+  --radius: 8px;
+  --transition: 0.4s ease-in-out;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover,
+a:focus {
+  color: var(--color-text);
+}
+
+h1, h2, h3, h4 {
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+h1 { font-size: 1.75rem; margin-bottom: 0.75rem; }
+h2 { font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--color-text-muted); }
+h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+p { margin-bottom: 1rem; }
+
+img { max-width: 100%; height: auto; }
+
+/* ===== Navigation ===== */
+.main-nav {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 1rem;
+}
+
+.nav-inner {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.nav-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.nav-summary::-webkit-details-marker { display: none; }
+.nav-summary::marker { content: ""; }
+
+.nav-brand {
+  font-size: 1rem;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.nav-brand:hover,
+.nav-brand:focus {
+  opacity: 0.75;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  transition: color 0.3s ease-in-out;
+}
+
+.nav-summary:hover .nav-toggle,
+.nav-summary:focus-visible .nav-toggle {
+  color: var(--color-text);
+}
+
+.nav-toggle-close { display: none; }
+.nav-inner[open] .nav-toggle-open { display: none; }
+.nav-inner[open] .nav-toggle-close { display: inline-flex; }
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.nav-inner[open] > .nav-links {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.nav-link {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s ease-in-out;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--color-text);
+}
+
+.nav-logout-form {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-logout {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: color 0.3s ease-in-out;
+}
+
+.nav-logout:hover,
+.nav-logout:focus {
+  color: var(--color-text);
+}
+
+@media (min-width: 640px) {
+  .main-nav { padding: 1rem; }
+
+  .nav-inner,
+  .nav-inner[open] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  /* Modern browsers hide details content via content-visibility on ::details-content;
+     unhide it so links show regardless of [open] state. */
+  .nav-inner::details-content {
+    content-visibility: visible;
+    display: contents;
+  }
+
+  .nav-summary {
+    flex: 0 0 auto;
+    gap: 0;
+    cursor: default;
+  }
+
+  .nav-toggle { display: none; }
+
+  .nav-inner > .nav-links {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    padding: 0;
+    animation: none;
+  }
+
+  .nav-link {
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== Main ===== */
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ===== Flash Messages ===== */
+.flash {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.flash p { margin: 0; }
+
+.flash-notice {
+  background: rgba(110, 231, 183, 0.1);
+  border: 1px solid rgba(110, 231, 183, 0.25);
+  color: var(--color-success);
+}
+
+.flash-alert {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  color: var(--color-error);
+}
+
+.flash-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flash-dismissing {
+  animation: fadeOut 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition);
+  text-decoration: none;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+  background: #b91c1c;
+  color: white;
+}
+
+/* ===== Forms ===== */
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="number"],
+.field input[type="date"],
+.field input[type="time"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color var(--transition);
+  min-height: 44px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #42425a;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 200px;
+}
+
+.field-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.field-checkbox label {
+  margin-bottom: 0;
+}
+
+.field-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-accent);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field-error {
+  display: block;
+  color: var(--color-error);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
+}
+
+/* ===== City Autocomplete ===== */
+.field-autocomplete {
+  position: relative;
+}
+
+.city-autocomplete-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 10;
+  list-style: none;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0;
+}
+
+.city-autocomplete-results[hidden] {
+  display: none;
+}
+
+.city-autocomplete-results li {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: background var(--transition);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.city-autocomplete-results li:hover,
+.city-autocomplete-results .city-autocomplete-active {
+  background: var(--color-surface-hover);
+  color: var(--color-accent);
+}
+
+.form-errors {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  color: var(--color-error);
+}
+
+.form-errors p { margin: 0; }
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.form-note {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== Auth Forms ===== */
+.auth-form {
+  max-width: 28rem;
+  margin: 2rem auto;
+}
+
+.auth-wordmark {
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  color: var(--color-accent);
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.auth-alt {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+/* ===== Onboarding ===== */
+.onboarding {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.onboarding-note {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* ===== ASCII Charts ===== */
+.chart-ascii {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.chart-small {
+  font-size: 0.65rem;
+  padding: 0.75rem;
+  max-height: 12rem;
+  overflow: hidden;
+}
+
+.chart-animated {
+  animation: chartGlow 8s ease-in-out infinite;
+}
+
+@keyframes chartGlow {
+  0%, 100% { border-color: var(--color-border); box-shadow: none; }
+  50% { border-color: var(--color-accent-dim); box-shadow: 0 0 20px rgba(167, 139, 250, 0.08); }
+}
+
+/* ===== Connector URL (copy box) ===== */
+.connector-url {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.connector-url h3 {
+  margin-bottom: 0.75rem;
+}
+
+.connector-url-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ===== Shared chart layout (chart page + home example) ===== */
+.chart-container {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .chart-container {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+/* Public natal-reading card: ASCII chart + breakdown share one purple-bordered
+   surface. Mobile stacks; desktop sets the chart on the left and the
+   placement table on the right. */
+.natal-chart-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  animation: chartGlow 8s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .natal-chart-card {
+    grid-template-columns: auto 1fr;
+    column-gap: 2rem;
+  }
+}
+
+.natal-chart-card--solo {
+  grid-template-columns: 1fr !important;
+  justify-items: center;
+}
+
+.natal-chart-card .chart-ascii {
+  border: none;
+  background: transparent;
+  padding: 0;
+  animation: none;
+}
+
+/* Stack the meta line (house + degree) under the sign so the planet column
+   stays scannable when widths get tight. */
+.natal-chart-card .chart-breakdown dd {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.natal-chart-card .chart-breakdown-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.natal-chart-card .chart-breakdown-meta .chart-breakdown-house::before {
+  content: none;
+}
+
+.profile-chart-pending,
+.brief-pending {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--color-text-muted);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.brief-pending h1 {
+  margin-bottom: 0.5rem;
+}
+
+.chart-breakdown {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1.5rem;
+  row-gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.chart-breakdown dt {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.chart-breakdown dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  color: var(--color-text);
+}
+
+.chart-breakdown-sign {
+  font-weight: 500;
+}
+
+.chart-breakdown-house {
+  color: var(--color-text-muted);
+}
+
+.chart-breakdown-house::before {
+  content: "·";
+  margin-right: 0.75rem;
+  opacity: 0.5;
+}
+
+.chart-breakdown-degree {
+  color: var(--color-text-muted);
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-birth-summary {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.75rem;
+  line-height: 1.6;
+}
+
+.profile-birth-edit {
+  margin-left: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 3px;
+}
+
+.profile-birth-edit:hover {
+  color: var(--color-text);
+  text-decoration-color: currentColor;
+}
+
+.approximate-label {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* ===== Birth Profile Edit ===== */
+.birth-profile-edit {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+/* ===== Settings ===== */
+.settings {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.settings section {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.settings-email > h2 {
+  color: var(--color-text);
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.settings-email-group {
+  margin-top: 1.75rem;
+}
+
+.settings-email-group:first-of-type {
+  margin-top: 0.75rem;
+}
+
+.settings-email-group h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: var(--color-text);
+  margin-bottom: 0.75rem;
+}
+
+.settings-email-group-coming {
+  opacity: 0.55;
+}
+
+.settings-coming-badge {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.placeholder-note {
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.settings-danger p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 640px) {
+  h1 { font-size: 2rem; }
+}
+
+@media (min-width: 768px) {
+  main {
+    padding: 3rem 2rem;
+  }
+}
+
+/* ===== Large button + summary list ===== */
+.btn-large {
+  font-size: 1.05rem;
+  padding: 0.95rem 2rem;
+  letter-spacing: 0.02em;
+}
+
+.summary-list {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+.summary-list dt {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.summary-list dd {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+/* ===== ASCII art system =====
+ *
+ * Decorative motifs loaded via the ascii_art() helper. Base class handles
+ * the monospace/whitespace/centering rules every motif needs; per-motif
+ * modifier classes handle sizing and color tuning; animation classes are
+ * gated on prefers-reduced-motion below.
+ */
+.ascii-art {
+  font-family: var(--font-mono);
+  white-space: pre;
+  text-align: center;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--color-accent);
+  line-height: 1.25;
+  display: inline-block;
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+/* Motif-specific sizing */
+.ascii-art--sun-large {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  margin: 0 auto 3rem;
+  color: var(--color-accent);
+}
+
+.ascii-art--sun-small {
+  font-size: 0.78rem;
+  color: var(--color-accent);
+}
+
+.ascii-art--moon-crescent {
+  font-size: 0.85rem;
+  color: var(--color-text);
+  opacity: 0.9;
+}
+
+.ascii-art--orbit-rings {
+  font-size: 0.85rem;
+  color: var(--color-accent-dim);
+}
+
+.ascii-art--vedic-primer {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--color-accent-dim);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1rem;
+  margin: 0 0 1.5rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.ascii-art--star-field-lg,
+.ascii-art--star-field-sm {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+}
+
+/* Fixed-position background layer — extremely subtle atmosphere. */
+.ascii-background-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  opacity: 0.07;
+}
+
+.ascii-background-layer .ascii-art {
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--color-text);
+  padding-top: 2rem;
+}
+
+body > main,
+body > nav {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ascii-rotating     { animation: asciiRotate 28s linear infinite; }
+  .ascii-pulse        { animation: asciiPulse 4s ease-in-out infinite; }
+  .ascii-orbit-spin   { animation: asciiRotate 60s linear infinite; }
+  .ascii-drift        { animation: asciiDrift 90s ease-in-out infinite; }
+  .ascii-twinkle      { animation: asciiTwinkle 6s ease-in-out infinite; }
+}
+
+@keyframes asciiRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes asciiPulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.04); }
+}
+
+@keyframes asciiDrift {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(-6px, 4px); }
+  50%      { transform: translate(4px, -3px); }
+  75%      { transform: translate(-3px, -5px); }
+}
+
+@keyframes asciiTwinkle {
+  0%, 100% { opacity: 0.75; }
+  50%      { opacity: 1; }
+}
+
+/* ===== Welcome (marketing) page ===== */
+
+.welcome {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.welcome-section {
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.welcome-section:last-of-type {
+  border-bottom: none;
+}
+
+.welcome-hero {
+  padding-top: 1rem;
+}
+
+.welcome-wordmark {
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  color: var(--color-accent);
+  letter-spacing: 0.01em;
+  margin-bottom: 1.25rem;
+}
+
+.welcome-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.welcome-h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+  color: var(--color-text);
+  letter-spacing: -0.005em;
+}
+
+.welcome-h2 {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin: 0 auto 1.5rem;
+  max-width: 34rem;
+}
+
+.welcome-lede {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+}
+
+.welcome-prose {
+  max-width: 34rem;
+  margin: 0 auto;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.welcome-prose p {
+  margin-bottom: 1.25rem;
+}
+
+.welcome-prose em {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.welcome-prose strong {
+  color: var(--color-highlight);
+  font-weight: 400;
+}
+
+.welcome-cta {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.welcome-cta .btn-primary {
+  min-height: 44px;
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+}
+
+.welcome-cta--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.welcome-cta--row .btn {
+  min-height: 44px;
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+}
+
+/* "Works with" logos: information, not a choice, so they sit quietly on
+   the page surface instead of looking like buttons. */
+.works-with {
+  margin-top: 2.5rem;
+}
+
+.works-with__label {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.works-with__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.works-with__list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text);
+  font-size: 1.05rem;
+}
+
+/* The brand marks are black; invert them for the dark theme. */
+.works-with__list img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  filter: invert(0.9);
+}
+
+.works-with__note {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.works-with__note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent);
+}
+
+.welcome-signin {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 1rem 0 0;
+}
+
+.welcome-signin--return {
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.welcome-signin-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-thickness 0.3s ease-in-out;
+}
+
+.welcome-signin-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.welcome-form {
+  max-width: 28rem;
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.welcome-form-fields {
+  margin: 0;
+}
+
+.welcome-form-fields .field {
+  margin-bottom: 1rem;
+}
+
+.welcome-form-fields .btn-primary {
+  margin-top: 1rem;
+  width: 100%;
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+  .welcome-form {
+    margin-top: 1.25rem;
+  }
+}
+
+.welcome-features {
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+  margin: 2.5rem auto 1.5rem;
+  max-width: 38rem;
+  text-align: left;
+}
+
+.welcome-features li {
+  padding: 1.5rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: background var(--transition);
+}
+
+.welcome-feature-glyph {
+  display: block;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  opacity: 0.75;
+  margin-bottom: 0.85rem;
+  user-select: none;
+}
+
+.welcome-features li:hover {
+  background: var(--color-surface-hover);
+}
+
+.welcome-features h3 {
+  font-size: 1rem;
+  color: var(--color-highlight);
+  margin-bottom: 0.35rem;
+}
+
+.welcome-features p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .welcome-features--three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .welcome-features--four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.welcome-fine-print {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  max-width: 32rem;
+  margin: 1.5rem auto 0;
+}
+
+.welcome-price {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--color-highlight);
+  margin: 2rem 0 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.welcome-anti-list,
+.welcome-roadmap-list {
+  list-style: none;
+  max-width: 34rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.welcome-anti-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.welcome-anti-list li:last-child {
+  border-bottom: none;
+}
+
+.welcome-roadmap-list li {
+  padding: 1rem 0;
+  color: var(--color-text);
+}
+
+.welcome-roadmap-list strong {
+  display: block;
+  color: var(--color-accent);
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+}
+
+.welcome-transparency {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  max-width: 32rem;
+  margin: 2rem auto 0;
+  line-height: 1.5;
+}
+
+.welcome-learn-more {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 1.5rem auto 0;
+  text-align: center;
+}
+
+/* Drift comparison: same DOB, two systems, different signs */
+.welcome-diff,
+.welcome-cadence {
+  max-width: 34rem;
+  margin: 2.5rem auto;
+  padding: 1.5rem 1.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.welcome-diff__caption,
+.welcome-cadence__caption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.welcome-diff__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.welcome-diff__row:last-of-type {
+  border-bottom: none;
+}
+
+.welcome-diff__system {
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.welcome-diff__system em {
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: 0.85rem;
+  margin-left: 0.25rem;
+}
+
+.welcome-diff__sign {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--color-highlight);
+  white-space: nowrap;
+}
+
+.welcome-diff__note {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 1rem 0 0;
+  line-height: 1.5;
+}
+
+/* Cadence comparison: Sun vs Moon vs nakshatras over 30 days */
+.welcome-cadence__lane {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.welcome-cadence__label {
+  width: 5.5rem;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.welcome-cadence__label--sub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.welcome-cadence__track {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  color: var(--color-highlight);
+  min-width: 0;
+}
+
+.welcome-cadence__track--moon {
+  gap: 0;
+  color: var(--color-highlight);
+}
+
+.welcome-cadence__track--nak {
+  color: var(--color-accent-dim);
+  font-size: 0.8rem;
+}
+
+.welcome-cadence__glyph {
+  flex: 0 0 auto;
+}
+
+.welcome-cadence__line {
+  flex: 1;
+  height: 1px;
+  background: var(--color-text-muted);
+  opacity: 0.5;
+  margin: 0 0.6rem;
+}
+
+.welcome-cadence__tick {
+  flex: 1 1 0;
+  text-align: center;
+  line-height: 1;
+}
+
+.welcome-cadence__note {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 0.35rem 0 0 6.5rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .welcome-diff,
+  .welcome-cadence {
+    padding: 1.25rem 1rem;
+  }
+
+  .welcome-diff__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .welcome-cadence__lane {
+    gap: 0.6rem;
+  }
+
+  .welcome-cadence__label {
+    width: 4rem;
+    font-size: 0.85rem;
+  }
+
+  .welcome-cadence__track {
+    font-size: 0.85rem;
+  }
+
+  .welcome-cadence__note {
+    margin-left: 4.6rem;
+  }
+}
+
+.welcome-screenshot {
+  margin: 2rem auto;
+  max-width: 34rem;
+  width: 100%;
+}
+
+.welcome-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.site-footer {
+  max-width: 42rem;
+  margin: 3rem auto 0;
+  padding: 2rem 1.25rem 3rem;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.site-footer p {
+  margin: 0.35rem 0;
+}
+
+.site-footer-link {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 3px;
+}
+
+.site-footer-link:hover,
+.site-footer-link:focus {
+  color: var(--color-highlight);
+  text-decoration-color: var(--color-highlight);
+}
+
+.welcome-back {
+  margin: 0 0 1.5rem;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.welcome-back-link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.welcome-back-link:hover,
+.welcome-back-link:focus {
+  color: var(--color-highlight);
+}
+
+.learn-cards {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2.5rem auto 1.5rem;
+  max-width: 42rem;
+  padding: 0;
+}
+
+.learn-card {
+  display: block;
+  padding: 1.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+  text-align: left;
+  transition: background var(--transition);
+}
+
+.learn-card:hover,
+.learn-card:focus-visible {
+  background: var(--color-surface-hover);
+  outline: none;
+}
+
+.learn-card__title {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+.learn-card__desc {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0 0 1.1rem;
+}
+
+.learn-card__cta {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--color-highlight);
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--transition);
+}
+
+.learn-card__cta::after {
+  content: " →";
+  display: inline-block;
+  transition: transform var(--transition);
+}
+
+.learn-card:hover .learn-card__cta,
+.learn-card:focus-visible .learn-card__cta {
+  text-decoration-color: var(--color-highlight);
+}
+
+.learn-card:hover .learn-card__cta::after,
+.learn-card:focus-visible .learn-card__cta::after {
+  transform: translateX(3px);
+}
+
+/* ===== ASCII animation vocabulary =====
+   Catalog + usage guide: docs/ascii-animations.md
+   Delivery: drop <span class="asc-*">…</span> into ERB. No helpers.
+   Pacing: slow, ease-in-out, meditative. Motion is honored only when
+   the user hasn't requested reduced motion.                           */
+
+.asc-slot {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+  margin: 0 auto 1.5rem;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+
+.asc-slot--pulsar { font-size: 1.75rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. Pulsar — softly breathing star. Idle "alive" indicator. */
+  .asc-pulsar {
+    display: inline-block;
+    font-family: var(--font-mono);
+    animation: asc-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes asc-pulse {
+    0%, 100% { opacity: 1;    transform: scale(1);    }
+    50%      { opacity: 0.06; transform: scale(0.68); }
+  }
+
+  /* 2. Orbit — lunar orbit around a central body. Generation in progress. */
+  .asc-orbit {
+    position: relative;
+    display: inline-block;
+    width: 2.8em; height: 2.8em;
+    font-family: var(--font-mono);
+    vertical-align: middle;
+  }
+  .asc-orbit__c {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+  }
+  .asc-orbit__m {
+    position: absolute; top: 50%; left: 50%;
+    margin: -0.35em 0 0 -0.25em;
+    line-height: 1;
+    animation: asc-orbit 3s linear infinite;
+  }
+  @keyframes asc-orbit {
+    from { transform: rotate(0deg)   translateX(14px) rotate(0deg);    }
+    to   { transform: rotate(360deg) translateX(14px) rotate(-360deg); }
+  }
+
+  /* 3. Comet — streaking tail. Arrival / fresh delivery. */
+  .asc-comet {
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+    display: inline-flex;
+  }
+  .asc-comet span {
+    display: inline-block;
+    opacity: 0;
+    animation: asc-comet 2.8s ease-in-out infinite;
+  }
+  @keyframes asc-comet {
+    0%   { opacity: 0; transform: translateX(-5px); }
+    25%  { opacity: 1; transform: translateX(0);    }
+    75%  { opacity: 1; transform: translateX(0);    }
+    100% { opacity: 0; transform: translateX(3px);  }
+  }
+
+  /* 4. Phase — moon phase cycle. Cyclical time passage. */
+  .asc-phase {
+    position: relative;
+    display: inline-block;
+    width: 1.3em; height: 1.4em;
+    font-family: var(--font-mono);
+  }
+  .asc-phase span {
+    position: absolute; top: 0; left: 0;
+    opacity: 0; line-height: 1.1;
+    animation: asc-phase 3.2s linear infinite;
+  }
+  @keyframes asc-phase {
+    0%, 24.9%  { opacity: 1; }
+    25%, 100%  { opacity: 0; }
+  }
+
+  /* 5. Shimmer — twinkling starfield. Ambient backdrop. */
+  .asc-shimmer {
+    font-family: var(--font-mono);
+    letter-spacing: 0.22em;
+    display: inline-flex;
+  }
+  .asc-shimmer span {
+    display: inline-block;
+    animation: asc-twinkle 2s ease-in-out infinite;
+  }
+  @keyframes asc-twinkle {
+    0%, 100% { opacity: 0.05; transform: scale(0.8);  }
+    50%      { opacity: 1;    transform: scale(1.12); }
+  }
+
+  /* 6. Drift — ascending star. Aspiration / upward movement. */
+  .asc-drift {
+    display: inline-block;
+    font-family: var(--font-mono);
+    animation: asc-drift 3.4s ease-in-out infinite;
+  }
+  @keyframes asc-drift {
+    0%, 100% { transform: translateY(0);     opacity: 0.85; }
+    50%      { transform: translateY(-11px); opacity: 0.08; }
+  }
+
+  /* 7. Nova — expanding ring pulse. Attention / emphasis. */
+  .asc-nova {
+    position: relative;
+    display: inline-block;
+    width: 2em; height: 2em;
+    font-family: var(--font-mono);
+  }
+  .asc-nova span {
+    position: absolute; top: 50%; left: 50%;
+    line-height: 1; opacity: 0;
+    animation: asc-nova 2.4s ease-out infinite;
+    animation-fill-mode: backwards;
+  }
+  .asc-nova span:nth-child(2) { animation-delay: 1.2s; }
+  @keyframes asc-nova {
+    0%   { opacity: 0;   transform: translate(-50%,-50%) scale(0.35); }
+    7%   { opacity: 0.8;                                              }
+    100% { opacity: 0;   transform: translate(-50%,-50%) scale(2.7);  }
+  }
+
+  /* 8. Orrery — mini solar system. "The product" mark. */
+  .asc-orrery {
+    position: relative;
+    display: inline-block;
+    width: 3.6em; height: 3.6em;
+    font-family: var(--font-mono);
+    vertical-align: middle;
+  }
+  .asc-orrery__sun {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); line-height: 1;
+  }
+  .asc-orrery__p1, .asc-orrery__p2 {
+    position: absolute; top: 50%; left: 50%;
+    line-height: 1;
+  }
+  .asc-orrery__p1 {
+    margin: -0.35em 0 0 -0.25em;
+    animation: asc-oi 2.2s linear infinite;
+  }
+  .asc-orrery__p2 {
+    margin: -0.3em 0 0 -0.2em;
+    animation: asc-oo 5s linear infinite;
+  }
+  @keyframes asc-oi {
+    from { transform: rotate(0deg)   translateX(11px) rotate(0deg);    }
+    to   { transform: rotate(360deg) translateX(11px) rotate(-360deg); }
+  }
+  @keyframes asc-oo {
+    from { transform: rotate(120deg) translateX(22px) rotate(-120deg); }
+    to   { transform: rotate(480deg) translateX(22px) rotate(-480deg); }
+  }
+
+  /* 9. Zodiac — sign cycle through all 12. Vedic-forward accent. */
+  .asc-zodiac {
+    position: relative;
+    display: inline-block;
+    width: 1.4em; height: 1.5em;
+    font-family: var(--font-mono);
+  }
+  .asc-zodiac span {
+    position: absolute; top: 0; left: 0;
+    opacity: 0; line-height: 1.1;
+    animation: asc-zodiac 7.2s linear infinite;
+  }
+  @keyframes asc-zodiac {
+    0%, 8.25%   { opacity: 1; }
+    8.5%, 100%  { opacity: 0; }
+  }
+
+  /* 10. Binary — two bodies in mutual orbit. Comparison / duality. */
+  .asc-binary {
+    position: relative;
+    display: inline-block;
+    width: 2.8em; height: 2.8em;
+    font-family: var(--font-mono);
+    vertical-align: middle;
+  }
+  .asc-binary span {
+    position: absolute; top: 50%; left: 50%;
+    margin: -0.35em 0 0 -0.25em;
+    line-height: 1;
+  }
+  .asc-binary span:nth-child(1) { animation: asc-bi1 3s linear infinite; }
+  .asc-binary span:nth-child(2) { animation: asc-bi2 3s linear infinite; }
+  @keyframes asc-bi1 {
+    from { transform: rotate(0deg)   translateX(12px) rotate(0deg);    }
+    to   { transform: rotate(360deg) translateX(12px) rotate(-360deg); }
+  }
+  @keyframes asc-bi2 {
+    from { transform: rotate(180deg) translateX(12px) rotate(-180deg); }
+    to   { transform: rotate(540deg) translateX(12px) rotate(-540deg); }
+  }
+
+  /* 11. Saturn — planet with dimming rings. Planetary accent. */
+  .asc-saturn {
+    font-family: var(--font-mono);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.03em;
+  }
+  .asc-saturn__ring-l { animation: asc-ring 4s ease-in-out infinite; }
+  .asc-saturn__ring-r { animation: asc-ring 4s ease-in-out infinite; animation-delay: 2s; }
+  @keyframes asc-ring {
+    0%, 100% { opacity: 1;   }
+    50%      { opacity: 0.1; }
+  }
+
+  /* 12. Warp — hyperspace lines. Loading / transitioning. */
+  .asc-warp {
+    font-family: var(--font-mono);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .asc-warp span {
+    display: block; opacity: 0;
+    animation: asc-warp 2.4s ease-in-out infinite;
+  }
+  .asc-warp span:nth-child(2) { animation-delay: 0.1s; }
+  .asc-warp span:nth-child(3) { animation-delay: 0.2s; }
+  .asc-warp span:nth-child(4) { animation-delay: 0.3s; }
+  .asc-warp span:nth-child(5) { animation-delay: 0.4s; }
+  @keyframes asc-warp {
+    0%, 100% { opacity: 0; transform: translateX(-6px); }
+    35%, 65% { opacity: 1; transform: translateX(0);    }
+  }
+
+  /* 13. Signal — beacon pulse. Three-dot typing / processing indicator. */
+  .asc-signal {
+    font-family: var(--font-mono);
+    display: inline-flex;
+    gap: 0.18em;
+  }
+  .asc-signal span {
+    display: inline-block;
+    animation: asc-signal 2.4s ease-in-out infinite;
+  }
+  .asc-signal span:nth-child(2) { animation-delay: 0.2s; }
+  .asc-signal span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes asc-signal {
+    0%, 12%   { opacity: 1;    }
+    13%, 100% { opacity: 0.05; }
+  }
+
+  /* 14. Veil — nebula density wave. Atmospheric / mystical. */
+  .asc-veil {
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    display: inline-flex;
+  }
+  .asc-veil span {
+    display: inline-block;
+    animation: asc-veil 3s ease-in-out infinite;
+  }
+  .asc-veil span:nth-child(2) { animation-delay: 0.3s; }
+  .asc-veil span:nth-child(3) { animation-delay: 0.6s; }
+  .asc-veil span:nth-child(4) { animation-delay: 0.9s; }
+  .asc-veil span:nth-child(5) { animation-delay: 1.2s; }
+  @keyframes asc-veil {
+    0%, 100% { opacity: 0.1; }
+    50%      { opacity: 1;   }
+  }
+
+  /* 15. Crescent — swaying moon. Calm / gentle. */
+  .asc-crescent {
+    display: inline-block;
+    font-family: var(--font-mono);
+    animation: asc-crescent 4s ease-in-out infinite;
+  }
+  @keyframes asc-crescent {
+    0%, 100% { transform: rotate(-12deg); opacity: 0.45; }
+    50%      { transform: rotate(12deg);  opacity: 1;    }
+  }
+
+  /* 16. Constellation — stars forming in sequence. Connections. */
+  .asc-constellation {
+    position: relative;
+    display: inline-block;
+    width: 3em; height: 2.6em;
+    font-family: var(--font-mono);
+  }
+  .asc-constellation__a {
+    position: absolute; top: 0; left: 50%;
+    margin-left: -0.4em; line-height: 1; opacity: 0;
+    animation: asc-constellation 3.6s ease-in-out infinite;
+  }
+  .asc-constellation__b {
+    position: absolute; bottom: 0; left: 0;
+    line-height: 1; opacity: 0;
+    animation: asc-constellation 3.6s ease-in-out infinite;
+    animation-delay: 0.6s;
+  }
+  .asc-constellation__c {
+    position: absolute; bottom: 0; right: 0;
+    line-height: 1; opacity: 0;
+    animation: asc-constellation 3.6s ease-in-out infinite;
+    animation-delay: 1.2s;
+  }
+  @keyframes asc-constellation {
+    0%, 15%   { opacity: 0; }
+    30%, 80%  { opacity: 1; }
+    90%, 100% { opacity: 0; }
+  }
+
+  /* 17. Radial — starburst dots from center. Discovery burst. */
+  .asc-radial {
+    position: relative;
+    display: inline-block;
+    width: 3em; height: 3em;
+    font-family: var(--font-mono);
+    vertical-align: middle;
+  }
+  .asc-radial__c {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); line-height: 1;
+  }
+  .asc-radial span:not(.asc-radial__c) {
+    position: absolute; top: 50%; left: 50%;
+    margin: -0.3em 0 0 -0.2em; line-height: 1; opacity: 0;
+    animation: asc-radial 2.4s ease-out infinite;
+  }
+  /* --rx, --ry set per-span via inline style */
+  @keyframes asc-radial {
+    0%        { opacity: 1; transform: translate(0, 0); }
+    65%, 100% { opacity: 0; transform: translate(var(--rx, 14px), var(--ry, 0px)); }
+  }
+
+  /* 18. Quasar — rapid strobe. High-energy alert — use sparingly. */
+  .asc-quasar {
+    display: inline-block;
+    font-family: var(--font-mono);
+    animation: asc-quasar 1.5s linear infinite;
+  }
+  @keyframes asc-quasar {
+    0%, 100% { opacity: 0.05; transform: scale(1);    }
+    4%,  8%  { opacity: 1;    transform: scale(1.12); }
+    11%      { opacity: 0.05; transform: scale(1);    }
+    16%, 18% { opacity: 0.85; transform: scale(1.06); }
+    20%      { opacity: 0.05; transform: scale(1);    }
+  }
+
+  /* 19. Tide — wave undulation. Rhythm / flow. */
+  .asc-tide {
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+  }
+  .asc-tide span {
+    display: inline-block;
+    animation: asc-tide 2s ease-in-out infinite;
+  }
+  .asc-tide span:nth-child(2) { animation-delay: 0.2s; }
+  .asc-tide span:nth-child(3) { animation-delay: 0.4s; }
+  .asc-tide span:nth-child(4) { animation-delay: 0.6s; }
+  .asc-tide span:nth-child(5) { animation-delay: 0.8s; }
+  @keyframes asc-tide {
+    0%, 100% { transform: translateY(0);    opacity: 0.22; }
+    50%      { transform: translateY(-7px); opacity: 1;    }
+  }
+
+  /* 20. Eclipse — moon transits sun. Literal transit metaphor. */
+  .asc-eclipse {
+    position: relative;
+    display: inline-block;
+    width: 1.3em; height: 1.4em;
+    font-family: var(--font-mono);
+  }
+  .asc-eclipse__sun {
+    position: absolute; top: 0; left: 0; line-height: 1.1;
+  }
+  .asc-eclipse__moon {
+    position: absolute; top: 0; left: 0;
+    line-height: 1.1; opacity: 0;
+    animation: asc-eclipse 5s ease-in-out infinite;
+  }
+  @keyframes asc-eclipse {
+    0%, 15%   { transform: translateX(-120%); opacity: 0; }
+    30%, 70%  { transform: translateX(0);     opacity: 1; }
+    85%, 100% { transform: translateX(120%);  opacity: 0; }
+  }
+
+}
+/* ===== end ASCII animation vocabulary ===== */
+
+/* ===== OAuth consent screen (Doorkeeper authorizations/new + error) ===== */
+.doorkeeper-shell {
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  margin: 0;
+}
+
+.oauth-consent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.oauth-consent-card {
+  max-width: 32rem;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 2rem;
+}
+
+.oauth-consent-card h1 {
+  font-size: 1.4rem;
+  margin: 0 0 0.25rem;
+}
+
+.oauth-consent-subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin: 0 0 1.5rem;
+}
+
+.oauth-consent-scopes {
+  list-style: none;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  background: rgba(167, 139, 250, 0.06);
+  border-left: 2px solid var(--color-accent-dim);
+  border-radius: 0.25rem;
+}
+
+.oauth-consent-scopes li {
+  padding: 0.25rem 0;
+}
+
+.oauth-consent-fineprint {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 1.5rem 0;
+}
+
+.oauth-consent-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.oauth-consent-form {
+  flex: 1;
+}
+
+.oauth-consent-form button {
+  width: 100%;
+}
+
+.oauth-consent-error {
+  background: rgba(255, 100, 100, 0.08);
+  border: 1px solid rgba(255, 100, 100, 0.3);
+  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+/* ===== Settings > Connected apps ===== */
+.settings-connected-apps {
+  margin-top: 2rem;
+}
+
+.connected-apps-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.connected-apps-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  margin-bottom: 0.5rem;
+}
+
+.connected-apps-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.connected-apps-since {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.mcp-steps {
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.25rem;
+  color: var(--color-text);
+}
+
+.mcp-steps li {
+  padding: 0.3rem 0;
+  line-height: 1.5;
+}
+
+.connector-url-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.connector-client {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: var(--color-highlight);
+}
+
+.chart-caption {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.chart-breakdown-nakshatra {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.chart-dasha {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 2px solid var(--color-accent-dim);
+  background: var(--color-surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.chart-dasha h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Setup steps read as instructions, so they stay left-aligned inside the
+   centred welcome sections. */
+.welcome .connector-client,
+.welcome .mcp-steps {
+  text-align: left;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.welcome-prompts li {
+  font-style: italic;
+}
+
+.login-code-input {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.mcp-connections-heading {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+
+.connector-alt {
+  max-width: 36rem;
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.connector-alt summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: color 0.3s ease-in-out;
+}
+
+.connector-alt summary:hover,
+.connector-alt summary:focus-visible {
+  color: var(--color-accent);
+}
+
+/* ===== People (other saved charts) =====
+   A real table on wide screens; below 640px each row restacks as a card
+   with its column name drawn from data-label, so nothing scrolls sideways
+   and no column is dropped. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.people {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.people-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.people-header h1 {
+  margin-bottom: 0;
+}
+
+.people-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.people-table th,
+.people-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: baseline;
+}
+
+.people-table thead th {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.people-table tbody th {
+  font-weight: 400;
+}
+
+.people-table tbody tr {
+  transition: background var(--transition);
+}
+
+.people-table tbody tr:hover {
+  background: var(--color-surface-hover);
+}
+
+.people-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.people-self-missing td {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.people-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--color-text-muted);
+}
+
+.people-empty p {
+  margin-bottom: 0.5rem;
+}
+
+.people-empty .btn {
+  margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .people-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .people-table,
+  .people-table tbody,
+  .people-table tr,
+  .people-table th,
+  .people-table td {
+    display: block;
+  }
+
+  .people-table tbody tr {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .people-table th,
+  .people-table td {
+    border-bottom: none;
+    padding: 0.2rem 0;
+  }
+
+  .people-table tbody th {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .people-table td[data-label] {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .people-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+}
+
+.people-back {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.people-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text-muted);
+}
+
+.people-back a:hover,
+.people-back a:focus {
+  color: var(--color-accent);
+}
+
+.people-relationship {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-highlight);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.people-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+}
+
+/* A link and a button_to side by side: same line-height so they match. */
+.people-actions .btn {
+  line-height: 1.2;
+}
+
+.people-actions form {
+  margin: 0;
+}
+
+.people-delete:hover,
+.people-delete:focus {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.chart-people-link {
+  font-size: 0.9rem;
+  margin: -0.5rem 0 2rem;
+}
+
+.chart-people-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text-muted);
+}
+
+.chart-people-link a:hover,
+.chart-people-link a:focus {
+  color: var(--color-accent);
+}

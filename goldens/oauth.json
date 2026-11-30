@@ -1,0 +1,617 @@
+{
+  "register.ok": {
+    "status": 201,
+    "body": {
+      "client_id": "<client_id>",
+      "client_id_issued_at": "<client_id_issued_at>",
+      "client_name": "Claude",
+      "redirect_uris": [
+        "https://claude.ai/api/mcp/auth_callback"
+      ],
+      "grant_types": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "response_types": [
+        "code"
+      ],
+      "token_endpoint_auth_method": "none",
+      "scope": "mcp",
+      "application_type": "web"
+    },
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "register.two": {
+    "status": 201,
+    "body": {
+      "client_id": "<client_id>",
+      "client_id_issued_at": "<client_id_issued_at>",
+      "client_name": "MCP Client",
+      "redirect_uris": [
+        "http://localhost:3000/cb",
+        "https://a.example/cb"
+      ],
+      "grant_types": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "response_types": [
+        "code"
+      ],
+      "token_endpoint_auth_method": "none",
+      "scope": "mcp",
+      "application_type": "native"
+    },
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "register.no_uris": {
+    "status": 400,
+    "body": {
+      "error": "invalid_redirect_uri",
+      "error_description": "redirect_uris must be a non-empty array of https or http://localhost URIs"
+    },
+    "cache": "no-cache",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "register.http": {
+    "status": 400,
+    "body": {
+      "error": "invalid_redirect_uri",
+      "error_description": "redirect_uris must be a non-empty array of https or http://localhost URIs"
+    },
+    "cache": "no-cache",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "register.js": {
+    "status": 400,
+    "body": {
+      "error": "invalid_redirect_uri",
+      "error_description": "redirect_uris must be a non-empty array of https or http://localhost URIs"
+    },
+    "cache": "no-cache",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "register.bad_json": {
+    "status": 400,
+    "body": {
+      "error": "invalid_client_metadata",
+      "error_description": "Request body must be valid JSON"
+    },
+    "cache": "no-cache",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "register.fragment": {
+    "status": 400,
+    "body": {
+      "error": "invalid_client_metadata",
+      "error_description": "Redirect URI cannot contain a fragment."
+    },
+    "cache": "no-cache",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "register.string": {
+    "status": 201,
+    "body": {
+      "client_id": "<client_id>",
+      "client_id_issued_at": "<client_id_issued_at>",
+      "client_name": "MCP Client",
+      "redirect_uris": [
+        "https://a.example/cb"
+      ],
+      "grant_types": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "response_types": [
+        "code"
+      ],
+      "token_endpoint_auth_method": "none",
+      "scope": "mcp",
+      "application_type": "web"
+    },
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "register.loopback": {
+    "status": 201,
+    "body": {
+      "client_id": "<client_id>",
+      "client_id_issued_at": "<client_id_issued_at>",
+      "client_name": "MCP Client",
+      "redirect_uris": [
+        "http://127.0.0.1:99/cb"
+      ],
+      "grant_types": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "response_types": [
+        "code"
+      ],
+      "token_endpoint_auth_method": "none",
+      "scope": "mcp",
+      "application_type": "web"
+    },
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.ok": {
+    "status": 200,
+    "body": {
+      "access_token": "<access_token>",
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "refresh_token": "<refresh_token>",
+      "scope": "mcp",
+      "created_at": "<created_at>"
+    },
+    "cache": "no-store",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.reuse": {
+    "status": 400,
+    "body": {
+      "error": "invalid_grant",
+      "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_grant\", error_description=\"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.unknown_code": {
+    "status": 400,
+    "body": {
+      "error": "invalid_grant",
+      "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_grant\", error_description=\"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.bad_verifier": {
+    "status": 200,
+    "body": {
+      "access_token": "<access_token>",
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "refresh_token": "<refresh_token>",
+      "scope": "mcp",
+      "created_at": "<created_at>"
+    },
+    "cache": "no-store",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.no_verifier": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "error_description": "Missing required parameter: code_verifier."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_request\", error_description=\"Missing required parameter: code_verifier.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.bad_redirect": {
+    "status": 400,
+    "body": {
+      "error": "invalid_grant",
+      "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_grant\", error_description=\"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.no_redirect": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "error_description": "Missing required parameter: redirect_uri."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_request\", error_description=\"Missing required parameter: redirect_uri.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.bad_client": {
+    "status": 401,
+    "body": {
+      "error": "invalid_client",
+      "error_description": "Client authentication failed due to unknown client, no client authentication included, or unsupported authentication method."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_client\", error_description=\"Client authentication failed due to unknown client, no client authentication included, or unsupported authentication method.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.other_client": {
+    "status": 400,
+    "body": {
+      "error": "invalid_grant",
+      "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_grant\", error_description=\"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.no_client": {
+    "status": 401,
+    "body": {
+      "error": "invalid_client",
+      "error_description": "Client authentication failed due to unknown client, no client authentication included, or unsupported authentication method."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_client\", error_description=\"Client authentication failed due to unknown client, no client authentication included, or unsupported authentication method.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.no_code": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "error_description": "Missing required parameter: code."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_request\", error_description=\"Missing required parameter: code.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.empty": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "error_description": "Missing required parameter: grant_type."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_request\", error_description=\"Missing required parameter: grant_type.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.bad_grant_type": {
+    "status": 400,
+    "body": {
+      "error": "unsupported_grant_type",
+      "error_description": "The authorization grant type is not supported by the authorization server."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"unsupported_grant_type\", error_description=\"The authorization grant type is not supported by the authorization server.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "token.expired_code": {
+    "status": 400,
+    "body": {
+      "error": "invalid_grant",
+      "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_grant\", error_description=\"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "refresh.ok": {
+    "status": 200,
+    "body": {
+      "access_token": "<access_token>",
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "refresh_token": "<refresh_token>",
+      "scope": "mcp",
+      "created_at": "<created_at>"
+    },
+    "cache": "no-store",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "refresh.retry_before_use": {
+    "status": 200,
+    "body": {
+      "access_token": "<access_token>",
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "refresh_token": "<refresh_token>",
+      "scope": "mcp",
+      "created_at": "<created_at>"
+    },
+    "cache": "no-store",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "seq.t1_before_use": 200,
+  "seq.t2_use": 200,
+  "seq.t1_after_use": 401,
+  "seq.t2b_use": 200,
+  "refresh.after_use": {
+    "status": 400,
+    "body": {
+      "error": "invalid_grant",
+      "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_grant\", error_description=\"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "refresh.unknown": {
+    "status": 400,
+    "body": {
+      "error": "invalid_grant",
+      "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_grant\", error_description=\"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "refresh.other_client": {
+    "status": 400,
+    "body": {
+      "error": "invalid_grant",
+      "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_grant\", error_description=\"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "refresh.scope_up": {
+    "status": 400,
+    "body": {
+      "error": "invalid_scope",
+      "error_description": "The requested scope is invalid, unknown, or malformed."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_scope\", error_description=\"The requested scope is invalid, unknown, or malformed.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "refresh.missing": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "error_description": "Missing required parameter: refresh_token."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_request\", error_description=\"Missing required parameter: refresh_token.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "revoke.ok": {
+    "status": 200,
+    "body": {},
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "seq.revoked": 401,
+  "refresh.after_revoke": {
+    "status": 400,
+    "body": {
+      "error": "invalid_grant",
+      "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+    },
+    "cache": "no-store",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_grant\", error_description=\"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "revoke.unknown": {
+    "status": 200,
+    "body": {},
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "revoke.no_client": {
+    "status": 403,
+    "body": {
+      "error": "unauthorized_client",
+      "error_description": "You are not authorized to revoke this token"
+    },
+    "cache": "no-cache",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "me.none": {
+    "status": 401,
+    "body": {
+      "error": "invalid_token",
+      "error_description": "Access token is missing or invalid"
+    },
+    "cache": "no-cache",
+    "www": "Bearer realm=\"dasha.fm\", error=\"invalid_token\", resource_metadata=\"https://dasha.fm/.well-known/oauth-protected-resource/mcp/me\"",
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "seq.expired_access": 401,
+  "refresh.after_access_expiry": {
+    "status": 200,
+    "body": {
+      "access_token": "<access_token>",
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "refresh_token": "<refresh_token>",
+      "scope": "mcp",
+      "created_at": "<created_at>"
+    },
+    "cache": "no-store",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  },
+  "aud.blank": 200,
+  "aud.slash": 200,
+  "aud.old": 401,
+  "authorize.ok": {
+    "status": 200,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Connect to Dasha.fm</title>",
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Connect Claude to Dasha.fm"
+  },
+  "authorize.bad_client": {
+    "status": 401,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Authorization error</title>",
+    "cache": "no-cache",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Authorization error"
+  },
+  "authorize.bad_redirect": {
+    "status": 400,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Authorization error</title>",
+    "cache": "no-cache",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Authorization error"
+  },
+  "authorize.no_pkce": {
+    "status": 400,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Authorization error</title>",
+    "cache": "no-cache",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Authorization error"
+  },
+  "authorize.plain_pkce": {
+    "status": 200,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Connect to Dasha.fm</title>",
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Connect Claude to Dasha.fm"
+  },
+  "authorize.bad_scope": {
+    "status": 400,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Authorization error</title>",
+    "cache": "no-cache",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Authorization error"
+  },
+  "authorize.no_scope": {
+    "status": 200,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Connect to Dasha.fm</title>",
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Connect Claude to Dasha.fm"
+  },
+  "authorize.token_type": {
+    "status": 400,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Authorization error</title>",
+    "cache": "no-cache",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Authorization error"
+  },
+  "authorize.no_type": {
+    "status": 400,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Authorization error</title>",
+    "cache": "no-cache",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Authorization error"
+  },
+  "authorize.no_state": {
+    "status": 200,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Connect to Dasha.fm</title>",
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Connect Claude to Dasha.fm"
+  },
+  "authorize.no_resource": {
+    "status": 200,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Connect to Dasha.fm</title>",
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Connect Claude to Dasha.fm"
+  },
+  "authorize.other_resource": {
+    "status": 200,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Connect to Dasha.fm</title>",
+    "cache": "max-age=0, private, must-revalidate",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "title": "Connect Claude to Dasha.fm"
+  },
+  "authorize.approve": {
+    "status": 302,
+    "body": "",
+    "cache": "no-cache",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": "https://claude.ai/api/mcp/auth_callback?code=YTxYy98JMa8_yzxrogV67OkmKs5K6Tz1A8VMdkNR11o&state=st"
+  },
+  "authorize.deny": {
+    "status": 302,
+    "body": "",
+    "cache": "no-cache",
+    "www": null,
+    "type": "text/html; charset=utf-8",
+    "location": "https://claude.ai/api/mcp/auth_callback?error=access_denied&error_description=The+resource+owner+or+authorization+server+denied+the+request.&state=st"
+  },
+  "e2e.wrong_verifier": {
+    "status": 200,
+    "body": {
+      "access_token": "<access_token>",
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "refresh_token": "<refresh_token>",
+      "scope": "mcp",
+      "created_at": "<created_at>"
+    },
+    "cache": "no-store",
+    "www": null,
+    "type": "application/json; charset=utf-8",
+    "location": null
+  }
+}

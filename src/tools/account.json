@@ -1,0 +1,213 @@
+[
+  {
+    "name": "get_my_chart",
+    "title": "Get a saved natal chart",
+    "description": "Return a saved Vedic natal chart (same shape as calculate_natal_chart) so birth details don't have to be repeated. Omit person_id for the signed-in user's own chart; use this first whenever they ask about \"my chart\". Pass person_id (from list_my_people) for someone they've saved, such as a partner or friend. For someone who isn't saved, use calculate_natal_chart (nothing stored) or save_person. The person field says whose chart this is.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "person_id": {
+          "type": "integer",
+          "description": "Optional. The id of a saved person from list_my_people. Omit it for the signed-in user's own chart."
+        }
+      },
+      "type": "object"
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_my_dasha_timeline",
+    "title": "Get a saved dasha timeline",
+    "description": "Return the Vimshottari dasha timeline for a saved chart: current mahadasha and antardasha with dates, the antardashas in the current mahadasha, and all lifetime mahadashas. Omit person_id for the signed-in user's own chart; pass person_id (from list_my_people) for someone they've saved. For someone who isn't saved, use get_dasha_timeline (nothing stored) or save_person. The person field says whose timeline this is.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "description": "Date to evaluate the current period at (YYYY-MM-DD). Defaults to today."
+        },
+        "person_id": {
+          "type": "integer",
+          "description": "Optional. The id of a saved person from list_my_people. Omit it for the signed-in user's own chart."
+        }
+      },
+      "type": "object"
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_my_transits",
+    "title": "Get transits for a saved chart",
+    "description": "Return transits laid over a saved natal chart, right now or on a date: each planet's natal house, planets transiting over natal planets, Vedic aspects onto natal houses, Sade Sati status, the current mahadasha and antardasha, plus the day's tithi and moon phase. One call answers \"what's happening for me today / this week / on my birthday\". Omit person_id for the signed-in user's own chart; pass person_id (from list_my_people) for someone they've saved. For someone who isn't saved, use get_transits with their birth details (nothing stored) or save_person. Pass user_timezone. The person field says whose chart this is.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "on": {
+          "type": "string",
+          "format": "date",
+          "description": "Transit date (YYYY-MM-DD) in the user's timezone. Omit for right now, which is the most precise for the fast-moving Moon. A given date is computed at 12:00 local time."
+        },
+        "user_timezone": {
+          "type": "string",
+          "description": "IANA timezone where the user is now (not their birth place), e.g. America/Los_Angeles. Sets what \"today\" means and the local noon used for a given date. Defaults to UTC, so pass it whenever you know or can infer it."
+        },
+        "person_id": {
+          "type": "integer",
+          "description": "Optional. The id of a saved person from list_my_people. Omit it for the signed-in user's own chart."
+        }
+      },
+      "type": "object"
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "save_my_birth_details",
+    "title": "Save my birth details",
+    "description": "Save (or replace) the signed-in user's OWN birth date, time and place on their Dasha.fm account, so get_my_chart and the other get_my_* tools work in future chats. Only for the user themselves: never use it for a partner, friend or anyone else, because it overwrites the user's own chart. For someone else, use save_person. Confirm the details with the user before saving. Returns the resulting natal chart.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+        },
+        "time": {
+          "type": "string",
+          "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+        },
+        "place": {
+          "type": "string",
+          "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Birth longitude in decimal degrees (east positive)."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+        },
+        "time_is_approximate": {
+          "type": "boolean",
+          "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+        }
+      },
+      "required": [
+        "date",
+        "time"
+      ],
+      "type": "object"
+    },
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "list_my_people",
+    "title": "List my saved people",
+    "description": "List the people saved on the signed-in user's Dasha.fm account: their own chart (is_self: true) first, then partners, friends and family they've added. Each entry has an id, optional name and relationship, birth date, time and place, and ascendant, Sun and Moon (with nakshatra and pada). Call this when the user mentions another person (a name, \"my partner\", \"my friend\", a birth date) to see whether they're already saved before asking for birth details. Pass an id as person_id to get_my_chart, get_my_dasha_timeline or get_my_transits. An empty list just means nobody is saved yet.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {},
+      "type": "object"
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "save_person",
+    "title": "Save a person",
+    "description": "Save someone else's birth details (a partner, friend or family member) on the signed-in user's Dasha.fm account, so their chart can be fetched later with person_id instead of repeating the details. Not for the user's own details: use save_my_birth_details for those. Name and relationship are optional. Saving a birth that's already saved returns the existing person (already_saved: true) rather than a duplicate; to correct a saved person's details, pass their person_id from list_my_people. Confirm the details with the user before saving. Returns the person and their natal chart. People can be removed at https://dasha.fm/people.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Birth date, ISO 8601 (YYYY-MM-DD), e.g. 1990-03-14."
+        },
+        "time": {
+          "type": "string",
+          "description": "Local clock time of birth as written on the birth record, 24-hour HH:MM (e.g. 06:40). Don't convert to UTC — the timezone, including historical daylight saving, is applied for you. If unknown, use 12:00 and set time_is_approximate."
+        },
+        "place": {
+          "type": "string",
+          "description": "Birth city with region/country, e.g. \"Pune, India\". Geocoded automatically. Omit if passing latitude and longitude."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Birth latitude in decimal degrees (north positive). Use with longitude instead of place."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Birth longitude in decimal degrees (east positive)."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Optional IANA timezone of the birth place, e.g. Asia/Kolkata. Resolved from the coordinates when omitted."
+        },
+        "time_is_approximate": {
+          "type": "boolean",
+          "description": "True if the birth time is a guess. Adds a caveat about the ascendant and houses."
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional. What the user calls this person, e.g. \"Priya\". Leave it out if they haven't said."
+        },
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "partner",
+            "friend",
+            "family",
+            "other"
+          ],
+          "description": "Optional. How they're related to the user."
+        },
+        "person_id": {
+          "type": "integer",
+          "description": "Optional. The id (from list_my_people) of a saved person whose details you're correcting. Omit to save a new person."
+        }
+      },
+      "required": [
+        "date",
+        "time"
+      ],
+      "type": "object"
+    },
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    }
+  }
+]

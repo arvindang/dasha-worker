@@ -1,0 +1,5 @@
+node_modules
+.wrangler
+test/*.log
+test/failures.json
+.dev.vars
