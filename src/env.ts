@@ -14,6 +14,8 @@ export interface Env {
   CLOSED_KEY?: string;
   /** "true" on test copies: search engines are told to stay away. */
   NOINDEX?: string;
+  /** Shown to assistants instead of "Dasha.fm", so a test copy isn't mistaken for the real one. */
+  SERVER_TITLE?: string;
   REVIEWER_SIGN_IN_ENABLED?: string;
   ANALYTICS_TOKEN?: string;
 }

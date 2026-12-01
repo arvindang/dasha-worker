@@ -277,9 +277,15 @@ export async function authenticate(request: Request, env: Env, origin: string): 
   return { collectionId: row.collection_id, grantId: row.grant_id };
 }
 
-export const unauthorized = (origin: string, description: string) =>
+/**
+ * No token: just where to sign in (RFC 6750 section 3.1), which clients read as "authorize".
+ * A token we refuse: invalid_token, which they read as "try refreshing or authorize again".
+ */
+export const unauthorized = (origin: string, description: string, tokenGiven = true) =>
   json({ error: "invalid_token", error_description: description }, 401, {
-    "WWW-Authenticate": `Bearer realm="dasha.fm", error="invalid_token", resource_metadata="${origin}/.well-known/oauth-protected-resource/mcp/me"`,
+    "WWW-Authenticate": tokenGiven
+      ? `Bearer realm="dasha.fm", error="invalid_token", resource_metadata="${origin}/.well-known/oauth-protected-resource/mcp/me"`
+      : `Bearer realm="dasha.fm", resource_metadata="${origin}/.well-known/oauth-protected-resource/mcp/me", scope="${SCOPE}"`,
   });
 
 async function form(request: Request): Promise<URLSearchParams | null> {

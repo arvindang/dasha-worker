@@ -128,7 +128,8 @@ const tampered = await b1.go("/oauth/authorize", { method: "POST", params: { ...
 const n0 = (await rows("SELECT count(*) n FROM collections"))[0].n;
 const save = await b1.go("/oauth/authorize", { method: "POST", params: { ...f1, action: "start" } });
 ok(save.status === 200 && /\/c\/[a-z2-9]{16}#[a-z2-9]{26}$/.test(linkOn(save.html)), "Start shows a full link", linkOn(save.html));
-ok((await rows("SELECT count(*) n FROM collections"))[0].n === n0, "an abandoned Start creates nothing");
+ok((await rows("SELECT count(*) n FROM collections"))[0].n === n0 + 1, "Start creates the collection");
+ok((await (await import("./lib.mjs")).manage(linkOn(save.html), "open")).status === 200, "so the link works before Continue is pressed");
 const unsaved = await b1.go("/oauth/authorize", { method: "POST", params: { ...fields(save.html), action: "create" } });
 ok(unsaved.status === 200 && linkOn(unsaved.html) === linkOn(save.html), "Continue needs the box ticked, and keeps the same link");
 const weak = await b1.go("/oauth/authorize", { method: "POST", params: { ...fields(save.html), secret: "short", saved: "yes", action: "create" } }); ok(weak.status === 422, "a malformed secret is refused");

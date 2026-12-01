@@ -15,6 +15,9 @@ copy as a network service, you must offer its users your source, as the site foo
   turns the captured articles into `src/web/learn.json`.
 - `migration/` moves the Rails data across; its README is the runbook. `migration/rehearsal/run.sh`
   rehearses it end to end with real Rails.
+- Staging: `wrangler deploy --env staging` serves `https://staging.dasha.fm` (own database, noindex,
+  calls itself "Dasha.fm staging"). In ChatGPT developer mode add `/mcp/me` with Authentication set
+  to **OAuth**, not "OAuth or no authentication", which gives up on the 401.
 - `test/clients.mjs` connects the official MCP clients to a running dev server (live place lookups).
 - `wrangler.jsonc` has no routes and `workers_dev` off, so a deploy isn't reachable by accident.
 - `wasm/build.sh` compiles Swiss Ephemeris to `src/swisseph.wasm` (clang + wasm-ld, no Emscripten).

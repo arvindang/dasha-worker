@@ -48,18 +48,21 @@ export async function authorize(request: Request, env: Env): Promise<Response> {
   switch (action) {
     case "deny":
       return redirectBack(auth, { error: "access_denied", error_description: "The resource owner or authorization server denied the request." });
-    case "start":
-      return saveLink(env, url, auth, request_, csrf, newLink());
+    case "start": {
+      // Made now, so the link works the moment it's shown, even if they open it before Continue.
+      if (await overDailyLimit(env, `create:${ipOf(request)}`, 100)) return failed(url, "Too many collections were started from your network today. Please try again tomorrow.", 429);
+      let link = newLink();
+      while (!(await createCollection(env.DB, link))) link = newLink();
+      return saveLink(env, url, auth, request_, csrf, link);
+    }
     case "create": {
       const link = { viewId: form.get("view_id"), secret: form.get("secret") };
       // Only a link this server just showed in this browser can start a collection.
       if (!validLink(link) || !same(form.get("signed") ?? "", await signLink(env, link, csrf))) return choose(request, env, url, auth, request_, TRY_AGAIN, 422);
       if (form.get("saved") !== "yes") return saveLink(env, url, auth, request_, csrf, link, "Save your link, then tick the box to continue.");
-      // Pressing Continue twice opens the collection the first press made.
+      // Start made it. Gone only if the link was replaced or erased since.
       const existing = await openLink(env.DB, link);
-      if (!existing && (await overDailyLimit(env, `create:${ipOf(request)}`, 100))) return failed(url, "Too many collections were started from your network today. Please try again tomorrow.", 429);
-      const id = existing?.id ?? (await createCollection(env.DB, link));
-      return id ? issueCode(env.DB, auth, id) : choose(request, env, url, auth, request_, TRY_AGAIN, 422);
+      return existing ? issueCode(env.DB, auth, existing.id) : choose(request, env, url, auth, request_, TRY_AGAIN, 422);
     }
     case "link":
       return useLink(request, env, url, auth, request_, form.get("link") ?? "");

@@ -50,7 +50,7 @@ function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: S
   const tools = session ? ACCOUNT_TOOLS : OPEN_TOOLS;
   const endpoint = session ? "account" : "open";
   const server = new Server(
-    { name: NAME, title: TITLE, version: VERSION, websiteUrl: `${origin}/`, icons: [{ src: `${origin}/favicon.png`, mimeType: "image/png", sizes: ["180x180"] }] },
+    { name: NAME, title: env.SERVER_TITLE ?? TITLE, version: VERSION, websiteUrl: `${origin}/`, icons: [{ src: `${origin}/favicon.png`, mimeType: "image/png", sizes: ["180x180"] }] },
     {
       instructions: session ? ACCOUNT_INSTRUCTIONS : INSTRUCTIONS,
       // Prompts, resources and logging are empty, but clients were told about them.
@@ -125,7 +125,7 @@ export async function handleAccountMcp(request: Request, env: Env, ctx: Executio
   const refused = await refuse(request, env, origin);
   if (refused) return refused;
   const session = await authenticate(request, env, origin);
-  if ("problem" in session) return unauthorized(origin, session.problem);
+  if ("problem" in session) return unauthorized(origin, session.problem, request.headers.has("Authorization"));
   ctx.waitUntil(touch(env.DB, session.collectionId, session.grantId).catch(() => {}));
   return serve(request, env, ctx, origin, session);
 }

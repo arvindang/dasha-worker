@@ -17,7 +17,8 @@ ok(norm((await mcp(tokens.me, "tools/list", {}, { "MCP-Protocol-Version": "2025-
 ok(norm(strip((await mcp(tokens.me, "tools/list", meta, { ...modern, "Mcp-Method": "tools/list" })).body)) === norm(want["account.tools.modern"].body), "tools/list (2026) identical");
 ok(norm((await mcp(tokens.me, "server/discover", meta, { ...modern, "Mcp-Method": "server/discover" })).body) === norm(want["account.discover"].body), "discover identical");
 const none = await mcp(null, "tools/list", {});
-ok(none.status === 401 && none.www.replace(origin, "https://dasha.fm") === want["account.unauthorized"].auth && norm(none.body) === norm(want["account.unauthorized"].body), "401 identical", none);
+// Rails sent error="invalid_token" even with no token; the new ChatGPT connector form reads that as "denied".
+ok(none.status === 401 && none.www.replace(origin, "https://dasha.fm") === want["account.unauthorized"].auth.replace(' error="invalid_token",', "") + ', scope="mcp"' && norm(none.body) === norm(want["account.unauthorized"].body), "401 without a token: just where to sign in", none);
 ok((await mcp("nope", "tools/list", {})).status === 401, "wrong token is a 401");
 
 const ids = {};
