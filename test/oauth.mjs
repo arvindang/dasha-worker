@@ -144,7 +144,7 @@ ok(save.headers.getSetCookie().some((c) => c.startsWith("__Host-dasha_connect=")
 const n1c = (await rows("SELECT count(*) n FROM collections"))[0].n;
 const go1 = await b1.go("/oauth/authorize", { method: "POST", params: { ...fields(save.html), saved: "yes", action: "create" } });
 const go2 = await b1.go("/oauth/authorize", { method: "POST", params: { ...fields(save.html), saved: "yes", action: "create" } });
-ok(go1.status === 302 && go2.status === 302 && (await rows("SELECT count(*) n FROM collections"))[0].n === n1c + 1, "pressing Continue twice makes one collection");
+ok(go1.status === 302 && go2.status === 302 && (await rows("SELECT count(*) n FROM collections"))[0].n === n1c && new URL(go1.location).searchParams.get("code") && new URL(go2.location).searchParams.get("code"), "pressing Continue twice connects twice and creates nothing more");
 const loc = new URL(go1.location); ok(loc.origin + loc.pathname === CALLBACK && loc.searchParams.get("state") === "st" && loc.searchParams.get("code"), "goes back with a code and state", go1.location);
 const deny = await b1.go("/oauth/authorize", { method: "POST", params: { ...f1, action: "deny" } }); ok(deny.location === want["authorize.deny"].location, "Cancel matches Rails", deny.location);
 
