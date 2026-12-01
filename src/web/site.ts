@@ -5,7 +5,7 @@ import learn from "./learn.json";
 import { copyField, page, SOURCE } from "./layout";
 
 const PLUGIN = "https://chatgpt.com/plugins/plugin_asdk_app_6abe7d92416c8191b403cadc58ef107d";
-const UPDATED = "Draft for the move to Cloudflare";
+const UPDATED = "Updated 30 November 2026";
 
 const ext = (href: string, label: string) => html`<a href="${href}" target="_blank" rel="noopener">${label}<span class="visually-hidden"> (opens in a new tab)</span></a>`;
 const cta = html`<div class="welcome-cta welcome-cta--row"><a class="btn btn-primary" href="/connect">Connect your assistant</a></div>`;
@@ -141,6 +141,7 @@ const privacy = (keeps: boolean): Html => article(
     html`<strong>Cloudflare</strong> hosts Dasha.fm and its database, and counts page views. ${ext("https://www.cloudflare.com/privacypolicy/", "Cloudflare privacy policy")}.`)),
   html`<section class="welcome-section welcome-why"><h2 class="welcome-h2">Where it lives, how long it stays</h2><div class="welcome-prose">
 <p>Everything lives in one Cloudflare database for as long as your collection exists. A chart you remove can be restored for 30 days and is then erased. Deleting everything erases your collection and disconnects your assistants immediately. The database keeps restore points for 30 days, after which deleted data is gone from those too.</p></div></section>`,
+  section("If you had an account before", html`<p>Dasha.fm used to sign people in by email. When it moved, each account's saved charts and connected assistants came across into a collection, but email addresses didn't. We used yours once, from the old system, to send you a link to your collection. The old system and its backups are deleted within two weeks of the move. A moved collection that's never opened from that link and has no connected assistant is erased after six months.</p>`),
   section("Your rights", html`<p>Under GDPR, UK GDPR and CCPA you can access, correct and delete your data. Your private link shows everything we hold and lets you do all three. Because we don't know who anyone is, we can't look up a collection without its link. You can also complain to your local data protection authority.</p>`),
   section("Children", html`<p>Dasha.fm isn't intended for anyone under 16.</p>`),
   section("Changes and contact", html`<p>We'll update this page when something material changes. Dasha.fm is run by Arvin Dang. Write to <a href="mailto:support@dasha.fm">support@dasha.fm</a>.</p>`));

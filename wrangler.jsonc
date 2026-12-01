@@ -6,11 +6,12 @@
   // Nothing is reachable until a route is added on purpose.
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [{ "pattern": "dasha.fm/*", "zone_name": "dasha.fm" }],
   // Invocation logs would record request URLs; tool arguments are never logged.
   // Traces would record the addresses we fetch, which hold birth places, so they stay off.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false }, "traces": { "enabled": false } },
-  // database_id is a placeholder: create the database when a deploy is approved.
-  "d1_databases": [{ "binding": "DB", "database_name": "dasha-fm", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  // Production database (ENAM), created 2026-11-30.
+  "d1_databases": [{ "binding": "DB", "database_name": "dasha-fm", "database_id": "4b796aa8-7b9d-4420-af92-5422fa1ca0fd", "migrations_dir": "migrations" }],
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
   // Needs the secret SIGNING_KEY (wrangler secret put). Connecting fails without it.
   "triggers": { "crons": ["17 4 * * *"] },
