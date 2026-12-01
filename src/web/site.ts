@@ -141,7 +141,7 @@ const privacy = (keeps: boolean): Html => article(
     html`<strong>Cloudflare</strong> hosts Dasha.fm and its database, and counts page views. ${ext("https://www.cloudflare.com/privacypolicy/", "Cloudflare privacy policy")}.`)),
   html`<section class="welcome-section welcome-why"><h2 class="welcome-h2">Where it lives, how long it stays</h2><div class="welcome-prose">
 <p>Everything lives in one Cloudflare database for as long as your collection exists. A chart you remove can be restored for 30 days and is then erased. Deleting everything erases your collection and disconnects your assistants immediately. The database keeps restore points for 30 days, after which deleted data is gone from those too.</p></div></section>`,
-  section("If you had an account before", html`<p>Dasha.fm used to sign people in by email. When it moved, each account's saved charts and connected assistants came across into a collection, but email addresses didn't. We used yours once, from the old system, to send you a link to your collection. The old system and its backups are deleted within two weeks of the move. A moved collection that's never opened from that link and has no connected assistant is erased after six months.</p>`),
+  section("If you had an account before", html`<p>Dasha.fm used to sign people in by email. When it moved, on 30 November 2026, each account's saved charts and connected assistants came across into a collection, but email addresses didn't, and we never used them again. Assistants that were connected stay connected to those charts. The old system and its backups, the last place the addresses existed, are deleted within two weeks of the move. A moved collection with no connected assistant is erased after six months.</p>`),
   section("Your rights", html`<p>Under GDPR, UK GDPR and CCPA you can access, correct and delete your data. Your private link shows everything we hold and lets you do all three. Because we don't know who anyone is, we can't look up a collection without its link. You can also complain to your local data protection authority.</p>`),
   section("Children", html`<p>Dasha.fm isn't intended for anyone under 16.</p>`),
   section("Changes and contact", html`<p>We'll update this page when something material changes. Dasha.fm is run by Arvin Dang. Write to <a href="mailto:support@dasha.fm">support@dasha.fm</a>.</p>`));
@@ -179,7 +179,7 @@ const support = (): Html => article(
 
 const openCollection = (): Html => html`<section class="birth-profile-edit"><p class="welcome-wordmark"><a href="/">Dasha.fm</a></p><h1>Open your collection</h1>
 <p>Your charts open with your private link. It looks like <code>dasha.fm/c/…#…</code>. Use the one you saved when you connected.</p>
-<p>Had an account before? We emailed you a link to get yours.</p>
+<p>Had an account before? Your saved charts came across, and assistants you'd connected still reach them: ask yours to list your people.</p>
 <p>No link yet? <a href="/connect">Connect your assistant</a> and start a collection. Your assistant can save and correct birth details for you.</p>
 <p><a href="/support">More help</a></p></section>`;
 

@@ -110,7 +110,6 @@ ${reviewer ? html`<form method="post" action="/oauth/authorize">${fields}<button
 <button class="btn btn-primary" name="action" value="start">Start a collection</button></form>
 <form method="post" action="/oauth/authorize" class="connect-link">${fields}
 <h2>Have a collection?</h2>
-<p>Used Dasha.fm with your email before? Open the link we emailed you first.</p>
 <div class="field"><label for="link">Your private link</label>
 <input type="text" id="link" name="link" placeholder="https://dasha.fm/c/…#…" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
 <button class="btn btn-secondary" name="action" value="link">Open my collection</button></form>
