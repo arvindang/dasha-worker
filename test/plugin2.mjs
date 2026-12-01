@@ -1,6 +1,7 @@
-// AUTO_SAVE: charts cast on the collection connector are kept; the open connector still keeps nothing.
+// PLUGIN_V2: charts cast on the collection connector are kept (the open connector still keeps
+// nothing), and remove_person.
 import { base, connect, finish, ok, rows, sql, tool, PUNE, MUMBAI } from "./lib.mjs";
-const onOff = (on) => fetch(`${base}/__autosave${on ? "?on=true" : ""}`);
+const onOff = (on) => fetch(`${base}/__plugin2${on ? "?on=true" : ""}`);
 const open = async (name, args) => {
   const r = await (await fetch(`${base}/mcp`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }) })).json();
   return r.result;
@@ -43,4 +44,28 @@ await sql("INSERT INTO charts (collection_id, date, time, place, latitude, longi
 const full = await tool(a.access_token, "calculate_natal_chart", { ...PUNE, date: "1960-01-01" });
 ok(!full.isError && full.structured.saved?.not_saved === "The collection is full." && full.structured.ascendant, "a full collection still gets its chart, just not saved", full.structured.saved);
 await onOff(false);
-finish("autosave");
+
+
+// remove_person
+const listTools = async (token) => (await (await fetch(`${base}${token ? "/mcp/me" : "/mcp"}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", ...(token && { Authorization: `Bearer ${token}` }) }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) })).json()).result.tools;
+ok(!(await listTools(a.access_token)).some((t) => t.name === "remove_person"), "off: no remove_person");
+const offCall = await tool(a.access_token, "remove_person", { person_id: first.structured.saved.person_id });
+ok(offCall.error || offCall.isError, "off: it can't be called either");
+await onOff(true);
+const v2 = await listTools(a.access_token);
+ok(v2.some((t) => t.name === "remove_person" && t.annotations.destructiveHint) && v2.find((t) => t.name === "save_person").description.includes("Remove people with remove_person.") && !JSON.stringify(v2).includes("dasha.fm/people"), "on: listed, and the old web-page hint is gone");
+ok(!(await listTools()).some((t) => t.name === "remove_person"), "never on the open connector");
+const target = first.structured.saved.person_id;
+ok((await tool(b.access_token, "remove_person", { person_id: target })).content?.[0]?.error === "person_not_found" && (await charts(ida)).some((c) => c.id === target), "another collection's person can't be removed");
+const removed = await tool(a.access_token, "remove_person", { person_id: target });
+ok(removed.structured?.removed && removed.structured.person.id === target && !(await tool(a.access_token, "list_my_people")).structured.people.some((p) => p.id === target), "removes it from the list", removed);
+ok((await tool(a.access_token, "remove_person", { person_id: target })).content?.[0]?.error === "person_not_found", "removing twice says it's gone");
+ok((await tool(a.access_token, "get_my_chart", { person_id: target })).isError, "and it can't be read");
+const link = (await import("./lib.mjs")).manage;
+const restored = await link(a.link, "restore", { id: target });
+ok(restored.status === 200 && (await tool(a.access_token, "get_my_chart", { person_id: target })).structured?.person.id === target, "the private link can restore it");
+const selfId = (await charts(idb)).find((c) => c.is_self).id;
+ok((await tool(b.access_token, "remove_person", { person_id: selfId })).structured?.removed && (await tool(b.access_token, "get_my_chart")).content?.[0]?.error === "no_birth_details", "the user's own chart can be removed too");
+ok((await tool(a.access_token, "remove_person", { person_id: "x" })).isError, "a bad id is refused");
+await onOff(false);
+finish("plugin v2");

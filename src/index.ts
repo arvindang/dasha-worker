@@ -54,7 +54,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (request.method !== "GET" && request.method !== "HEAD") return home();
   if (c) return collectionPage(request, env, c[1].toLowerCase());
 
-  const page = sitePage(url, env.ANALYTICS_TOKEN, env.AUTO_SAVE === "true");
+  const page = sitePage(url, env.ANALYTICS_TOKEN, env.PLUGIN_V2 === "true");
   if (page) return page;
   const asset = await env.ASSETS.fetch(request);
   // Unknown addresses go home.

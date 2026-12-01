@@ -24,15 +24,28 @@ as person_id to the get_my_* tools. Never save another person's details with
 save_my_birth_details; that is only for the user's own chart. Use save_person instead.
 `;
 
-// With AUTO_SAVE, charts cast on the collection connector are kept.
+// PLUGIN_V2: charts cast on the collection connector are kept, and charts can be removed.
 const KEEPING_INSTRUCTIONS = `${ACCOUNT_INSTRUCTIONS}Charts you calculate here from birth details are saved to the user's collection, and the
 result's saved.person_id says which one. If it's new, ask whose chart it is and call save_person
-with that person_id and a name, or save_my_birth_details if it's the user's own.
+with that person_id and a name, or save_my_birth_details if it's the user's own. If the user
+didn't want a chart kept (say, one cast while trying out birth times), call remove_person.
 `;
 
 const NAME = "dasha-fm", TITLE = "Dasha.fm", VERSION = "2.0.0";
 const OPEN_TOOLS = openTools as unknown as Tool[];
 const ACCOUNT_TOOLS = [...openTools, ...accountTools] as unknown as Tool[];
+
+const REMOVE_PERSON = {
+  name: "remove_person",
+  title: "Remove a person",
+  description: "Remove a saved chart from the user's Dasha.fm collection: someone they no longer want kept, a duplicate, or a chart cast while trying out birth times. Call list_my_people first and pass that person's id. Confirm with the user before removing. Works for the user's own chart too. The user can restore it from their private link for 30 days; after that it's erased.",
+  inputSchema: { $schema: "https://json-schema.org/draft/2020-12/schema", type: "object", properties: { person_id: { type: "integer", description: "The id of a saved person from list_my_people." } }, required: ["person_id"] },
+  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+} as unknown as Tool;
+
+/** The removal hint in today's tool text points at a web page that no longer manages people. */
+const V2_TOOLS = [...(openTools as unknown as Tool[]), ...(accountTools as unknown as Tool[]).map((t) =>
+  t.description?.includes("dasha.fm/people") ? { ...t, description: t.description.replace(/People can be removed at https:\/\/dasha\.fm\/people\./, "Remove people with remove_person.") } : t), REMOVE_PERSON];
 
 const text = (t: string) => ({ type: "text" as const, text: t });
 
@@ -53,12 +66,12 @@ function argumentProblem(schema: Schema, args: Record<string, unknown>): string 
 }
 
 function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: Session | null): Server {
-  const tools = session ? ACCOUNT_TOOLS : OPEN_TOOLS;
+  const tools = !session ? OPEN_TOOLS : env.PLUGIN_V2 === "true" ? V2_TOOLS : ACCOUNT_TOOLS;
   const endpoint = session ? "account" : "open";
   const server = new Server(
     { name: NAME, title: env.SERVER_TITLE ?? TITLE, version: VERSION, websiteUrl: `${origin}/`, icons: [{ src: `${origin}/favicon.png`, mimeType: "image/png", sizes: ["180x180"] }] },
     {
-      instructions: !session ? INSTRUCTIONS : env.AUTO_SAVE === "true" ? KEEPING_INSTRUCTIONS : ACCOUNT_INSTRUCTIONS,
+      instructions: !session ? INSTRUCTIONS : env.PLUGIN_V2 === "true" ? KEEPING_INSTRUCTIONS : ACCOUNT_INSTRUCTIONS,
       // Prompts, resources and logging are empty, but clients were told about them.
       capabilities: { tools: { listChanged: true }, prompts: { listChanged: true }, resources: { listChanged: true }, logging: {} },
     },
@@ -84,9 +97,9 @@ function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: S
     try {
       const context = { now: started, places: livePlaces };
       const account = session && { ...context, db: env.DB, collectionId: session.collectionId, waitUntil: (p: Promise<unknown>) => ctx.waitUntil(p) };
-      result = account && isAccountTool(tool.name) ? await callAccountTool(tool.name, args, account) : await callOpenTool(tool.name, args, context);
+      result = account && isAccountTool(tool.name, env.PLUGIN_V2 === "true") ? await callAccountTool(tool.name, args, account) : await callOpenTool(tool.name, args, context);
       // The open connector (no session) never stores anything.
-      if (account && env.AUTO_SAVE === "true") result = await keepCast(tool.name, args, result, account);
+      if (account && env.PLUGIN_V2 === "true") result = await keepCast(tool.name, args, result, account);
     } catch (e) {
       // Never log the message or arguments: they can hold birth details.
       console.error(`tool ${tool.name} failed: ${(e as Error).name}`);

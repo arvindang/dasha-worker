@@ -2,6 +2,7 @@ import { birthDetailsGiven, InvalidInput, resolveMoment, type Args } from "./bir
 import { fillSharePlaces, findChart, insertChart, listCharts, matchingChart, MAX_CHARTS, ownChart, rowChart, updateChart, type ChartRow } from "./collections";
 import { error, ok, parseDate, transitTime, type ToolContext, type ToolResult } from "./open-tools";
 import { momentJson } from "./birth-moment";
+import { now } from "./crypto";
 import { VedicChart } from "./vedic-chart";
 
 // Every read and write here is scoped to the connection's collection.
@@ -59,6 +60,12 @@ const tools: Record<string, (args: Args, ctx: AccountContext) => Promise<ToolRes
     const chart = rowChart(own ? await updateChart(db, own, { moment }) : await insertChart(db, collectionId, true, moment));
     return ok({ saved: true, ...chart.natalReport() }, chart.ascii());
   },
+  async remove_person(args, { db, collectionId }) {
+    const row = await findChart(db, collectionId, Number(args.person_id));
+    if (!row) return personNotFound();
+    await db.prepare("UPDATE charts SET deleted_at = ? WHERE collection_id = ? AND id = ? AND deleted_at IS NULL").bind(now(), collectionId, row.id).run();
+    return ok({ removed: true, person: personRef(row), restore: "The user can restore it from their private link for 30 days." });
+  },
   async save_person(args, { db, collectionId, places }) {
     const name = text(args.name), relationship = text(args.relationship);
     let row: ChartRow, alreadySaved = false;
@@ -81,7 +88,8 @@ const tools: Record<string, (args: Args, ctx: AccountContext) => Promise<ToolRes
   },
 };
 
-export const isAccountTool = (name: string) => Object.hasOwn(tools, name);
+const V2 = new Set(["remove_person"]);
+export const isAccountTool = (name: string, v2 = false) => Object.hasOwn(tools, name) && (v2 || !V2.has(name));
 
 export async function callAccountTool(name: string, args: Args, ctx: AccountContext): Promise<ToolResult> {
   try {

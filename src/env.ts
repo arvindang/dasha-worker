@@ -16,8 +16,11 @@ export interface Env {
   NOINDEX?: string;
   /** Shown to assistants instead of "Dasha.fm", so a test copy isn't mistaken for the real one. */
   SERVER_TITLE?: string;
-  /** "true": charts cast on the collection connector are saved to the collection. */
-  AUTO_SAVE?: string;
+  /**
+   * "true" turns on what needs the next ChatGPT plugin review: charts cast on the collection
+   * connector are kept, and remove_person. Off in production until the resubmission.
+   */
+  PLUGIN_V2?: string;
   REVIEWER_SIGN_IN_ENABLED?: string;
   ANALYTICS_TOKEN?: string;
 }
