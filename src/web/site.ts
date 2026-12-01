@@ -23,7 +23,7 @@ function sampleChart() {
   return sample;
 }
 
-const home = (): Html => {
+const home = (keeps: boolean): Html => {
   const s = sampleChart();
   return html`<article class="welcome">
 <section class="welcome-section welcome-hero">
@@ -82,16 +82,16 @@ ${cta}
 <ul class="welcome-anti-list">
 <li>We don't write readings. Your AI interprets; we just make sure it's working from the real sky.</li>
 <li>We don't ask who you are. No account, email or password.</li>
-<li>We don't keep birth details unless you ask your assistant to save them.</li>
+<li>${keeps ? "With a collection, every chart your assistant casts is kept there for you. The open connector keeps nothing." : "We don't keep birth details unless you ask your assistant to save them."}</li>
 <li>No tracking cookies, no ads. Delete your collection anytime.</li>
 </ul>${cta}</section>
 </article>`;
 };
 
-const connect = (origin: string): Html => html`<section class="birth-profile-edit">
+const connect = (origin: string, keeps: boolean): Html => html`<section class="birth-profile-edit">
 <p class="welcome-wordmark"><a href="/">Dasha.fm</a></p>
 <h1>Connect your assistant</h1>
-<p>Dasha.fm opens a window where you start a collection or paste your private link. Then ask your assistant to save your birth details.</p>
+<p>Dasha.fm opens a window where you start a collection or paste your private link. ${keeps ? "Then ask your assistant about your chart: every chart it casts is kept in your collection." : "Then ask your assistant to save your birth details."}</p>
 <h2 class="connector-client">ChatGPT</h2>
 <ol class="mcp-steps">
 <li>Open the ${ext(PLUGIN, "Dasha.fm plugin in ChatGPT")} and click <strong>Connect</strong>.</li>
@@ -116,17 +116,19 @@ const section = (title: string, body: Html) => html`<section class="welcome-sect
 const list = (...items: (Html | string)[]) => html`<ul class="welcome-anti-list">${items.map((i) => html`<li>${i}</li>`)}</ul>`;
 const article = (eyebrow: string, h1: string, lede: string, ...sections: Html[]) => html`<article class="welcome"><section class="welcome-section welcome-hero"><p class="welcome-wordmark"><a href="/">Dasha.fm</a></p><p class="welcome-eyebrow">${eyebrow}</p><h1 class="welcome-h1">${h1}</h1><p class="welcome-lede">${lede}</p></section>${sections}</article>`;
 
-const privacy = (): Html => article(
+const privacy = (keeps: boolean): Html => article(
   "Privacy", "What we collect and what we don't.",
   "Dasha.fm calculates Vedic astrology charts for the AI assistant you already use. We collect as little as that takes. No ads, no selling data, no tracking cookies.",
   section("The short version", html`<p class="welcome-fine-print">${UPDATED}</p>${list(
     html`<strong>Open connector:</strong> the birth details your AI sends are used to calculate the chart and then discarded. We don't store them, and we keep them out of our logs. (Place-name lookups are held in server memory for up to an hour so repeat questions are fast; they're never written to disk.)`,
-    html`<strong>Your collection:</strong> we keep the birth details you ask your assistant to save, so it can pull those charts without you repeating yourself. We don't know who you are: there's no account, email or password.`,
+    html`<strong>Your collection:</strong> we keep the birth details ${keeps ? "of every chart your assistant casts while connected to it" : "you ask your assistant to save"}, so it can pull those charts without you repeating yourself. We don't know who you are: there's no account, email or password.`,
     "We don't write readings and don't send your data to any AI company. The AI you connect receives the chart data it asks for, under that company's own policy.",
     "Open your private link to see everything we hold, change it, download it or delete it.")}`),
   section("What we collect", list(
-    html`<strong>Birth details</strong>, only if you save them: date, time (and whether it's approximate) and place, plus the latitude, longitude and timezone we resolve from it, and an optional name and relationship.`,
-    html`<strong>Other people's birth details</strong>, only if you save them, kept only in your collection. Please save someone's details only if they're happy for you to.`,
+    html`<strong>Birth details</strong>, ${keeps ? "for each chart cast in your collection" : "only if you save them"}: date, time (and whether it's approximate) and place, plus the latitude, longitude and timezone we resolve from it, and an optional name and relationship.`,
+    keeps
+      ? html`<strong>Other people's birth details</strong>, when your assistant casts their chart, kept only in your collection. Please cast someone's chart only if they're happy for you to, and remove it from your private link if they'd rather you didn't keep it.`
+      : html`<strong>Other people's birth details</strong>, only if you save them, kept only in your collection. Please save someone's details only if they're happy for you to.`,
     html`<strong>A scrambled copy of your private link's secret</strong>, so we can check it. We can't read the link back or recover it for you.`,
     html`<strong>Connections:</strong> which assistant apps you've connected, when, and when each last used your collection. Disconnect any of them from your private link.`,
     html`<strong>Usage counts:</strong> how often each tool is called, how long it took and whether it worked. Not who called it, and not your birth details. Cloudflare Web Analytics counts page views without cookies, but not on private-link or connect pages.`)),
@@ -190,12 +192,12 @@ const jsonLd = (origin: string) => JSON.stringify({
 const ARTICLES = learn as Record<string, { title: string; og: string; description: string; main: string; ld: string }>;
 
 /** A public page for this path, or null. */
-export function sitePage(url: URL, analyticsToken?: string): Response | null {
+export function sitePage(url: URL, analyticsToken?: string, keeps = false): Response | null {
   const show = (p: Parameters<typeof page>[1]) => page(url, p, analyticsToken);
   switch (url.pathname) {
-    case "/": return show({ title: "Dasha.fm — Vedic chart data for ChatGPT and Claude", body: home(), jsonLd: jsonLd(url.origin) });
-    case "/connect": case "/connect/chatgpt": case "/connect/claude": return show({ title: "Connect your assistant — Dasha.fm", body: connect(url.origin) });
-    case "/privacy": return show({ title: "Privacy — Dasha.fm", ogTitle: "Privacy — Dasha.fm", description: "What Dasha.fm collects and what it doesn't.", body: privacy() });
+    case "/": return show({ title: "Dasha.fm — Vedic chart data for ChatGPT and Claude", body: home(keeps), jsonLd: jsonLd(url.origin) });
+    case "/connect": case "/connect/chatgpt": case "/connect/claude": return show({ title: "Connect your assistant — Dasha.fm", body: connect(url.origin, keeps) });
+    case "/privacy": return show({ title: "Privacy — Dasha.fm", ogTitle: "Privacy — Dasha.fm", description: "What Dasha.fm collects and what it doesn't.", body: privacy(keeps) });
     case "/terms": return show({ title: "Terms — Dasha.fm", ogTitle: "Terms — Dasha.fm", description: "What Dasha.fm is, what it isn't, and the simple rules of using it.", body: terms() });
     case "/support": return show({ title: "Support — Dasha.fm", ogTitle: "Support — Dasha.fm", description: "Help with Dasha.fm charts, collections, and connections to ChatGPT or Claude.", body: support() });
     case "/chart": case "/people": case "/settings": return show({ title: "Open your collection — Dasha.fm", body: openCollection() });

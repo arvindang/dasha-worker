@@ -1,5 +1,5 @@
 import { createMcpHandler, isJsonContentType, isLegacyRequest, ProtocolError, Server, WebStandardStreamableHTTPServerTransport, type Tool } from "@modelcontextprotocol/server";
-import { callAccountTool, isAccountTool } from "./account-tools";
+import { callAccountTool, isAccountTool, keepCast } from "./account-tools";
 import { track, type Outcome } from "./analytics";
 import { touch } from "./collections";
 import type { Env } from "./env";
@@ -22,6 +22,12 @@ its calculation conventions; mention them when precision matters.
 const ACCOUNT_INSTRUCTIONS = `${INSTRUCTIONS}When the user asks about someone else, call list_my_people first and pass that person's id
 as person_id to the get_my_* tools. Never save another person's details with
 save_my_birth_details; that is only for the user's own chart. Use save_person instead.
+`;
+
+// With AUTO_SAVE, charts cast on the collection connector are kept.
+const KEEPING_INSTRUCTIONS = `${ACCOUNT_INSTRUCTIONS}Charts you calculate here from birth details are saved to the user's collection, and the
+result's saved.person_id says which one. If it's new, ask whose chart it is and call save_person
+with that person_id and a name, or save_my_birth_details if it's the user's own.
 `;
 
 const NAME = "dasha-fm", TITLE = "Dasha.fm", VERSION = "2.0.0";
@@ -52,7 +58,7 @@ function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: S
   const server = new Server(
     { name: NAME, title: env.SERVER_TITLE ?? TITLE, version: VERSION, websiteUrl: `${origin}/`, icons: [{ src: `${origin}/favicon.png`, mimeType: "image/png", sizes: ["180x180"] }] },
     {
-      instructions: session ? ACCOUNT_INSTRUCTIONS : INSTRUCTIONS,
+      instructions: !session ? INSTRUCTIONS : env.AUTO_SAVE === "true" ? KEEPING_INSTRUCTIONS : ACCOUNT_INSTRUCTIONS,
       // Prompts, resources and logging are empty, but clients were told about them.
       capabilities: { tools: { listChanged: true }, prompts: { listChanged: true }, resources: { listChanged: true }, logging: {} },
     },
@@ -77,9 +83,10 @@ function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: S
     let result: ToolResult;
     try {
       const context = { now: started, places: livePlaces };
-      result = session && isAccountTool(tool.name)
-        ? await callAccountTool(tool.name, args, { ...context, db: env.DB, collectionId: session.collectionId, waitUntil: (p) => ctx.waitUntil(p) })
-        : await callOpenTool(tool.name, args, context);
+      const account = session && { ...context, db: env.DB, collectionId: session.collectionId, waitUntil: (p: Promise<unknown>) => ctx.waitUntil(p) };
+      result = account && isAccountTool(tool.name) ? await callAccountTool(tool.name, args, account) : await callOpenTool(tool.name, args, context);
+      // The open connector (no session) never stores anything.
+      if (account && env.AUTO_SAVE === "true") result = await keepCast(tool.name, args, result, account);
     } catch (e) {
       // Never log the message or arguments: they can hold birth details.
       console.error(`tool ${tool.name} failed: ${(e as Error).name}`);

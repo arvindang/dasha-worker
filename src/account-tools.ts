@@ -1,5 +1,5 @@
-import { InvalidInput, resolveMoment, type Args } from "./birth-moment";
-import { fillSharePlaces, findChart, insertChart, listCharts, matchingChart, ownChart, rowChart, updateChart, type ChartRow } from "./collections";
+import { birthDetailsGiven, InvalidInput, resolveMoment, type Args } from "./birth-moment";
+import { fillSharePlaces, findChart, insertChart, listCharts, matchingChart, MAX_CHARTS, ownChart, rowChart, updateChart, type ChartRow } from "./collections";
 import { error, ok, parseDate, transitTime, type ToolContext, type ToolResult } from "./open-tools";
 import { momentJson } from "./birth-moment";
 import { VedicChart } from "./vedic-chart";
@@ -101,4 +101,31 @@ async function shareNewPlaces({ db, collectionId, places }: AccountContext): Pro
   } catch (e) {
     console.error(`share places failed: ${(e as Error).name}`);
   }
+}
+
+/** Open tools that cast a chart from birth details given in the call. */
+const CASTS = new Set(["calculate_natal_chart", "get_dasha_timeline", "get_transits"]);
+
+/**
+ * On the collection connector, a chart cast from birth details is kept, unnamed and not as the
+ * user's own (we can't tell whose it is), unless that birth is already saved. The result says
+ * which person_id it is, so the assistant can name it with save_person. Saving never fails the call.
+ */
+export async function keepCast(name: string, args: Args, result: ToolResult, ctx: AccountContext): Promise<ToolResult> {
+  if (result.isError || !CASTS.has(name) || !birthDetailsGiven(args) || !result.structured) return result;
+  let saved: { person_id: number; already_saved: boolean } | { not_saved: string };
+  try {
+    const moment = await resolveMoment(args, ctx.places);
+    const match = await matchingChart(ctx.db, ctx.collectionId, moment);
+    if (match) saved = { person_id: match.id, already_saved: true };
+    else {
+      saved = { person_id: (await insertChart(ctx.db, ctx.collectionId, false, moment)).id, already_saved: false };
+      ctx.waitUntil(shareNewPlaces(ctx));
+    }
+  } catch (e) {
+    if (!(e instanceof InvalidInput)) console.error(`keeping a chart failed: ${(e as Error).name}`);
+    saved = { not_saved: e instanceof InvalidInput && e.message.includes(String(MAX_CHARTS)) ? "The collection is full." : "Couldn't save this chart." };
+  }
+  const structured = { ...(result.structured as object), saved };
+  return { ...result, structured, texts: [JSON.stringify(structured), ...result.texts.slice(1)] };
 }
