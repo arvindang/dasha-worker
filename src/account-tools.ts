@@ -1,6 +1,6 @@
 import { birthDetailsGiven, InvalidInput, resolveMoment, type Args } from "./birth-moment";
 import { fillSharePlaces, findChart, insertChart, listCharts, matchingChart, MAX_CHARTS, ownChart, rowChart, updateChart, type ChartRow } from "./collections";
-import { error, ok, parseDate, transitTime, type ToolContext, type ToolResult } from "./open-tools";
+import { chartResult, error, ok, parseDate, transitTime, type ToolContext, type ToolResult } from "./open-tools";
 import { momentJson } from "./birth-moment";
 import { now } from "./crypto";
 import { VedicChart } from "./vedic-chart";
@@ -45,7 +45,7 @@ const tools: Record<string, (args: Args, ctx: AccountContext) => Promise<ToolRes
   get_my_chart: (args, ctx) =>
     withPerson(args, ctx, (row) => {
       const chart = rowChart(row);
-      return ok({ person: personRef(row), ...chart.natalReport() }, chart.ascii());
+      return chartResult({ person: personRef(row), ...chart.natalReport() }, chart);
     }),
   get_my_dasha_timeline: (args, ctx) =>
     withPerson(args, ctx, (row) => ok({ person: personRef(row), ...rowChart(row).dashaReport(parseDate(args.as_of, "as_of", ctx.now)) })),

@@ -35,7 +35,7 @@ globalThis.fetch = (async (input: RequestInfo | URL) => {
 
 const points: unknown[] = [];
 const realNow = Date.now.bind(Date);
-let frozen: number | null = null, closed: string | undefined, plugin2: string | undefined;
+let frozen: number | null = null, closed: string | undefined, plugin2: string | undefined, widget: string | undefined;
 Date.now = () => frozen ?? realNow();
 
 export default {
@@ -44,11 +44,12 @@ export default {
     if (pathname === "/__now") { frozen = Number(new URL(request.url).searchParams.get("ms")) || null; return new Response("ok"); }
     if (pathname === "/__closed") { closed = new URL(request.url).searchParams.get("key") || undefined; return new Response("ok"); }
     if (pathname === "/__plugin2") { plugin2 = new URL(request.url).searchParams.get("on") ?? undefined; return new Response("ok"); }
+    if (pathname === "/__widget") { widget = new URL(request.url).searchParams.get("on") ?? undefined; return new Response("ok"); }
     if (pathname === "/__sql") return request.json<{ sql: string; args: unknown[] }>().then(async ({ sql, args }) => Response.json(await env.DB.prepare(sql).bind(...(args ?? [])).all().catch((e) => ({ error: String(e) }))));
     if (pathname === "/__as") return app.fetch!(new Request(new URL(request.url).searchParams.get("u")!, { redirect: "manual" }) as never, env, ctx).then((r) => Response.json({ status: r.status, location: r.headers.get("location"), hsts: r.headers.get("strict-transport-security") }));
     if (pathname === "/__cron") return Promise.resolve(app.scheduled!({} as never, env)).then(() => new Response("ok"));
     if (pathname === "/__test") return Response.json({ calls, points });
     const EVENTS = { writeDataPoint: (p: unknown) => void points.push(p) } as unknown as AnalyticsEngineDataset;
-    return app.fetch!(request as never, { ...env, EVENTS, CLOSED_KEY: closed, PLUGIN_V2: plugin2 }, ctx);
+    return app.fetch!(request as never, { ...env, EVENTS, CLOSED_KEY: closed, PLUGIN_V2: plugin2, CHART_WIDGET: widget }, ctx);
   },
 };

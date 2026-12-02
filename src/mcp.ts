@@ -9,6 +9,7 @@ import { callOpenTool, type ToolResult } from "./open-tools";
 import { livePlaces } from "./places";
 import accountTools from "./tools/account.json";
 import openTools from "./tools/open.json";
+import { PICTURE_KEY, TOOL_META, WIDGET_HTML, WIDGET_RESOURCE, WIDGET_URI } from "./widget";
 
 // The trailing newline matches what clients have already cached.
 const INSTRUCTIONS = `Dasha.fm calculates Vedic (sidereal, Lahiri) astrology charts with the Swiss Ephemeris.
@@ -47,6 +48,10 @@ const REMOVE_PERSON = {
 const V2_TOOLS = [...(openTools as unknown as Tool[]), ...(accountTools as unknown as Tool[]).map((t) =>
   t.description?.includes("dasha.fm/people") ? { ...t, description: t.description.replace(/People can be removed at https:\/\/dasha\.fm\/people\./, "Remove people with remove_person.") } : t), REMOVE_PERSON];
 
+/** The tools whose results the chart widget shows. */
+const PICTURED = new Set(["calculate_natal_chart", "get_my_chart"]);
+const withWidget = (tools: Tool[]) => tools.map((t) => (PICTURED.has(t.name) ? { ...t, _meta: { ...t._meta, ...TOOL_META } } : t));
+
 const text = (t: string) => ({ type: "text" as const, text: t });
 
 type Schema = { properties?: Record<string, { type?: string; enum?: string[] }>; required?: string[] };
@@ -66,7 +71,9 @@ function argumentProblem(schema: Schema, args: Record<string, unknown>): string 
 }
 
 function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: Session | null): Server {
-  const tools = !session ? OPEN_TOOLS : env.PLUGIN_V2 === "true" ? V2_TOOLS : ACCOUNT_TOOLS;
+  const widget = env.CHART_WIDGET === "true";
+  const listed = !session ? OPEN_TOOLS : env.PLUGIN_V2 === "true" ? V2_TOOLS : ACCOUNT_TOOLS;
+  const tools = widget ? withWidget(listed) : listed;
   const endpoint = session ? "account" : "open";
   const server = new Server(
     { name: NAME, title: env.SERVER_TITLE ?? TITLE, version: VERSION, websiteUrl: `${origin}/`, icons: [{ src: `${origin}/favicon.png`, mimeType: "image/png", sizes: ["180x180"] }] },
@@ -78,7 +85,12 @@ function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: S
   );
   server.setRequestHandler("tools/list", () => ({ tools }));
   server.setRequestHandler("prompts/list", () => ({ prompts: [] }));
-  server.setRequestHandler("resources/list", () => ({ resources: [] }));
+  server.setRequestHandler("resources/list", () => ({ resources: widget ? [WIDGET_RESOURCE] : [] }));
+  server.setRequestHandler("resources/read", ({ params }) => {
+    if (!widget || params.uri !== WIDGET_URI) throw new ProtocolError(-32602, "Resource not found", `Resource not found: ${params.uri}`);
+    const { uri, mimeType, _meta } = WIDGET_RESOURCE;
+    return { contents: [{ uri, mimeType, text: WIDGET_HTML, _meta }] };
+  });
   server.setRequestHandler("resources/templates/list", () => ({ resourceTemplates: [] }));
   server.setRequestHandler("tools/call", async ({ params }) => {
     const tool = tools.find((t) => t.name === params.name);
@@ -111,6 +123,8 @@ function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: S
       content: result.texts.map(text),
       isError: result.isError,
       ...(result.structured !== undefined && { structuredContent: result.structured as Record<string, unknown> }),
+      // For the widget only: hosts pass _meta to the view, not to the model.
+      ...(widget && result.picture && { _meta: { [PICTURE_KEY]: result.picture } }),
     };
   });
   return server;

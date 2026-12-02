@@ -51,6 +51,9 @@ is AGPL), so never commit secrets, personal data or anything you wouldn't publis
   puts the site in closed mode (503 unless `X-Dasha-Check` matches); unset in normal running.
 - Vars in production: `PLUGIN_V2` and `REVIEWER_SIGN_IN_ENABLED` are on. Keep reviewer sign-in on
   while an OpenAI review is open; the reviewer collection holds only a synthetic Pune 1990 chart.
+  `CHART_WIDGET` (staging only so far) shows charts in the chat: `calculate_natal_chart` and
+  `get_my_chart` point at an MCP Apps view (`src/widget.ts`) and send it an SVG (`src/chart-svg.ts`)
+  in the result's `_meta`. Turning it on in production changes the tool list, so it means a rescan.
 - Set `WRANGLER_WRITE_LOGS=false` when querying D1 with real data, so wrangler keeps no copies.
 
 ## The ChatGPT plugin

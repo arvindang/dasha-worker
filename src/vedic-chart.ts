@@ -1,4 +1,5 @@
 import { asciiChart } from "./ascii";
+import { chartSvg } from "./chart-svg";
 import { isoDate, isoTime, momentJson, type BirthMoment } from "./birth-moment";
 import { vimshottari, type Period } from "./dasha";
 import { natalChart, sky, SIGNS, transitPositions, type Bodies } from "./ephemeris";
@@ -62,6 +63,12 @@ export class VedicChart {
 
   ascii() {
     return asciiChart(this.natal);
+  }
+
+  /** What the chart widget shows: the SVG and a one-line caption. */
+  picture() {
+    const moon = this.natal.Moon;
+    return { svg: chartSvg(this.natal), caption: `${this.ascendantSign} ascendant · Moon in ${moon.nakshatra} ${moon.pada}` };
   }
 
   dashaReport(asOf: number) {

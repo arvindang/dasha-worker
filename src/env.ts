@@ -22,5 +22,7 @@ export interface Env {
    */
   PLUGIN_V2?: string;
   REVIEWER_SIGN_IN_ENABLED?: string;
+  /** "true" shows charts in the chat: chart tools point at the MCP Apps widget and send it an SVG. */
+  CHART_WIDGET?: string;
   ANALYTICS_TOKEN?: string;
 }
