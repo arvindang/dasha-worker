@@ -4,7 +4,9 @@ import { findZone, localToUtc } from "./timezone";
 import { VedicChart } from "./vedic-chart";
 
 export interface ToolResult { isError: boolean; texts: string[]; structured?: unknown; picture?: Picture }
-export interface Picture { svg: string; caption: string }
+export type Picture =
+  | { svg: string; caption: string }
+  | { caption: string; charts: { name: string; caption: string; svg: string }[]; overlays: { name: string; svg: string }[] };
 export interface ToolContext { now: number; places: Places }
 
 export const ok = (payload: object, extra?: string): ToolResult => ({ isError: false, texts: [JSON.stringify(payload), ...(extra ? [extra] : [])], structured: payload });

@@ -29,7 +29,7 @@
     "staging": {
       "name": "dasha-fm-staging",
       "routes": [{ "pattern": "staging.dasha.fm", "custom_domain": true }],
-      "vars": { "NOINDEX": "true", "SERVER_TITLE": "Dasha.fm staging", "PLUGIN_V2": "true", "CHART_WIDGET": "true" },
+      "vars": { "NOINDEX": "true", "SERVER_TITLE": "Dasha.fm staging", "PLUGIN_V2": "true", "CHART_WIDGET": "true", "COMPARE_CHARTS": "true" },
       "d1_databases": [{ "binding": "DB", "database_name": "dasha-fm-staging", "database_id": "459e0653-06ec-41b7-ba83-6aeebf73d802", "migrations_dir": "migrations" }],
       "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "dasha_fm_staging_tool_calls" }],
       "ratelimits": [{ "name": "MCP_LIMIT", "namespace_id": "2001", "simple": { "limit": 300, "period": 60 } },

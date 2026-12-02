@@ -34,6 +34,10 @@ const arc = (a: number, b: number) => {
   const d = Math.abs(a - b) % 360.0;
   return d > 180.0 ? 360.0 - d : d;
 };
+/** What one chart's grahas aspect, for comparisons. */
+export const ASPECT_CONVENTION = "graha drishti by whole sign: every graha aspects the 7th sign from itself; Mars also the 4th and 8th, Jupiter the 5th and 9th, Saturn the 3rd and 10th; Rahu and Ketu the 7th only";
+const POINTS = [...BODIES, "Ascendant"];
+
 const slice = (bodies: Bodies): Bodies => Object.fromEntries(BODIES.map((b) => [b, bodies[b]]));
 
 export class VedicChart {
@@ -87,6 +91,56 @@ export class VedicChart {
       conventions: { ...CONVENTIONS, dasha: DASHA_CONVENTION },
       ...this.notes(),
     };
+  }
+
+  /** For comparisons: the ascendant and grahas, without the house table or conventions. */
+  compactReport() {
+    const { house: _, ...ascendant } = this.natal.Ascendant;
+    return { birth: momentJson(this.moment), ascendant, planets: slice(this.natal) };
+  }
+
+  /** The whole-sign house a sign falls in, counted from this chart's ascendant. */
+  houseOf(sign: string) {
+    return signDistance(this.ascendantSign, sign) + 1;
+  }
+
+  /**
+   * Facts between two charts (a and b are their positions in the comparison): where each one's
+   * grahas fall in the other's houses, grahas and ascendants sharing a sign or within the
+   * conjunction orb, and the graha drishti each casts on the other's grahas and ascendant.
+   */
+  static pair(a: VedicChart, b: VedicChart, ia: number, ib: number) {
+    const housesIn = (host: VedicChart, guest: VedicChart) => Object.fromEntries(BODIES.map((n) => [n, host.houseOf(guest.natal[n].sign)]));
+    const sameSign = SIGNS.flatMap((sign) => {
+      const inA = POINTS.filter((x) => a.natal[x].sign === sign), inB = POINTS.filter((y) => b.natal[y].sign === sign);
+      return inA.length && inB.length ? [{ sign, a: inA, b: inB }] : [];
+    });
+    const withinOrb = POINTS.flatMap((x) => POINTS.flatMap((y) => {
+      const orb = arc(a.natal[x].longitude, b.natal[y].longitude);
+      return orb <= CONJUNCTION_ORB ? [{ a_body: x, b_body: y, orb_degrees: round(orb, 1) }] : [];
+    }));
+    /** Each graha of `from` whose drishti lands on the other chart's grahas or ascendant, by graha. */
+    const aspects = (from: VedicChart, to: VedicChart) => Object.fromEntries(BODIES.flatMap((body) => {
+      const hits = (ASPECTS[body] ?? [7]).flatMap((n) => {
+        const sign = signOffset(from.natal[body].sign, n - 1);
+        const onto = POINTS.filter((t) => to.natal[t].sign === sign);
+        return onto.length ? [{ aspect: ordinalize(n), sign, onto }] : [];
+      });
+      return hits.length ? [[body, hits]] : [];
+    }));
+    return {
+      a: ia, b: ib,
+      b_planets_in_a_houses: housesIn(a, b),
+      a_planets_in_b_houses: housesIn(b, a),
+      same_sign: sameSign,
+      within_orb: withinOrb,
+      a_aspects_on_b: aspects(a, b),
+      b_aspects_on_a: aspects(b, a),
+    };
+  }
+
+  get approximateNote() {
+    return this.moment.timeApproximate ? APPROXIMATE_NOTE : null;
   }
 
   /** Positions at an instant, with the date and weekday of the viewer's zone. */

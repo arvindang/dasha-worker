@@ -30,7 +30,7 @@ const r = (n: number) => Math.round(n * 10) / 10;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&${{ "&": "amp", "<": "lt", ">": "gt", '"': "quot" }[c]};`);
 
 // Site palette (public/app.css). Variables let a page restyle it; the fallbacks keep it right anywhere.
-const STYLE = `.dc-bg{fill:var(--chart-bg,#161625)}.dc-asc{fill:var(--chart-asc,#a78bfa);fill-opacity:.12}.dc-ln{fill:none;stroke:var(--chart-line,#7c5cbf);stroke-width:1.25;stroke-linejoin:round}.dc-num{fill:var(--chart-muted,#8a89a0);font:12px "SF Mono",Menlo,Consolas,monospace}.dc-p{fill:var(--chart-text,#e0dfe6);font:15px Georgia,"Times New Roman",serif}.dc-sm{font-size:12.5px}.dc-sm .dc-deg,.dc-sm .dc-r{font-size:10px}.dc-deg{fill:var(--chart-muted,#8a89a0);font-size:11px}.dc-r{fill:var(--chart-accent,#a78bfa);font-size:11px}.dc-as{fill:var(--chart-highlight,#e8c794)}`;
+const STYLE = `.dc-bg{fill:var(--chart-bg,#161625)}.dc-asc{fill:var(--chart-asc,#a78bfa);fill-opacity:.12}.dc-ln{fill:none;stroke:var(--chart-line,#7c5cbf);stroke-width:1.25;stroke-linejoin:round}.dc-num{fill:var(--chart-muted,#8a89a0);font:12px "SF Mono",Menlo,Consolas,monospace}.dc-p{fill:var(--chart-text,#e0dfe6);font:15px Georgia,"Times New Roman",serif}.dc-sm{font-size:12.5px}.dc-sm .dc-deg,.dc-sm .dc-r{font-size:10px}.dc-deg{fill:var(--chart-muted,#8a89a0);font-size:11px}.dc-r{fill:var(--chart-accent,#a78bfa);font-size:11px}.dc-as{fill:var(--chart-highlight,#e8c794)}.dc-o .dc-as{fill:var(--chart-accent,#a78bfa)}.dc-b,.dc-b .dc-as{fill:var(--chart-highlight,#e8c794);font-style:italic}.dc-b .dc-deg{fill:var(--chart-highlight,#e8c794);fill-opacity:.7}`;
 
 /** Rows of labels, each row centred. With shortFirst, a short row comes first instead of last. */
 function grid(n: number, cols: number, colW: number, x: number, ys: (row: number) => number, shortFirst = false): Pt[] {
@@ -66,33 +66,40 @@ function place(labels: string[], poly: Pt[], cx: number, cy: number): Pt[] {
   return grid(n, 1, 0, x, (row) => cy - ((n - 1) * lineH) / 2 + row * lineH);
 }
 
+const label = (name: string, deg: number, retrograde?: boolean) =>
+  `<tspan${name === "Asc" ? ' class="dc-as"' : ""}>${name}</tspan>${retrograde ? `<tspan class="dc-r" dx="1">℞</tspan>` : ""}<tspan class="dc-deg" dx="2">${Math.floor(deg)}°</tspan>`;
+
+/** Labels for one chart's ascendant and grahas, by house of the host chart (counted from its first sign). */
+function labels(bodies: Bodies, first: number, cls: string, byHouse: { html: string; cls: string }[][]) {
+  const houseOf = (sign: string) => ((SIGNS.indexOf(sign) - first + 12) % 12);
+  byHouse[houseOf(bodies.Ascendant.sign)].push({ html: label("Asc", bodies.Ascendant.degree), cls });
+  for (const name of ORDER) if (bodies[name]) byHouse[houseOf(bodies[name].sign)].push({ html: label(ABBREVS[name], bodies[name].degree, bodies[name].retrograde), cls });
+}
+
 /**
  * The North Indian chart as a self-contained SVG: houses fixed with the ascendant at the top,
  * each house showing its sign number and the planets in it with their degree in sign.
+ * With overlay, a second chart's ascendant and grahas are placed in this chart's houses by sign,
+ * in gold italics.
  */
-export function chartSvg(bodies: Bodies, title = "North Indian birth chart"): string {
+export function chartSvg(bodies: Bodies, title = "North Indian birth chart", overlay?: Bodies): string {
   const asc = bodies.Ascendant;
   const first = SIGNS.indexOf(asc.sign);
-  const byHouse: string[][] = Array.from({ length: 12 }, () => []);
-  for (const name of ORDER) {
-    const b = bodies[name];
-    if (!b?.house) continue;
-    const deg = Math.floor(b.degree);
-    byHouse[b.house - 1].push(`<tspan>${ABBREVS[name]}</tspan>${b.retrograde ? `<tspan class="dc-r" dx="1">℞</tspan>` : ""}<tspan class="dc-deg" dx="2">${deg}°</tspan>`);
-  }
-  byHouse[0].unshift(`<tspan class="dc-as">Asc</tspan><tspan class="dc-deg" dx="2">${Math.floor(asc.degree)}°</tspan>`);
+  const byHouse: { html: string; cls: string }[][] = Array.from({ length: 12 }, () => []);
+  labels(bodies, first, "", byHouse);
+  if (overlay) labels(overlay, first, " dc-b", byHouse);
 
   const houses = HOUSES.map((poly, i) => {
     const [cx, cy] = centroid(poly), [ix, iy] = inner(poly);
     const sign = ((first + i) % 12) + 1;
-    const labels = byHouse[i];
-    const text = place(labels, poly, cx, cy).map(([x, y], n) => `<text class="dc-p${labels.length > 4 ? " dc-sm" : ""}" x="${r(x)}" y="${r(y)}" text-anchor="middle" dominant-baseline="central">${labels[n]}</text>`).join("");
+    const here = byHouse[i];
+    const text = place(here.map((l) => l.html), poly, cx, cy).map(([x, y], n) => `<text class="dc-p${here.length > 4 ? " dc-sm" : ""}${here[n].cls}" x="${r(x)}" y="${r(y)}" text-anchor="middle" dominant-baseline="central">${here[n].html}</text>`).join("");
     const nx = cx + (ix - cx) * 0.72, ny = cy + (iy - cy) * 0.72;
     return `<g data-house="${i + 1}" data-sign="${sign}"><text class="dc-num" x="${r(nx)}" y="${r(ny)}" text-anchor="middle" dominant-baseline="central">${sign}</text>${text}</g>`;
   }).join("");
 
   const pad = 8, size = S + pad * 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${esc(title)}: ${esc(asc.sign)} ascendant"><title>${esc(title)}</title><style>${STYLE}</style>`
+  return `<svg xmlns="http://www.w3.org/2000/svg"${overlay ? ' class="dc-o"' : ""} viewBox="${-pad} ${-pad} ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${esc(title)}: ${esc(asc.sign)} ascendant"><title>${esc(title)}</title><style>${STYLE}</style>`
     + `<rect class="dc-bg" x="${-pad}" y="${-pad}" width="${size}" height="${size}" rx="8"/>`
     + `<polygon class="dc-asc" points="${HOUSES[0].map((p) => p.join(",")).join(" ")}"/>`
     + `<path class="dc-ln" d="M0 0H${S}V${S}H0Z M0 0L${S} ${S} M${S} 0L0 ${S} M${H} 0L${S} ${H}L${H} ${S}L0 ${H}Z"/>`

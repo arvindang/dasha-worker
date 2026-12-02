@@ -54,6 +54,8 @@ is AGPL), so never commit secrets, personal data or anything you wouldn't publis
   `CHART_WIDGET` (staging only so far) shows charts in the chat: `calculate_natal_chart` and
   `get_my_chart` point at an MCP Apps view (`src/widget.ts`) and send it an SVG (`src/chart-svg.ts`)
   in the result's `_meta`. Turning it on in production changes the tool list, so it means a rescan.
+  `COMPARE_CHARTS` (staging only so far) lists `compare_charts` (`src/compare.ts`) on both connectors:
+  2–8 people, chart facts between every pair, no scores or readings. Also a rescan.
 - Set `WRANGLER_WRITE_LOGS=false` when querying D1 with real data, so wrangler keeps no copies.
 
 ## The ChatGPT plugin
@@ -66,7 +68,7 @@ choose Authentication **OAuth**, not "OAuth or no authentication".
 
 ## Tests
 
-`test/run.sh` runs golden, protocol, account, oauth, collection, migration and plugin2 suites against
+`test/run.sh` runs golden, protocol, account, oauth, collection, migration, plugin2, widget and compare suites against
 local wrangler. Pin known values (Pune 1990-03-14 06:40: Aquarius rising, Moon Chitra 2). Test
 cross-collection isolation, auth enforcement, and that `/mcp` stores nothing. `test/deployed.mjs`
 replays goldens against a deployed copy.
@@ -75,4 +77,4 @@ replays goldens against a deployed copy.
 
 LLM calls or interpretations; storage from the open connector; accounts, passwords or third-party
 login; email sending; per-event or third-party analytics; a paid tier. Planned next: `open_my_collection`
-(an assistant hands someone their link), `relate_people`, `group_people`, `compare_charts`.
+(an assistant hands someone their link), `relate_people`, `group_people`. `compare_charts` is built, behind `COMPARE_CHARTS`.

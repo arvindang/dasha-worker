@@ -105,7 +105,7 @@ export async function callAccountTool(name: string, args: Args, ctx: AccountCont
 }
 
 /** While sharing is on, a new chart needs a city name for the share page. */
-async function shareNewPlaces({ db, collectionId, places }: AccountContext): Promise<void> {
+export async function shareNewPlaces({ db, collectionId, places }: AccountContext): Promise<void> {
   try {
     if (await db.prepare("SELECT 1 FROM collections WHERE id = ? AND shared = 1").bind(collectionId).first()) await fillSharePlaces(db, collectionId, places);
   } catch (e) {

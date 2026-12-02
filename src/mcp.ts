@@ -1,5 +1,6 @@
 import { createMcpHandler, isJsonContentType, isLegacyRequest, ProtocolError, Server, WebStandardStreamableHTTPServerTransport, type Tool } from "@modelcontextprotocol/server";
-import { callAccountTool, isAccountTool, keepCast } from "./account-tools";
+import { callAccountTool, isAccountTool, keepCast, shareNewPlaces } from "./account-tools";
+import { compareCharts, compareTool } from "./compare";
 import { track, type Outcome } from "./analytics";
 import { touch } from "./collections";
 import type { Env } from "./env";
@@ -49,7 +50,7 @@ const V2_TOOLS = [...(openTools as unknown as Tool[]), ...(accountTools as unkno
   t.description?.includes("dasha.fm/people") ? { ...t, description: t.description.replace(/People can be removed at https:\/\/dasha\.fm\/people\./, "Remove people with remove_person.") } : t), REMOVE_PERSON];
 
 /** The tools whose results the chart widget shows. */
-const PICTURED = new Set(["calculate_natal_chart", "get_my_chart"]);
+const PICTURED = new Set(["calculate_natal_chart", "get_my_chart", "compare_charts"]);
 const withWidget = (tools: Tool[]) => tools.map((t) => (PICTURED.has(t.name) ? { ...t, _meta: { ...t._meta, ...TOOL_META } } : t));
 
 const text = (t: string) => ({ type: "text" as const, text: t });
@@ -63,7 +64,7 @@ function argumentProblem(schema: Schema, args: Record<string, unknown>): string 
   const problems = Object.entries(schema.properties ?? {}).flatMap(([k, p]) => {
     if (!Object.hasOwn(args, k) || !p.type) return [];
     const v = args[k];
-    if (p.type === "integer" ? !Number.isInteger(v) : typeof v !== p.type) return [`value at \`/${k}\` is not ${p.type === "integer" ? "an" : "a"} ${p.type}`];
+    if (p.type === "integer" ? !Number.isInteger(v) : p.type === "array" ? !Array.isArray(v) : typeof v !== p.type) return [`value at \`/${k}\` is not ${p.type === "integer" || p.type === "array" ? "an" : "a"} ${p.type}`];
     if (p.enum && !p.enum.includes(v as string)) return [`value at \`/${k}\` is not one of: [${p.enum.map((e) => JSON.stringify(e)).join(", ")}]`];
     return [];
   });
@@ -72,7 +73,9 @@ function argumentProblem(schema: Schema, args: Record<string, unknown>): string 
 
 function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: Session | null): Server {
   const widget = env.CHART_WIDGET === "true";
-  const listed = !session ? OPEN_TOOLS : env.PLUGIN_V2 === "true" ? V2_TOOLS : ACCOUNT_TOOLS;
+  const v2 = env.PLUGIN_V2 === "true";
+  const base = !session ? OPEN_TOOLS : v2 ? V2_TOOLS : ACCOUNT_TOOLS;
+  const listed = env.COMPARE_CHARTS === "true" ? [...base, compareTool(!!session, v2)] : base;
   const tools = widget ? withWidget(listed) : listed;
   const endpoint = session ? "account" : "open";
   const server = new Server(
@@ -109,7 +112,9 @@ function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: S
     try {
       const context = { now: started, places: livePlaces };
       const account = session && { ...context, db: env.DB, collectionId: session.collectionId, waitUntil: (p: Promise<unknown>) => ctx.waitUntil(p) };
-      result = account && isAccountTool(tool.name, env.PLUGIN_V2 === "true") ? await callAccountTool(tool.name, args, account) : await callOpenTool(tool.name, args, context);
+      result = tool.name === "compare_charts"
+        ? await compareCharts(args, context, account ? { db: env.DB, collectionId: account.collectionId, keep: v2, afterSave: () => ctx.waitUntil(shareNewPlaces(account)) } : undefined)
+        : account && isAccountTool(tool.name, env.PLUGIN_V2 === "true") ? await callAccountTool(tool.name, args, account) : await callOpenTool(tool.name, args, context);
       // The open connector (no session) never stores anything.
       if (account && env.PLUGIN_V2 === "true") result = await keepCast(tool.name, args, result, account);
     } catch (e) {
