@@ -9,6 +9,8 @@ import { VedicChart } from "./vedic-chart";
 export interface AccountContext extends ToolContext { db: D1Database; collectionId: number; waitUntil(p: Promise<unknown>): void }
 
 /** Who a chart belongs to, so the model never mixes people up. */
+/** Whose chart, for the widget's caption: the saved name, or "You" for the user's own unnamed chart. */
+const who = (r: ChartRow) => r.name || (r.is_self === 1 ? "You" : null);
 const personRef = (r: ChartRow) => ({ id: r.id, is_self: r.is_self === 1, name: r.name, relationship: r.relationship });
 
 const noBirthDetails = () =>
@@ -45,7 +47,7 @@ const tools: Record<string, (args: Args, ctx: AccountContext) => Promise<ToolRes
   get_my_chart: (args, ctx) =>
     withPerson(args, ctx, (row) => {
       const chart = rowChart(row);
-      return chartResult({ person: personRef(row), ...chart.natalReport() }, chart);
+      return chartResult({ person: personRef(row), ...chart.natalReport() }, chart, who(row));
     }),
   get_my_dasha_timeline: (args, ctx) =>
     withPerson(args, ctx, (row) => ok({ person: personRef(row), ...rowChart(row).dashaReport(parseDate(args.as_of, "as_of", ctx.now)) })),
@@ -122,9 +124,10 @@ const CASTS = new Set(["calculate_natal_chart", "get_dasha_timeline", "get_trans
 export async function keepCast(name: string, args: Args, result: ToolResult, ctx: AccountContext): Promise<ToolResult> {
   if (result.isError || !CASTS.has(name) || !birthDetailsGiven(args) || !result.structured) return result;
   let saved: { person_id: number; already_saved: boolean } | { not_saved: string };
+  let match: ChartRow | null = null;
   try {
     const moment = await resolveMoment(args, ctx.places);
-    const match = await matchingChart(ctx.db, ctx.collectionId, moment);
+    match = await matchingChart(ctx.db, ctx.collectionId, moment);
     if (match) saved = { person_id: match.id, already_saved: true };
     else {
       saved = { person_id: (await insertChart(ctx.db, ctx.collectionId, false, moment)).id, already_saved: false };
@@ -135,5 +138,7 @@ export async function keepCast(name: string, args: Args, result: ToolResult, ctx
     saved = { not_saved: e instanceof InvalidInput && e.message.includes(String(MAX_CHARTS)) ? "The collection is full." : "Couldn't save this chart." };
   }
   const structured = { ...(result.structured as object), saved };
-  return { ...result, structured, texts: [JSON.stringify(structured), ...result.texts.slice(1)] };
+  // A birth that's already saved is someone: say who on the picture too.
+  const picture = result.picture && match && who(match) ? { ...result.picture, caption: `${who(match)} · ${result.picture.caption}` } : result.picture;
+  return { ...result, structured, picture, texts: [JSON.stringify(structured), ...result.texts.slice(1)] };
 }

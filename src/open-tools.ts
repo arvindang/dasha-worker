@@ -9,7 +9,7 @@ export interface ToolContext { now: number; places: Places }
 
 export const ok = (payload: object, extra?: string): ToolResult => ({ isError: false, texts: [JSON.stringify(payload), ...(extra ? [extra] : [])], structured: payload });
 /** A natal chart: the report, the ASCII chart for the model, and the picture for the widget. */
-export const chartResult = (payload: object, chart: VedicChart): ToolResult => ({ ...ok(payload, chart.ascii()), picture: chart.picture() });
+export const chartResult = (payload: object, chart: VedicChart, who?: string | null): ToolResult => ({ ...ok(payload, chart.ascii()), picture: chart.picture(who) });
 export const error = (code: string, message: string): ToolResult => ({ isError: true, texts: [JSON.stringify({ error: code, message })] });
 
 export function parseDate(value: unknown, name: string, now: number): number {

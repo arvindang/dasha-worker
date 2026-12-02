@@ -1,5 +1,5 @@
 // CHART_WIDGET: the chart tools point at an MCP Apps view and send it the chart as SVG in _meta.
-import { base, connect, finish, mcp, ok, PUNE } from "./lib.mjs";
+import { base, connect, finish, mcp, ok, MUMBAI, PUNE } from "./lib.mjs";
 const onOff = (on) => fetch(`${base}/__widget${on ? "?on=true" : ""}`);
 const H = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" };
 const open = async (method, params) => (await (await fetch(`${base}/mcp`, { method: "POST", headers: H, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) })).json());
@@ -42,7 +42,18 @@ try {
   await mcp(a.access_token, "tools/call", { name: "save_my_birth_details", arguments: PUNE });
   const got = (await mcp(a.access_token, "tools/call", { name: "get_my_chart", arguments: {} })).body.result;
   ok(got._meta?.[KEY]?.svg.includes('data-sign="11"'), "collection: get_my_chart sends the picture");
+  ok(got._meta[KEY].caption === "You · Aquarius ascendant · Moon in Chitra 2", "collection: the user's own unnamed chart says You", got._meta[KEY].caption);
+  await fetch(`${base}/__plugin2?on=true`);
+  const cast = (await mcp(a.access_token, "tools/call", { name: "calculate_natal_chart", arguments: MUMBAI })).body.result;
+  ok(cast._meta[KEY].caption.startsWith("Aquarius ascendant"), "collection: a new, unnamed cast has no name", cast._meta[KEY].caption);
+  const id = cast.structuredContent.saved.person_id;
+  await mcp(a.access_token, "tools/call", { name: "save_person", arguments: { person_id: id, ...MUMBAI, name: "Priya <b>" } });
+  const priya = (await mcp(a.access_token, "tools/call", { name: "get_my_chart", arguments: { person_id: id } })).body.result._meta[KEY];
+  ok(priya.caption.startsWith("Priya <b> · ") && priya.svg.includes("<title>Priya &lt;b&gt;: North Indian birth chart</title>"), "collection: a saved person's chart is captioned with their name, escaped in the SVG", priya);
+  const again = (await mcp(a.access_token, "tools/call", { name: "calculate_natal_chart", arguments: MUMBAI })).body.result._meta[KEY];
+  ok(again.caption.startsWith("Priya <b> · "), "collection: casting a saved birth again names them", again.caption);
 } finally {
   await onOff(false);
+  await fetch(`${base}/__plugin2`);
 }
 finish("widget");

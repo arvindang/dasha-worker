@@ -65,10 +65,11 @@ export class VedicChart {
     return asciiChart(this.natal);
   }
 
-  /** What the chart widget shows: the SVG and a one-line caption. */
-  picture() {
+  /** What the chart widget shows: the SVG and a one-line caption, led by whose chart it is when known. */
+  picture(who?: string | null) {
     const moon = this.natal.Moon;
-    return { svg: chartSvg(this.natal), caption: `${this.ascendantSign} ascendant · Moon in ${moon.nakshatra} ${moon.pada}` };
+    const caption = `${this.ascendantSign} ascendant · Moon in ${moon.nakshatra} ${moon.pada}`;
+    return { svg: chartSvg(this.natal, who ? `${who}: North Indian birth chart` : undefined), caption: who ? `${who} · ${caption}` : caption };
   }
 
   dashaReport(asOf: number) {
