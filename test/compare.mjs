@@ -93,7 +93,7 @@ try {
 
   await flag("plugin2", true);
   const vtool = (await mcp(c.access_token, "tools/list", {})).body.result.tools.find((t) => t.name === "compare_charts");
-  ok(vtool.inputSchema.properties.people.items.properties.relationship && /kept in the user's collection/.test(vtool.description) && vtool.annotations.readOnlyHint, "v2: relationship, and says births are kept");
+  ok(vtool.inputSchema.properties.people.items.properties.relationship && /kept in the user's collection/.test(vtool.description) && vtool.annotations.readOnlyHint === false && vtool.annotations.destructiveHint === false, "v2: relationship, says births are kept, and isn't read-only");
   const kept = await mine(c.access_token, [{ person_id: me }, MUMBAI, { ...LONDON, name: "Sam", relationship: "friend" }]);
   const [k0, k1, k2] = kept.structuredContent.people;
   ok(!("saved" in k0) && k1.saved?.already_saved === false && k2.saved?.already_saved === false, "v2: new births are kept, saved people aren't touched", kept.structuredContent.people.map((x) => x.saved));

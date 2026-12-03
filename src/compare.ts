@@ -29,7 +29,7 @@ export function compareTool(collection: boolean, keeps: boolean): Tool {
       }
     : { ...BIRTH, name: NAME_OPEN };
   const stored = collection
-    ? keeps ? " Charts from birth details are kept in the user's collection like other charts cast here; each person's saved.person_id says which." : " Nothing is stored."
+    ? keeps ? " Charts from birth details are kept in the user's collection like other charts cast here; each person's saved.person_id says which. Remove one with remove_person." : " Nothing is stored."
     : " Nothing is stored.";
   return {
     name: "compare_charts",
@@ -49,8 +49,8 @@ export function compareTool(collection: boolean, keeps: boolean): Tool {
       },
       required: ["people"],
     },
-    // Read-only like calculate_natal_chart, which also keeps births here: keeping is bookkeeping, not an action.
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    // Not read-only where it keeps the charts it casts, like calculate_natal_chart there.
+    annotations: { readOnlyHint: !(collection && keeps), destructiveHint: false, idempotentHint: true, openWorldHint: false },
   } as unknown as Tool;
 }
 
