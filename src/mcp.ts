@@ -45,8 +45,24 @@ const REMOVE_PERSON = {
   annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
 } as unknown as Tool;
 
+/**
+ * On the collection connector, the tools that cast a chart from birth details keep it (keepCast),
+ * so their open-connector "Nothing is stored." would be false here, and so would readOnlyHint.
+ */
+const KEPT_CAST: Record<string, string> = {
+  calculate_natal_chart: "On this connector the chart is saved to the user's collection, unless that birth is already saved; the result's saved.person_id says which one. Remove it with remove_person.",
+  get_dasha_timeline: "On this connector the chart is saved to the user's collection, unless that birth is already saved; the result's saved.person_id says which one. Remove it with remove_person.",
+  get_transits: "On this connector, when birth details are included, the chart is saved to the user's collection, unless that birth is already saved; the result's saved.person_id says which one. Remove it with remove_person. Transits without birth details aren't saved.",
+};
+const keptCast = (t: Tool): Tool => {
+  const note = KEPT_CAST[t.name];
+  if (!note) return t;
+  if (!t.description?.endsWith("Nothing is stored.")) throw new Error(`${t.name}: expected its description to end "Nothing is stored."`);
+  return { ...t, description: `${t.description.slice(0, -"Nothing is stored.".length)}${note}`, annotations: { ...t.annotations, readOnlyHint: false } };
+};
+
 /** The removal hint in today's tool text points at a web page that no longer manages people. */
-const V2_TOOLS = [...(openTools as unknown as Tool[]), ...(accountTools as unknown as Tool[]).map((t) =>
+const V2_TOOLS = [...(openTools as unknown as Tool[]).map(keptCast), ...(accountTools as unknown as Tool[]).map((t) =>
   t.description?.includes("dasha.fm/people") ? { ...t, description: t.description.replace(/People can be removed at https:\/\/dasha\.fm\/people\./, "Remove people with remove_person.") } : t), REMOVE_PERSON];
 
 /** The tools whose results the chart widget shows. */
@@ -111,7 +127,7 @@ function buildServer(env: Env, ctx: ExecutionContext, origin: string, session: S
     let result: ToolResult;
     try {
       const context = { now: started, places: livePlaces };
-      const account = session && { ...context, db: env.DB, collectionId: session.collectionId, waitUntil: (p: Promise<unknown>) => ctx.waitUntil(p) };
+      const account = session && { ...context, db: env.DB, collectionId: session.collectionId, waitUntil: (p: Promise<unknown>) => ctx.waitUntil(p), keeps: env.PLUGIN_V2 === "true" };
       result = tool.name === "compare_charts"
         ? await compareCharts(args, context, account ? { db: env.DB, collectionId: account.collectionId, keep: v2, afterSave: () => ctx.waitUntil(shareNewPlaces(account)) } : undefined)
         : account && isAccountTool(tool.name, env.PLUGIN_V2 === "true") ? await callAccountTool(tool.name, args, account) : await callOpenTool(tool.name, args, context);

@@ -6,22 +6,23 @@ import { now } from "./crypto";
 import { VedicChart } from "./vedic-chart";
 
 // Every read and write here is scoped to the connection's collection.
-export interface AccountContext extends ToolContext { db: D1Database; collectionId: number; waitUntil(p: Promise<unknown>): void }
+export interface AccountContext extends ToolContext { db: D1Database; collectionId: number; waitUntil(p: Promise<unknown>): void; keeps?: boolean }
 
 /** Who a chart belongs to, so the model never mixes people up. */
 /** Whose chart, for the widget's caption: the saved name, or "You" for the user's own unnamed chart. */
 const who = (r: ChartRow) => r.name || (r.is_self === 1 ? "You" : null);
 const personRef = (r: ChartRow) => ({ id: r.id, is_self: r.is_self === 1, name: r.name, relationship: r.relationship });
 
-const noBirthDetails = () =>
-  error("no_birth_details", "The signed-in user hasn't saved their own birth details yet. If they want their own chart, ask for their birth date, time and place, then call save_my_birth_details (or they can add them at https://dasha.fm/chart). If the chart is for someone else, don't use save_my_birth_details: call calculate_natal_chart (nothing is stored) or save_person.");
+// With PLUGIN_V2 (keeps), calculate_natal_chart saves here too, so it can't be offered as storing nothing.
+const noBirthDetails = (keeps?: boolean) =>
+  error("no_birth_details", `The signed-in user hasn't saved their own birth details yet. If they want their own chart, ask for their birth date, time and place, then call save_my_birth_details (or they can add them at https://dasha.fm/chart). If the chart is for someone else, don't use save_my_birth_details: ${keeps ? "call save_person, or calculate_natal_chart, which also saves it to the collection." : "call calculate_natal_chart (nothing is stored) or save_person."}`);
 const personNotFound = () =>
   error("person_not_found", "No saved person has that person_id. Call list_my_people to see the saved people and their ids, or omit person_id for the signed-in user's own chart.");
 
 async function withPerson(args: Args, ctx: AccountContext, fn: (row: ChartRow) => ToolResult): Promise<ToolResult> {
   if (args.person_id === undefined) {
     const own = await ownChart(ctx.db, ctx.collectionId);
-    return own ? fn(own) : noBirthDetails();
+    return own ? fn(own) : noBirthDetails(ctx.keeps);
   }
   const row = await findChart(ctx.db, ctx.collectionId, Number(args.person_id));
   return row ? fn(row) : personNotFound();

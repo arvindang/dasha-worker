@@ -55,6 +55,10 @@ await onOff(true);
 const v2 = await listTools(a.access_token);
 ok(v2.some((t) => t.name === "remove_person" && t.annotations.destructiveHint) && v2.find((t) => t.name === "save_person").description.includes("Remove people with remove_person.") && !JSON.stringify(v2).includes("dasha.fm/people"), "on: listed, and the old web-page hint is gone");
 ok(!(await listTools()).some((t) => t.name === "remove_person"), "never on the open connector");
+const CASTS = ["calculate_natal_chart", "get_dasha_timeline", "get_transits"];
+ok(!JSON.stringify(v2).includes("Nothing is stored") && CASTS.every((n) => { const t = v2.find((x) => x.name === n); return t.description.includes("saved to the user's collection") && t.annotations.readOnlyHint === false && t.annotations.destructiveHint === false; }), "on: casting tools say they save, and aren't read-only");
+const openList = await listTools();
+ok(CASTS.every((n) => { const t = openList.find((x) => x.name === n); return t.description.endsWith("Nothing is stored.") && t.annotations.readOnlyHint === true; }), "the open connector still says nothing is stored, and stays read-only");
 const target = first.structured.saved.person_id;
 ok((await tool(b.access_token, "remove_person", { person_id: target })).content?.[0]?.error === "person_not_found" && (await charts(ida)).some((c) => c.id === target), "another collection's person can't be removed");
 const removed = await tool(a.access_token, "remove_person", { person_id: target });
@@ -67,5 +71,7 @@ ok(restored.status === 200 && (await tool(a.access_token, "get_my_chart", { pers
 const selfId = (await charts(idb)).find((c) => c.is_self).id;
 ok((await tool(b.access_token, "remove_person", { person_id: selfId })).structured?.removed && (await tool(b.access_token, "get_my_chart")).content?.[0]?.error === "no_birth_details", "the user's own chart can be removed too");
 ok((await tool(a.access_token, "remove_person", { person_id: "x" })).isError, "a bad id is refused");
+const noOwn = JSON.stringify((await tool(b.access_token, "get_my_chart")).content);
+ok(noOwn.includes("no_birth_details") && !noOwn.includes("nothing is stored") && noOwn.includes("also saves it"), "on: the no-birth-details hint doesn't promise nothing is stored", noOwn);
 await onOff(false);
 finish("plugin v2");
