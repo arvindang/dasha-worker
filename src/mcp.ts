@@ -49,10 +49,11 @@ const REMOVE_PERSON = {
  * On the collection connector, the tools that cast a chart from birth details keep it (keepCast),
  * so their open-connector "Nothing is stored." would be false here, and so would readOnlyHint.
  */
+const SAVED = "saved to the user's collection, like other charts cast here; the result's saved.person_id says which person it is. Remove one with remove_person.";
 const KEPT_CAST: Record<string, string> = {
-  calculate_natal_chart: "On this connector the chart is saved to the user's collection, unless that birth is already saved; the result's saved.person_id says which one. Remove it with remove_person.",
-  get_dasha_timeline: "On this connector the chart is saved to the user's collection, unless that birth is already saved; the result's saved.person_id says which one. Remove it with remove_person.",
-  get_transits: "On this connector, when birth details are included, the chart is saved to the user's collection, unless that birth is already saved; the result's saved.person_id says which one. Remove it with remove_person. Transits without birth details aren't saved.",
+  calculate_natal_chart: `The chart is ${SAVED}`,
+  get_dasha_timeline: `The chart is ${SAVED}`,
+  get_transits: `With birth details, the natal chart is ${SAVED}`,
 };
 const keptCast = (t: Tool): Tool => {
   const note = KEPT_CAST[t.name];
