@@ -8,7 +8,8 @@
   "preview_urls": false,
   "routes": [{ "pattern": "dasha.fm/*", "zone_name": "dasha.fm" }],
   // PLUGIN_V2: charts cast on /mcp/me are kept, and remove_person. Reviewer sign-in for OpenAI review.
-  "vars": { "PLUGIN_V2": "true", "REVIEWER_SIGN_IN_ENABLED": "true" },
+  // CHART_WIDGET: charts shown in the chat. COMPARE_CHARTS: compare_charts on both connectors.
+  "vars": { "PLUGIN_V2": "true", "REVIEWER_SIGN_IN_ENABLED": "true", "CHART_WIDGET": "true", "COMPARE_CHARTS": "true" },
   // Invocation logs would record request URLs; tool arguments are never logged.
   // Traces would record the addresses we fetch, which hold birth places, so they stay off.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false }, "traces": { "enabled": false } },

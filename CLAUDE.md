@@ -49,13 +49,14 @@ is AGPL), so never commit secrets, personal data or anything you wouldn't publis
 - Secrets: `SIGNING_KEY` signs the connect page's new link and hashes rate-limit keys (and derived
   the unused claim links); rotating it breaks connections in progress. `CLOSED_KEY`
   puts the site in closed mode (503 unless `X-Dasha-Check` matches); unset in normal running.
-- Vars in production: `PLUGIN_V2` and `REVIEWER_SIGN_IN_ENABLED` are on. Keep reviewer sign-in on
-  while an OpenAI review is open; the reviewer collection holds only a synthetic Pune 1990 chart.
-  `CHART_WIDGET` (staging only so far) shows charts in the chat: `calculate_natal_chart` and
-  `get_my_chart` point at an MCP Apps view (`src/widget.ts`) and send it an SVG (`src/chart-svg.ts`)
-  in the result's `_meta`. Turning it on in production changes the tool list, so it means a rescan.
-  `COMPARE_CHARTS` (staging only so far) lists `compare_charts` (`src/compare.ts`) on both connectors:
-  2–8 people, chart facts between every pair, no scores or readings. Also a rescan.
+- Vars in production: `PLUGIN_V2`, `REVIEWER_SIGN_IN_ENABLED`, `CHART_WIDGET` and `COMPARE_CHARTS`
+  are on. Keep reviewer sign-in on while an OpenAI review is open; the reviewer collection holds only
+  a synthetic Pune 1990 chart.
+  `CHART_WIDGET` shows charts in the chat: `calculate_natal_chart`, `get_my_chart` and
+  `compare_charts` point at an MCP Apps view (`src/widget.ts`) and send it an SVG (`src/chart-svg.ts`)
+  in the result's `_meta`. `COMPARE_CHARTS` lists `compare_charts` (`src/compare.ts`) on both
+  connectors: 2–8 people, chart facts between every pair, no scores or readings. Turning either off
+  changes the tool list, so it means a rescan.
 - Set `WRANGLER_WRITE_LOGS=false` when querying D1 with real data, so wrangler keeps no copies.
 
 ## The ChatGPT plugin
@@ -77,4 +78,4 @@ replays goldens against a deployed copy.
 
 LLM calls or interpretations; storage from the open connector; accounts, passwords or third-party
 login; email sending; per-event or third-party analytics; a paid tier. Planned next: `open_my_collection`
-(an assistant hands someone their link), `relate_people`, `group_people`. `compare_charts` is built, behind `COMPARE_CHARTS`.
+(an assistant hands someone their link), `relate_people`, `group_people`.
